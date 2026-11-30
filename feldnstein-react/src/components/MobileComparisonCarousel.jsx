@@ -108,8 +108,12 @@ export default function MobileComparisonCarousel({ rows }) {
             onClick={() => goTo(i)}
             aria-label={`Go to comparison ${i + 1}: ${row.title}`}
             aria-current={i === index}
-            className={`rounded-full transition-all ${i === index ? 'w-6 h-1.5 bg-brand-forest' : 'w-1.5 h-1.5 bg-brand-border'}`}
-          ></button>
+            /* 40px hit area around a small visual dot — Fitts/44px rule:
+               the target is the button, not the ink. */
+            className="w-10 h-10 flex items-center justify-center"
+          >
+            <span className={`block rounded-full transition-all ${i === index ? 'w-6 h-1.5 bg-brand-forest' : 'w-1.5 h-1.5 bg-brand-border'}`}></span>
+          </button>
         ))}
       </div>
     </div>

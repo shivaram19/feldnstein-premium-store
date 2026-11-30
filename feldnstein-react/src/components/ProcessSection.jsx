@@ -1,3 +1,4 @@
+import { useRef, useState } from 'react'
 import Reveal from './Reveal'
 import AmbientVideo from './AmbientVideo'
 import { assetUrl } from '../api/shopApi'
@@ -75,12 +76,14 @@ const STEP_CARDS = [
   },
 ]
 
-function StepCard({ card }) {
+const STEP_SHORT_KEYS = ['step.sourcing', 'step.press', 'step.settling', 'step.bottling']
+
+function StepCard({ card, anchorId }) {
   return (
     <Reveal
       as="article"
-      id={`process-step-${card.id}`}
-      className="scroll-mt-24 rounded-2xl bg-white border border-brand-border p-6 flex flex-col justify-between card-lift card-img-zoom overflow-hidden relative"
+      id={anchorId}
+      className="scroll-mt-24 rounded-2xl bg-white border border-brand-border p-6 flex flex-col justify-between card-lift card-img-zoom overflow-hidden relative h-full"
     >
       {card.ribbon && (
         <span className="absolute top-0 right-0 bg-brand-forest text-white text-[10px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-bl-xl z-10 shadow-sm">{card.ribbon}</span>
@@ -128,6 +131,31 @@ function StepCard({ card }) {
 
 export default function ProcessSection() {
   const { t } = useLanguage()
+  const [activeStep, setActiveStep] = useState(0)
+  const trackRef = useRef(null)
+
+  // Mobile carousel index tracking — the rail is the segregated navigator,
+  // so it must reflect where the swipe has landed.
+  const onTrackScroll = () => {
+    const track = trackRef.current
+    if (!track) return
+    const card = track.querySelector('[data-step-card]')
+    if (!card) return
+    const step = Math.round(track.scrollLeft / (card.offsetWidth + 16))
+    setActiveStep(Math.max(0, Math.min(STEP_CARDS.length - 1, step)))
+  }
+
+  const goStep = i => {
+    setActiveStep(i)
+    const track = trackRef.current
+    if (track && window.matchMedia('(max-width: 1023px)').matches) {
+      const card = track.querySelectorAll('[data-step-card]')[i]
+      card?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
+    } else {
+      document.getElementById(`process-step-${STEP_CARDS[i].id}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    }
+  }
+
   return (
     <section id="process" className="py-20 lg:py-24 bg-white border-y border-brand-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
@@ -137,9 +165,57 @@ export default function ProcessSection() {
           <h2 className="section-title">{t('process.title')}</h2>
           <p className="section-sub">{t('process.sub')}</p>
         </Reveal>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        {/* Step segregation rail (ADR-0031 grammar extended): each preparation
+            phase as an icon mark + label + active underline; on mobile it is
+            the carousel's navigator, on desktop a quick-jump to the grid. */}
+        <div className="flex justify-start lg:justify-center gap-5 sm:gap-9 mb-10 overflow-x-auto pb-2 px-1" data-testid="step-rail" role="tablist" aria-label="Preparation steps">
+          {STEP_CARDS.map((card, i) => {
+            const active = activeStep === i
+            return (
+              <button
+                key={card.id}
+                role="tab"
+                aria-selected={active}
+                data-testid={`rail-step-${card.id}`}
+                className="flex flex-col items-center gap-2 shrink-0"
+                onClick={() => goStep(i)}
+              >
+                <span className={`w-14 h-14 rounded-full border flex items-center justify-center transition-colors ${active ? 'border-brand-forest bg-brand-forest/5' : 'border-brand-border bg-white'}`}>
+                  <span className={`material-symbols-outlined text-xl ${active ? 'text-brand-forest' : 'text-brand-ochre'}`}>{card.icon}</span>
+                </span>
+                <span className={`text-[11px] font-bold uppercase tracking-wide whitespace-nowrap ${active ? 'text-brand-forest' : 'text-brand-subtle'}`}>
+                  <span className="mr-1 text-brand-ochre">{card.num}</span>{t(STEP_SHORT_KEYS[i])}
+                </span>
+                <span className={`h-0.5 w-8 rounded-full ${active ? 'bg-brand-forest' : 'bg-transparent'}`}></span>
+              </button>
+            )
+          })}
+        </div>
+
+        {/* Mobile: swipeable snap carousel of the preparation steps.
+            Desktop: the full grid — four cards fit, and a carousel would only
+            add friction (NN/g: manual controls exist because content exceeds
+            the viewport; here it doesn't). */}
+        <div
+          ref={trackRef}
+          onScroll={onTrackScroll}
+          className="lg:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-6 px-6"
+          data-testid="step-carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Preparation steps"
+          style={{ scrollbarWidth: 'none' }}
+        >
           {STEP_CARDS.map(card => (
-            <StepCard key={card.id} card={card} />
+            <div key={card.id} data-step-card className="w-[86%] sm:w-[58%] flex-none snap-center">
+              <StepCard card={card} anchorId={undefined} />
+            </div>
+          ))}
+        </div>
+        <div className="hidden lg:grid lg:grid-cols-4 gap-6">
+          {STEP_CARDS.map(card => (
+            <StepCard key={card.id} card={card} anchorId={`process-step-${card.id}`} />
           ))}
         </div>
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">

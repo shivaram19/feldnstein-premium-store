@@ -51,23 +51,23 @@ export default function SubscriptionSection() {
                 <p className="text-sm text-brand-subtle leading-relaxed">{t('subscribe.sub')}</p>
               </div>
               <form onSubmit={handleSubscribe} className="flex-1 flex flex-col sm:flex-row gap-3.5" data-testid="subscribe-form">
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Name (optional)"
-                  autoComplete="name"
-                  className="flex-1 min-w-0 rounded-xl border border-brand-border bg-brand-warmCard px-4 py-3 text-sm text-brand-forest placeholder:text-brand-subtle/70 focus:outline-none focus:border-brand-ochre transition-colors"
-                />
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  autoComplete="email"
-                  required
-                  className="flex-1 min-w-0 rounded-xl border border-brand-border bg-brand-warmCard px-4 py-3 text-sm text-brand-forest placeholder:text-brand-subtle/70 focus:outline-none focus:border-brand-ochre transition-colors"
-                />
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Name (optional)"
+                    autoComplete="name"
+                    className="flex-1 min-w-0 rounded-xl border border-brand-border bg-brand-warmCard px-4 py-3 text-base sm:text-sm text-brand-forest placeholder:text-brand-subtle/70 focus:outline-none focus:border-brand-ochre transition-colors"
+                  />
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    autoComplete="email"
+                    required
+                    className="flex-1 min-w-0 rounded-xl border border-brand-border bg-brand-warmCard px-4 py-3 text-base sm:text-sm text-brand-forest placeholder:text-brand-subtle/70 focus:outline-none focus:border-brand-ochre transition-colors"
+                  />
                 <button
                   type="submit"
                   disabled={subscribing}

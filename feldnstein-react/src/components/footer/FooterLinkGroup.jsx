@@ -14,7 +14,7 @@ export default function FooterLinkGroup({ title, links }) {
           link.onClick ? (
             <li key={link.label}>
               <button
-                className="group flex items-center gap-1.5 hover:text-brand-ochre transition-colors text-left"
+                className="group flex items-center gap-1.5 hover:text-brand-ochre transition-colors text-left min-h-[40px]"
                 onClick={link.onClick}
               >
                 <span className="text-brand-ochre text-xs" aria-hidden="true">›</span>
@@ -24,7 +24,7 @@ export default function FooterLinkGroup({ title, links }) {
           ) : (
             <li key={link.label}>
               <a
-                className="group flex items-center gap-1.5 hover:text-brand-ochre transition-colors"
+                className="group flex items-center gap-1.5 hover:text-brand-ochre transition-colors min-h-[40px]"
                 href={link.href}
                 {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               >

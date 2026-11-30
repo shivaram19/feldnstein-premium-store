@@ -1,3 +1,5 @@
+import { products } from '../../data/products'
+
 export interface ComparisonOil {
   id: string
   name: string
@@ -22,6 +24,11 @@ export default function ComparisonTable({ currentId, oils }: { currentId: string
   const highlight = currentId
   if (!oils || oils.length < 2) return null
 
+  /* Segregation at the comparison surface (ADR-0031 grammar): each column
+     leads with the oil's own label-logo — the mark through which the oil is
+     recognized — before its name is read. */
+  const logoOf = (id: string) => products.find(p => p.id === id)?.logo ?? products.find(p => p.id === id)?.img
+
   const rows: { label: string; key: keyof ComparisonOil }[] = [
     { label: 'Best uses', key: 'uses' },
     { label: 'Suits weather', key: 'weather' },
@@ -44,8 +51,11 @@ export default function ComparisonTable({ currentId, oils }: { currentId: string
               <th scope="col" className="sticky left-0 bg-white text-left p-4 font-bold uppercase tracking-wider text-brand-charcoal/50 w-28">Attribute</th>
               {[first, ...rest].map(o => (
                 <th key={o.id} scope="col" className={`p-4 text-left ${o.id === highlight ? 'bg-brand-forest/5' : ''}`}>
-                  <a href={`#product/${o.id}`} className={`font-serif text-sm font-bold hover:underline ${o.id === highlight ? 'text-brand-forest' : 'text-brand-charcoal'}`}>
-                    {o.name}{o.id === highlight ? ' ·' : ''}
+                  <a href={`#product/${o.id}`} className={`font-serif text-sm font-bold hover:underline inline-flex flex-col gap-1.5 min-h-[40px] ${o.id === highlight ? 'text-brand-forest' : 'text-brand-charcoal'}`}>
+                    <span className={`w-11 h-11 rounded-full border overflow-hidden ${o.id === highlight ? 'border-brand-forest ring-2 ring-brand-forest/25' : 'border-brand-border'}`}>
+                      <img src={logoOf(o.id)} alt="" className="w-full h-full object-cover" loading="lazy" />
+                    </span>
+                    <span>{o.name}{o.id === highlight ? ' ·' : ''}</span>
                   </a>
                 </th>
               ))}

@@ -118,7 +118,7 @@ export default function Header() {
           }`}
           id="headerInner"
         >
-          <a href="#hero" className="flex items-center gap-2.5 group" aria-label="FELD·N·STEIN home" onClick={e => goTo(e, '#hero')}>
+          <a href="#hero" className="flex items-center gap-2.5 group min-h-[44px]" aria-label="FELD·N·STEIN home" onClick={e => goTo(e, '#hero')}>
             <span className="w-9 h-9 lg:w-10 lg:h-10 rounded-full overflow-hidden border border-brand-forest/15 shadow-sm flex-none transition-transform duration-300 group-hover:scale-105">
               <img src={assetUrl('/assets/img/logo-green.jpg')} alt="" width="40" height="40" className="w-full h-full object-cover" />
             </span>
@@ -137,7 +137,7 @@ export default function Header() {
               onClick={() => setLang(lang === 'en' ? 'te' : 'en')}
               title={t('lang.note')}
               aria-label={lang === 'en' ? 'Switch to Telugu' : 'Switch to English'}
-              className="h-9 px-2.5 rounded-full border border-brand-border text-[11px] font-bold tracking-wide text-brand-forest hover:bg-brand-warmCard transition-colors"
+              className="min-h-[44px] h-9 px-2.5 rounded-full border border-brand-border text-[11px] font-bold tracking-wide text-brand-forest hover:bg-brand-warmCard transition-colors"
             >
               {t('lang.toggle')}
             </button>

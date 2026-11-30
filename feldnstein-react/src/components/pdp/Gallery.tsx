@@ -20,7 +20,7 @@ export default function Gallery({ images, alt }: { images: string[]; alt: string
             className="block w-full rounded-3xl border border-brand-border bg-white overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ochre"
             aria-label={`Enlarge image ${idx + 1} of ${images.length}`}
           >
-            <img id="detailMainImg" src={images[idx]} alt={alt} className="w-full aspect-square object-cover" />
+            <img id="detailMainImg" src={images[idx]} alt={alt} className="w-full aspect-square max-h-[330px] lg:max-h-none object-cover" />
           </button>
         </Dialog.Trigger>
         <Dialog.Content>
@@ -38,7 +38,7 @@ export default function Gallery({ images, alt }: { images: string[]; alt: string
               aria-label={`View image ${i + 1}`}
               aria-pressed={i === idx}
               aria-current={i === idx ? 'true' : undefined}
-              className={`w-20 h-20 rounded-xl overflow-hidden border-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ochre ${i === idx ? 'border-brand-forest' : 'border-brand-border opacity-70 hover:opacity-100'}`}
+              className={`w-14 h-14 sm:w-20 sm:h-20 rounded-xl overflow-hidden border-2 transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ochre ${i === idx ? 'border-brand-forest' : 'border-brand-border opacity-70 hover:opacity-100'}`}
             >
               <img src={g} alt="" className="w-full h-full object-cover" loading="lazy" />
             </button>

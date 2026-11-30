@@ -36,7 +36,7 @@ export default function FooterBottom() {
           <span className="text-[10px] uppercase tracking-wider text-white/40">Find us</span>
           {FIND_US.map(f => (
             <a key={f.label} href={f.href} target="_blank" rel="noopener noreferrer"
-               className="hover:text-brand-ochre transition-colors underline-offset-2 hover:underline">
+               className="hover:text-brand-ochre transition-colors underline-offset-2 hover:underline min-h-[40px] inline-flex items-center">
               {f.label}
             </a>
           ))}
@@ -44,7 +44,7 @@ export default function FooterBottom() {
         <button
           onClick={toggle}
           aria-pressed={!muted}
-          className="inline-flex items-center gap-1.5 hover:text-brand-ochre transition-colors uppercase tracking-wider text-[10px] font-bold"
+          className="inline-flex items-center gap-1.5 hover:text-brand-ochre transition-colors uppercase tracking-wider text-[10px] font-bold min-h-[40px]"
         >
           <span className="material-symbols-outlined text-sm" aria-hidden="true">
             {muted ? 'volume_off' : 'volume_up'}

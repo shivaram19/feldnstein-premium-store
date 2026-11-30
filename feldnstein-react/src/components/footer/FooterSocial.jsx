@@ -27,7 +27,7 @@ export default function FooterSocial() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={s.label}
-          className="flex items-center justify-center w-9 h-9 rounded-md bg-brand-ochre text-brand-forestDark transition-colors hover:bg-white"
+          className="flex items-center justify-center w-10 h-10 rounded-md bg-brand-ochre text-brand-forestDark transition-colors hover:bg-white"
         >
           <svg viewBox="0 0 24 24" className="w-4 h-4" fill="currentColor" aria-hidden="true"><path d={s.path} /></svg>
         </a>

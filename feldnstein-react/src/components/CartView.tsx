@@ -108,20 +108,20 @@ export default function CartView() {
                   {line.available < line.qty && (
                     <p className="text-[11px] text-red-700 mt-1">Only {line.available} left in stock</p>
                   )}
-                  <button className="text-xs text-brand-charcoal/40 hover:text-red-700 mt-2 inline-flex items-center gap-1" aria-label="Remove item" onClick={() => removeItem(line.variantId)}>
+                  <button className="text-xs text-brand-charcoal/40 hover:text-red-700 mt-2 min-h-[40px] inline-flex items-center gap-1" aria-label="Remove item" onClick={() => removeItem(line.variantId)}>
                     <span className="material-symbols-outlined text-sm">delete</span> Remove
                   </button>
                 </div>
                 <div className="flex flex-col items-end justify-between shrink-0">
                   <div className="flex items-center gap-3">
                     <button
-                      className="w-8 h-8 rounded-full border border-brand-border text-brand-forest font-bold"
+                      className="w-10 h-10 rounded-full border border-brand-border text-brand-forest font-bold"
                       aria-label="Decrease quantity"
                       onClick={() => setQty(line.variantId, line.qty - 1)}
                     >−</button>
                     <span className="w-8 text-center font-bold">{line.qty}</span>
                     <button
-                      className="w-8 h-8 rounded-full border border-brand-border text-brand-forest font-bold"
+                      className="w-10 h-10 rounded-full border border-brand-border text-brand-forest font-bold"
                       aria-label="Increase quantity"
                       onClick={() => setQty(line.variantId, line.qty + 1)}
                     >+</button>

@@ -28,12 +28,12 @@ export default function VariantSelector({ options, value, onChange }: {
       <RadioGroup
         id="variantGrid"
         aria-label="Select variant"
-        className="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-3"
+        className="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3"
         value={value}
         onValueChange={v => onChange(Number(v))}
       >
         {options.map(s => (
-          <RadioGroup.Item key={s.variantId} value={String(s.variantId)} className="p-3" aria-label={`${s.label ?? `${s.sizeMl} ml`}, ${s.price} rupees`}>
+          <RadioGroup.Item key={s.variantId} value={String(s.variantId)} className="p-2 sm:p-3" aria-label={`${s.label ?? `${s.sizeMl} ml`}, ${s.price} rupees`}>
             <span className="flex items-center justify-between gap-2">
               <span className="block text-xs font-semibold text-brand-charcoal">{s.label ?? `${s.sizeMl} ml`}</span>
               <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full border border-brand-forest/40 transition-colors group-data-[state=checked]:border-brand-forest group-data-[state=checked]:bg-brand-forest group-data-[state=checked]:[background-clip:content-box] group-data-[state=checked]:p-[3px]" aria-hidden="true" />

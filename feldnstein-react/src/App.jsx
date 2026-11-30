@@ -14,6 +14,7 @@ import BackToTop from './components/BackToTop'
 import { unlockSound } from './hooks/useSoundFeedback'
 import Toast from './components/Toast'
 import CartDrawer from './components/CartDrawer'
+import MobileTabBar from './components/MobileTabBar'
 import CheckoutView from './components/CheckoutView'
 import CartView from './components/CartView'
 import AccountView from './components/AccountView'
@@ -86,6 +87,7 @@ export default function App() {
       <Footer />
       <Toast />
       <CartDrawer />
+      <MobileTabBar />
       <WhatsAppFloat />
       <BackToTop />
     </>

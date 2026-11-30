@@ -19,10 +19,17 @@ export default function SubscribeSaveRow({ checked, onChange, price }: {
   const discounted = Math.round(price * (1 - SUBSCRIBE_DISCOUNT_PERCENT / 100) * 100) / 100
   return (
     <div
-      className={`mt-3 flex items-start gap-3 rounded-2xl border p-4 transition-colors ${checked ? 'border-brand-forest bg-brand-forest/5' : 'border-brand-border bg-white'}`}
+      role="switch"
+      aria-checked={checked}
+      tabIndex={-1}
+      onClick={() => onChange(!checked)}
+      className={`mt-3 flex items-start gap-3 rounded-2xl border p-4 cursor-pointer transition-colors ${checked ? 'border-brand-forest bg-brand-forest/5' : 'border-brand-border bg-white'}`}
       data-testid="subscribe-save"
     >
-      <Switch checked={checked} onCheckedChange={onChange} ariaLabel="Subscribe and save 10 percent" />
+      {/* p-1/-m-1 wraps the 32px switch in a 40px thumb target (Fitts/WCAG 2.5.8) */}
+      <span className="inline-flex p-1 -m-1">
+        <Switch checked={checked} onCheckedChange={onChange} ariaLabel="Subscribe and save 10 percent" />
+      </span>
       <div className="min-w-0">
         <p className="text-sm font-bold text-brand-forest">
           Kitchen Reserve — Subscribe & Save

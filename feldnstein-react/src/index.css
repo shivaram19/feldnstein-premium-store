@@ -24,8 +24,10 @@
 
 /* ===== Canonical form controls (ADR-0022) ===== */
 .input { display: block; width: 100%; border: 1px solid var(--hairline); border-radius: 0.75rem;
-  background: #fff; color: var(--charcoal); font-size: 0.9375rem; line-height: 1.4;
+  background: #fff; color: var(--charcoal); font-size: 1rem; line-height: 1.4;
   padding: 0.75rem 1rem; transition: border-color .2s ease, box-shadow .2s ease; }
+/* 16px minimum on inputs: iOS auto-zooms any focused field set smaller,
+   yanking the viewport mid-checkout (mobile audit, ADR-0032 era). */
 .input::placeholder { color: var(--charcoal); opacity: .45; }
 .input:hover { border-color: #d8d2c0; }
 .input:focus { outline: none; border-color: var(--forest);
@@ -77,6 +79,12 @@ select.input { appearance: none; -webkit-appearance: none;
   padding: .75rem 1.5rem; border-radius: 9999px; box-shadow: var(--shadow-ambient);
   transition: transform .35s cubic-bezier(.22,1,.36,1); pointer-events: none; max-width: 90vw; }
 #toast.show { transform: translate(-50%, 0); }
+
+/* Mobile: raise the toast above the segregation tab bar (ADR-0032) —
+   bottom chrome stacking order: tab bar < toast < floats. */
+@media (max-width: 1023px) {
+  #toast { bottom: 5.25rem; }
+}
 
 /* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {

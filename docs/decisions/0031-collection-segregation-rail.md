@@ -56,3 +56,15 @@ state; no new data model).
 - Two-way door: revert restores the pill row; no schema or API touched.
 - The `categories` content entry stays in the data file but is no longer
   rendered; removing it is deferred to a content cleanup pass.
+
+## Extensions (same grammar, new surfaces)
+
+- **Process preparation steps** (2026-11-30): a step segregation rail
+  (icon mark + bilingual short label + active underline) above the section;
+  on mobile the four step cards become a swipeable snap carousel
+  (`step-carousel`) with the rail as its navigator; desktop keeps the
+  full 4-column grid (a carousel would only add friction when everything
+  fits — NN/g manual-control canon). Rail test-ids `rail-step-1..4`.
+- **Comparison table** (PDP): each oil column now leads with the oil's own
+  label-logo above its name — segregation at the comparison surface, where
+  "which oil is mine?" is decided by recognition across columns.

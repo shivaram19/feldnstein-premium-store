@@ -130,7 +130,7 @@ export default function ProductDetailView({ productId }) {
         <button
           id="backToCollection"
           onClick={goToCollection}
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-forest hover:text-brand-ochreDeep transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-forest hover:text-brand-ochreDeep transition-colors min-h-[44px]"
         >
           <span className="material-symbols-outlined text-base">arrow_back</span>
           Back to the collection
@@ -158,7 +158,7 @@ export default function ProductDetailView({ productId }) {
               <a
                 href="#pdp-reviews"
                 onClick={e => { e.preventDefault(); document.getElementById('pdp-reviews')?.scrollIntoView({ behavior: 'smooth' }) }}
-                className="mt-2 inline-flex items-center gap-2"
+                className="mt-2 inline-flex items-center gap-2 min-h-[40px]"
                 data-testid="pdp-rating"
               >
                 <StarRating rating={liveRating?.average ?? product.rating} />
@@ -171,12 +171,7 @@ export default function ProductDetailView({ productId }) {
               </a>
             )}
 
-            <UspChips items={content?.usps} />
-
-            {/* Price block — three honest tiers: MRP → our price → offer (when configured) */}
             <PriceBlock price={price} mrp={mrp} offer={product.offer ?? null} qty={qty} />
-
-            <SubscribeSaveRow checked={subscribe} onChange={setSubscribe} price={price} />
 
             <VariantSelector
               options={sizes.map(s => ({ variantId: s.variantId, label: s.label, sizeMl: s.sizeMl, price: priceOf(s), mrp: s.mrp ?? null }))}
@@ -184,6 +179,10 @@ export default function ProductDetailView({ productId }) {
               onChange={setChosen}
             />
 
+            {/* The buy action lives in the first viewport (Baymard mobile-PDP
+                canon: title → price → choose → act, no scroll to commit).
+                Persuasion layers (subscribe save, USP chips) reinforce BELOW
+                the action instead of gating it. */}
             <div ref={ctaRowRef} className="mt-6 flex flex-wrap items-stretch gap-3">
               <QuantityStepper qty={qty} onChange={setQty} />
               <button id="detailAddBtn" className="btn btn-primary flex-1 min-w-[10rem] justify-center" disabled={!current} onClick={handleAddToCart}>
@@ -193,6 +192,10 @@ export default function ProductDetailView({ productId }) {
                 {t('pdp.buyNow')}
               </button>
             </div>
+
+            <SubscribeSaveRow checked={subscribe} onChange={setSubscribe} price={price} />
+
+            <UspChips items={content?.usps} />
 
             {/* Description */}
             <h2 className="mt-10 text-xs font-bold uppercase tracking-[0.12em] text-brand-forest border-b border-brand-border pb-2">Product Description</h2>

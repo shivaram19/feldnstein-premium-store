@@ -24,7 +24,7 @@ export default function PriceBlock({ price, mrp, offer, qty, loyaltyPercent = 5 
   const points = Math.floor(((price * qty) / 100) * loyaltyPercent)
 
   return (
-    <div className="mt-5 rounded-2xl border border-brand-border bg-brand-warmCard p-5" data-testid="price-block">
+    <div className="mt-5 rounded-2xl border border-brand-border bg-brand-warmCard p-4 sm:p-5" data-testid="price-block">
       <div className="flex items-start justify-between gap-4">
         <div>
           <span className="text-[10px] font-bold uppercase tracking-wider text-brand-charcoal/60">

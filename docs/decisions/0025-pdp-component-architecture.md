@@ -64,3 +64,16 @@ tooling; named human owner accountable (§6).
   (PolicyView, FAQ on the Radix Accordion wrapper) — same Radix-primitives +
   brand-styling pattern applied beyond the PDP; one-way door avoided, no new
   dependencies.
+- 2026-11-30 (buy-box reorder + fold doctrine): the right-column segment
+  order changed from [chips → price → subscribe → variants → CTA] to
+  [price → variants → CTA → subscribe → chips]. Baymard's mobile-PDP canon:
+  title → price → choose → act; persuasion layers reinforce *below* the
+  action instead of gating it. Gallery capped at 330px + smaller thumbs on
+  mobile, VariantSelector/PriceBlock compacted, sticky-bar Add button
+  enlarged. The fold guarantee on mobile is the persistent StickyATCBar
+  (verified visible at PDP open, scrollY=0) — a 375px viewport cannot show
+  image + title + price + variants + CTA simultaneously without gutting the
+  product's hero moment, so the bottom buy bar is the fold's buy action.
+  Segregation-rail corollary: rail labels are `whitespace-nowrap` — one
+  wrapped label breaks every anchor's silhouette in a horizontal scroller
+  (found via the clipped coconut anchor).

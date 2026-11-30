@@ -6,7 +6,7 @@ import StarRating from './StarRating'
 import { useContent } from '../context/ContentContext'
 import { useCart } from '../context/CartContext'
 import { useLanguage } from '../context/LanguageContext'
-import { inr, shopApi } from '../api/shopApi'
+import { inr, shopApi, assetUrl } from '../api/shopApi'
 import { OIL_ID } from '../data/oilIds'
 
 const CARD_WIDTH = 360
@@ -122,10 +122,10 @@ export default function CollectionSection() {
             className="rail-item flex flex-col items-center gap-2 shrink-0"
             onClick={() => applyFilter('all')}
           >
-            <span className={`rail-icon w-14 h-14 rounded-full border flex items-center justify-center transition-colors ${filter === 'all' ? 'border-brand-forest bg-brand-forest/5' : 'border-brand-border'}`}>
-              <span className="material-symbols-outlined text-brand-forest">apps</span>
+            <span className={`rail-icon w-14 h-14 rounded-full border flex items-center justify-center overflow-hidden bg-white transition-colors ${filter === 'all' ? 'border-brand-forest' : 'border-brand-border'}`}>
+              <img src={assetUrl('/assets/img/emblem.png')} alt="FELD·N·STEIN emblem" className="w-full h-full object-cover" />
             </span>
-            <span className={`text-[11px] font-bold uppercase tracking-wide ${filter === 'all' ? 'text-brand-forest' : 'text-brand-subtle'}`}>All Oils</span>
+            <span className={`text-[11px] font-bold uppercase tracking-wide whitespace-nowrap ${filter === 'all' ? 'text-brand-forest' : 'text-brand-subtle'}`}>All Oils</span>
             <span className={`h-0.5 w-8 rounded-full ${filter === 'all' ? 'bg-brand-forest' : 'bg-transparent'}`}></span>
           </button>
           {products.map(p => {
@@ -141,9 +141,11 @@ export default function CollectionSection() {
                 onClick={() => applyFilter(p.id)}
               >
                 <span className={`rail-icon w-14 h-14 rounded-full border overflow-hidden transition-colors ${active ? 'border-brand-forest ring-2 ring-brand-forest/30' : 'border-brand-border'}`}>
-                  <img src={p.img} alt="" className="w-full h-full object-cover" loading="lazy" />
+                  {/* The oil's own label-logo from the brand site (ADR-0031): the
+                      mark through which the oil is recognized — not a generic crop. */}
+                  <img src={p.logo ?? p.img} alt="" className="w-full h-full object-cover" loading="lazy" />
                 </span>
-                <span className={`text-[11px] font-bold uppercase tracking-wide ${active ? 'text-brand-forest' : 'text-brand-subtle'}`}>{short}</span>
+                <span className={`text-[11px] font-bold uppercase tracking-wide whitespace-nowrap ${active ? 'text-brand-forest' : 'text-brand-subtle'}`}>{short}</span>
                 <span className={`h-0.5 w-8 rounded-full ${active ? 'bg-brand-forest' : 'bg-transparent'}`}></span>
               </button>
             )
@@ -156,10 +158,18 @@ export default function CollectionSection() {
             ref={trackRef}
             onScroll={onTrackScroll}
             id="productCarousel"
-            className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4"
+            className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-ochre rounded-2xl"
             style={{ scrollbarWidth: 'none', scrollPadding: '0 16px' }}
             role="region"
+            aria-roledescription="carousel"
             aria-label="Products"
+            tabIndex={0}
+            onKeyDown={e => {
+              // Keyboard parity with the arrows (Slider Revolution accessibility
+              // canon): focus the region, arrow through the shelf.
+              if (e.key === 'ArrowRight') { e.preventDefault(); scrollCarousel(1) }
+              if (e.key === 'ArrowLeft') { e.preventDefault(); scrollCarousel(-1) }
+            }}
           >
             {products.map(product => {
               const show = filter === 'all' || product.id === filter
@@ -183,7 +193,7 @@ export default function CollectionSection() {
                   </div>
                   <div className="p-6 flex flex-col flex-1 text-center">
                     <button
-                      className="product-card-link font-serif text-lg font-semibold text-brand-forest hover:text-brand-ochreDeep transition-colors"
+                      className="product-card-link font-serif text-lg font-semibold text-brand-forest hover:text-brand-ochreDeep transition-colors py-1.5"
                       onClick={() => openProduct(product.id)}
                     >
                       {product.name}
@@ -193,7 +203,7 @@ export default function CollectionSection() {
                       <a
                         href={`#product-${product.id}`}
                         onClick={e => { e.preventDefault(); openProduct(product.id) }}
-                        className="mt-2 inline-flex items-center gap-1.5 justify-center"
+                        className="mt-2 inline-flex items-center justify-center gap-1.5 py-2"
                         data-testid="card-rating"
                         aria-label={`${Number(ratings[product.id].average).toFixed(1)} stars, ${ratings[product.id].count} reviews — view ${product.name}`}
                       >
