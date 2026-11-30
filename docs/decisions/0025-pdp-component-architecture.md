@@ -77,3 +77,15 @@ tooling; named human owner accountable (§6).
   Segregation-rail corollary: rail labels are `whitespace-nowrap` — one
   wrapped label breaks every anchor's silhouette in a horizontal scroller
   (found via the clipped coconut anchor).
+- 2026-11-30 (hero section-fold): hero `min-h-[100svh]` →
+  `min-h-[calc(100svh-4rem)] lg:min-h-[calc(100svh-5rem)]` — the sticky
+  header (64px mobile / 80px desktop at rest) pushed the hero's bottom edge
+  and scroll cue below the fold, so the section could never be seen whole.
+  Mobile content column also outgrew the reduced height (`py-28` +
+  stacked CTAs/chips = 771px), so mobile rhythm compacted (`py-20`,
+  `mt-8/6/4` with `lg:` restoring desktop values) and the scroll cue is now
+  `hidden lg:flex` — below 1024px the fixed tab bar would cover it. Same
+  fold doctrine as the PDP: the entire section is the unit the eye
+  analyses on open (alignment-audit finding, Ramotion consistency lens).
+  Verified: whole hero incl. cue + caption in fold at 1440×900 and
+  375×812 (1px = header border).
