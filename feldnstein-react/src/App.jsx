@@ -51,8 +51,8 @@ export default function App() {
       {view === 'home' ? (
         <main>
           <Hero />
-          <CollectionSection />
           <Ticker />
+          <CollectionSection />
           <ProcessSection />
           <CreedSection />
           <MatrixSection />

@@ -64,6 +64,14 @@ tooling; named human owner accountable (§6).
   (PolicyView, FAQ on the Radix Accordion wrapper) — same Radix-primitives +
   brand-styling pattern applied beyond the PDP; one-way door avoided, no new
   dependencies.
+- 2026-11-30 (footer information-value pass, NN/g Footers-101 canon): the
+  raw WhatsApp number left the Support column — the channel is already owned
+  by the WhatsAppFloat bubble (tap-to-chat with prefilled greeting beats a
+  non-actionable number, one affordance per channel). Shop column links
+  deep-link per oil (`#product/<id>`) instead of five labels sharing one
+  `#collection` destination — footer links must each carry distinct link
+  scent (NN/g: footer is the "last resort" navigation; Baymard: return +
+  shipping links belong in the footer — already present in Policy & Info).
 - 2026-11-30 (buy-box reorder + fold doctrine): the right-column segment
   order changed from [chips → price → subscribe → variants → CTA] to
   [price → variants → CTA → subscribe → chips]. Baymard's mobile-PDP canon:
@@ -89,3 +97,9 @@ tooling; named human owner accountable (§6).
   analyses on open (alignment-audit finding, Ramotion consistency lens).
   Verified: whole hero incl. cue + caption in fold at 1440×900 and
   375×812 (1px = header border).
+- 2026-11-30 (hero glance chips removed): the three trust chips under the
+  hero CTAs (LAB-TESTED / BULL-DRIVEN / NO HEAT) duplicated facts already
+  stated twice — the hero eyebrow and, after the ticker repositioning, the
+  scrolling trust strip directly below the hero. One fact, one surface:
+  the chips came out, freeing vertical air in the fold. PDP USP chips
+  untouched (different job: 3-second trust at the buy box).

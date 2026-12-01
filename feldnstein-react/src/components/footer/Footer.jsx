@@ -19,10 +19,10 @@ export default function Footer() {
   const { t } = useLanguage()
 
   const shopLinks = [
-    { label: 'Bull-Pressed Groundnut Oil', href: '#collection' },
-    { label: 'Sun-Dried Coconut Copra Oil', href: '#collection' },
-    { label: 'Vedic Black Sesame (Til) Oil', href: '#collection' },
-    { label: 'Heirloom Sunflower Seed Oil', href: '#collection' },
+    { label: 'Bull-Pressed Groundnut Oil', href: '#product/groundnut' },
+    { label: 'Sun-Dried Coconut Copra Oil', href: '#product/coconut' },
+    { label: 'Vedic Black Sesame (Til) Oil', href: '#product/sesame' },
+    { label: 'Heirloom Sunflower Seed Oil', href: '#product/sunflower' },
     { label: 'Kitchen Value 5-Litre Cans', href: '#collection' },
   ]
 

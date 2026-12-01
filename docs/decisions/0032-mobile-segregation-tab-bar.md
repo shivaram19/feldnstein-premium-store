@@ -73,3 +73,9 @@ next-card peek verified present), matrix carousel dots (40px buttons around
 cart (40px steppers, remove row), comparison table oil links, footer (link
 groups, support rows, find-us, sound toggle all 40px), policy back link,
 `.input` raised to 16px globally, toast raised above the tab bar on mobile.
+
+Amendment (2026-11-30, alignment audit G1): `#toast:empty { display:none }` —
+the empty toast's padding made it a permanent 48×24px forest pill peeking
+~20px at bottom-center on every page (worse on mobile: directly above the
+tab bar). Hide transform (150% of 24px) could never clear it. Empty → no
+box; live toasts unaffected (smoke toast assertion still passes).

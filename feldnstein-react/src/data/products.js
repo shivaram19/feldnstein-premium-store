@@ -19,7 +19,9 @@ export const products = [
     priceRange: '₹625 – ₹2,900',
     category: 'staples',
     img: assetUrl('/assets/img/img-02.jpg'),
-    logo: assetUrl('/assets/img/oils/groundnut.jpg'),
+    // Peanut mark: Vecteezy Free License (attribution required — keep the
+    // credit line if the asset stays): https://www.vecteezy.com/free-png/peanut
+    logo: assetUrl('/assets/img/oils/groundnut-peanut.png'),
     badge: 'Single-Origin Harvest',
     desc: 'Cold-pressed from heirloom Saurashtra groundnuts in slow-turning stone Gaanuga.',
     tagline: 'Saurashtra peanuts · Bull-driven Gaanuga · Wood pressed & cold pressed · Unrefined · Lab-tested',

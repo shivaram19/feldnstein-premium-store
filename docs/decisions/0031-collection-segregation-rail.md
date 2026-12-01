@@ -68,3 +68,15 @@ state; no new data model).
 - **Comparison table** (PDP): each oil column now leads with the oil's own
   label-logo above its name — segregation at the comparison surface, where
   "which oil is mine?" is decided by recognition across columns.
+- **Ticker framing** (2026-11-30): the scrolling trust-strip marquee moved
+  from below the collection to between Hero and Collection — it now acts as
+  the collection's threshold band (Anveshan welcome-strip pattern: promise
+  strip directly above the product grid). Self-contained component, pure
+  order change in App.jsx; smoke section-order assertions unaffected.
+- **Rail-logo merge fix** (2026-11-30): `normalizeProducts` now carries
+  `logo` from the static fallback into the API-merged product. Previously
+  the `logo` field only survived when `/site/products` was unreachable —
+  with the API up, the rail silently degraded to generic crops (img-02…05).
+  Groundnut anchor also switched to a Vecteezy Free-License peanut PNG
+  (attribution required — credit comment kept in products.js next to the
+  logo field).

@@ -115,15 +115,6 @@ export default function Hero() {
             <a href="#collection" className="btn btn-gold btn-shine">{t('hero.shopCta')} <span className="material-symbols-outlined text-base">arrow_forward</span></a>
             <a href="#matrix" className="btn btn-ghost-light">{t('hero.standardCta')}</a>
           </Reveal>
-          {/* Glance chips (tension 1): three facts readable in the first
-              second, before any paragraph is read. */}
-          <Reveal className="mt-4 lg:mt-6 flex flex-wrap gap-2">
-            {[t('hero.chip1'), t('hero.chip2'), t('hero.chip3')].map(chip => (
-              <span key={chip} className="px-3 py-1.5 rounded-full border border-white/25 bg-white/10 backdrop-blur-sm text-white/90 text-[11px] font-bold uppercase tracking-wider">
-                {chip}
-              </span>
-            ))}
-          </Reveal>
         </div>
       </div>
       {/* Scroll cue (ADR-0027): Nielsen — users scroll when the above-fold

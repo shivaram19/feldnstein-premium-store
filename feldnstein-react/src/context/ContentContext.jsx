@@ -92,6 +92,7 @@ function normalizeProducts(rows) {
       priceRange: priced.length > 1 ? `${inr(minPrice)} – ${inr(maxPrice)}` : null,
       category: fallback?.category ?? 'staples',
       img: mainImg,
+      logo: fallback?.logo,
       badge: p.badge ?? fallback?.badge ?? '',
       desc: p.shortDesc ?? fallback?.desc ?? '',
       longDesc: p.longDesc ?? fallback?.longDesc ?? undefined,

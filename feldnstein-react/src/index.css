@@ -79,6 +79,10 @@ select.input { appearance: none; -webkit-appearance: none;
   padding: .75rem 1.5rem; border-radius: 9999px; box-shadow: var(--shadow-ambient);
   transition: transform .35s cubic-bezier(.22,1,.36,1); pointer-events: none; max-width: 90vw; }
 #toast.show { transform: translate(-50%, 0); }
+/* Empty toast still had padding (48×24px) and its 150% hide-transform only
+   cleared 36px — a dark pill permanently peeked at bottom-center, above the
+   mobile tab bar. No content → no box (alignment audit G1). */
+#toast:empty { display: none; }
 
 /* Mobile: raise the toast above the segregation tab bar (ADR-0032) —
    bottom chrome stacking order: tab bar < toast < floats. */
