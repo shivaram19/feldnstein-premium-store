@@ -146,8 +146,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const subscribe = cart.subscribe ?? false
   const setSubscribe = useCallback((next: boolean) => {
-    shopApi.setSubscription(next).then(setCart).catch(() => undefined)
-  }, [])
+    // Optimistic: the switch answers the tap instantly even while the backend
+    // is cold-starting; the server cart reconciles (or reverts + explains) after.
+    setCart(c => ({ ...c, subscribe: next }))
+    shopApi
+      .setSubscription(next)
+      .then(setCart)
+      .catch(() => {
+        setCart(c => ({ ...c, subscribe: !next }))
+        showToast('Could not save your subscription preference — please try again')
+      })
+  }, [showToast])
 
   const placeOrder = useCallback(async (details: CheckoutDetails) => {
     const order = await shopApi.checkout(details)

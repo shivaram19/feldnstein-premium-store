@@ -106,9 +106,12 @@ public class ShopResource {
     @Path("/cart/subscription")
     @Transactional
     public Response subscription(@HeaderParam(CartService.TOKEN_HEADER) String token, SubscriptionRequest body) {
-        Cart cart = carts.resolve(token);
-        if (cart == null) return bad("cart not found");
         if (body == null || body.subscribe() == null) return bad("subscribe is required");
+        // Same resolve-or-create convention as /cart/add: the PDP's Subscribe &
+        // Save toggle is reachable before the first add, and a 400 there left
+        // the switch silently stuck off (ADR-0025 amendment).
+        Cart cart = carts.resolve(token);
+        if (cart == null) cart = carts.create();
         carts.setSubscription(cart, body.subscribe());
         return Response.ok(carts.view(cart)).build();
     }

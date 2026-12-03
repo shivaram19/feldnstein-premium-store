@@ -103,3 +103,61 @@ tooling; named human owner accountable (§6).
   scrolling trust strip directly below the hero. One fact, one surface:
   the chips came out, freeing vertical air in the fold. PDP USP chips
   untouched (different job: 3-second trust at the buy box).
+- 2026-12-03 (PDP controls audit — two live bugs found and fixed):
+  (1) VariantSelector bound Radix `RadioGroup value` as a NUMBER while items
+  carried STRING values — strict comparison never matched, so no radio ever
+  rendered checked (aria-checked always false, dot never filled, roving
+  tabindex dead) even though onChange fired and prices updated. Bound value
+  is now stringified. (2) `PUT /shop/cart/subscription` 400'd ("cart not
+  found") when toggled before the first add-to-cart — the Subscribe & Save
+  switch was silently stuck off on a fresh PDP. The endpoint now uses the
+  same resolve-or-create convention as `/cart/add` (ShopResourceTest covers
+  it). Verified headless: default variant checked, selection moves, switch
+  200s, cart carries `subscribe:true`.
+- 2026-12-03 (Subscribe & Save switch felt dead — optimistic toggle):
+  the switch was rendered purely from server cart state with a silent
+  `.catch(() => undefined)`, so while the backend was unreachable or
+  cold-starting (Render free tier: >90s with zero bytes on the wire,
+  confirmed by curl + headless probe) a tap produced no visual change and
+  no error — indistinguishable from broken. Three fixes: (1)
+  `CartContext.setSubscribe` now flips the flag optimistically, reconciles
+  with the server cart on success, and reverts with an explanatory toast
+  on failure; (2) the row's outer `onClick` and the Radix button's
+  `onCheckedChange` both fired on a switch tap (click bubbling), issuing
+  duplicate PUTs — the switch wrapper now stops propagation; (3) the row
+  div's redundant `role="switch"` came off — the Radix button is the
+  single switch control, per the Radix Switch docs pattern. Verified
+  headless against the built bundle: healthy backend → checked at t+250ms,
+  exactly one PUT, server cart `subscribe:true`; 2s-delayed backend →
+  checked at t+250ms (optimistic) and stays; failed request → revert +
+  toast, one PUT.
+- 2026-12-03 (variant radios — click verified, arrow-key selection restored):
+  headless re-audit of the variant RadioGroup confirmed the string-binding
+  fix (default checked, click moves the dot, `data-state`/`aria-checked`
+  track) but exposed a second gap: ArrowRight/Left moved roving focus
+  WITHOUT checking the focused item — Radix 1.5.1's internal focus→click
+  bridge loses the keydown-flag race (document-level keydown listener runs
+  after React's synthetic dispatch, so `isArrowKeyPressedRef` is still false
+  when `onFocus` fires). WAI-ARIA APG radio-group pattern requires selection
+  to follow focus. Fix: `onFocus={() => onChange(variantId)}` on each Item —
+  safe because roving tabindex means focus only moves within the group via
+  arrow keys. Verified: ArrowRight now moves AND checks (Space unchanged),
+  click path unaffected.
+- 2026-12-03 (variant cards carry stock truth — Baymard-backed):
+  research pass ([Baymard size-selector testing](https://baymard.com/research-articles/use-buttons-for-size-selection),
+  WAI-ARIA APG radio-group, WCAG 2.5.8/4.1.3) against the live component
+  found four gaps, all fixed: (1) stock state now rides ON the card — the
+  ADR-0033 catalog `available` per variant renders "Only N left" (≤10,
+  brand-rust) or a disabled "Sold out" card, so shoppers learn availability
+  at browse time instead of post-commit (Baymard's core finding: hidden
+  stock state sets users up for disappointment); (2) the mobile 2+1 orphan
+  (3 cards in a 2-col grid left a half-width straggler — measured 159px vs
+  327px row) — the last card of an odd set now spans the row below `sm`;
+  (3) headline price got `aria-live="polite"` so variant switches announce
+  (WCAG 4.1.3); (4) the default selection now skips sold-out variants, and
+  Add to Cart / Buy Now disable with "Sold out" when the chosen variant is
+  out — no dead-end default, no post-click error. Card-level MRP yields its
+  slot to the stock note when both compete (the headline PriceBlock still
+  anchors MRP for the selection). Verified headless: scarcity in aria-label
+  + visual, disabled card unselectable, first-oos default moves to 500ml,
+  all-oos CTA reads "Sold out" disabled, orphan span 327px at 375w.

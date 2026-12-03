@@ -31,7 +31,7 @@ export default function PriceBlock({ price, mrp, offer, qty, loyaltyPercent = 5 
             {offerPrice ? 'Our Price' : 'Your Price'}
           </span>
           <div className="mt-0.5 flex items-baseline gap-2.5">
-            <span id="detailPrice" className="font-serif text-3xl font-bold text-brand-forest">{inr(price)}</span>
+            <span id="detailPrice" className="font-serif text-3xl font-bold text-brand-forest" aria-live="polite">{inr(price)}</span>
             {hasMrp && <span className="text-sm text-brand-charcoal/50 line-through">{inr(mrp)}</span>}
           </div>
         </div>

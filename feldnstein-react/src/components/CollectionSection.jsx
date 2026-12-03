@@ -97,6 +97,20 @@ export default function CollectionSection() {
     setModalProduct({ ...product, trigger })
   }
 
+  // ADR-0033: honest live signals on the card. Batch pill states the newest
+  // released batch (provenance inside the strip); scarcity pill appears only
+  // when real sellable units are genuinely low — never manufactured urgency.
+  const batchLabel = b => {
+    if (!b?.pressDate) return null
+    const d = new Date(b.pressDate + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
+    return `Pressed ${d} · ${b.batchCode}`
+  }
+  const totalAvailable = p => {
+    const known = (p.sizes ?? []).filter(s => s.available != null)
+    if (known.length === 0) return null
+    return known.reduce((sum, s) => sum + s.available, 0)
+  }
+
   return (
     <section id="collection" className="py-20 lg:py-24 bg-white border-y border-brand-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
@@ -154,6 +168,28 @@ export default function CollectionSection() {
         <div className="relative">
           <div className={`carousel-fade carousel-fade-l ${fadeL ? 'show' : ''}`} aria-hidden="true"></div>
           <div className={`carousel-fade carousel-fade-r ${fadeR ? 'show' : ''}`} aria-hidden="true"></div>
+          {/* Edge-mounted controls (ADR-0033, Amazon pattern): the affordance
+              lives ON the strip where the eye is, not only below it. Desktop
+              only — mobile's primary control is the swipe itself, with the
+              bottom arrows row as its explicit affordance. */}
+          <button
+            onClick={() => scrollCarousel(-1)}
+            aria-label="Previous products"
+            disabled={atStart}
+            data-testid="carousel-edge-prev"
+            className="hidden lg:flex absolute -left-4 top-[38%] -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white border border-brand-border text-brand-forest items-center justify-center shadow-[0_8px_24px_-4px_rgba(24,78,50,0.12)] hover:bg-brand-warmCard transition-colors disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-white"
+          >
+            <span className="material-symbols-outlined">arrow_back</span>
+          </button>
+          <button
+            onClick={() => scrollCarousel(1)}
+            aria-label="Next products"
+            disabled={atEnd}
+            data-testid="carousel-edge-next"
+            className="hidden lg:flex absolute -right-4 top-[38%] -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-white border border-brand-border text-brand-forest items-center justify-center shadow-[0_8px_24px_-4px_rgba(24,78,50,0.12)] hover:bg-brand-warmCard transition-colors disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-white"
+          >
+            <span className="material-symbols-outlined">arrow_forward</span>
+          </button>
           <div
             ref={trackRef}
             onScroll={onTrackScroll}
@@ -217,6 +253,21 @@ export default function CollectionSection() {
                       <span className="font-serif text-xl font-bold text-brand-forest">{inr(product.price)}</span>
                       {product.priceRange && <span className="text-xs text-brand-charcoal/50">Range: {product.priceRange}</span>}
                     </div>
+                    {(batchLabel(product.currentBatch) || (totalAvailable(product) != null && totalAvailable(product) > 0 && totalAvailable(product) <= 10)) && (
+                      <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5" data-testid="card-live-signals">
+                        {batchLabel(product.currentBatch) && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-brand-border bg-brand-warmCard px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-forest">
+                            <span className="material-symbols-outlined text-xs text-brand-ochre" aria-hidden="true">history</span>
+                            {batchLabel(product.currentBatch)}
+                          </span>
+                        )}
+                        {totalAvailable(product) != null && totalAvailable(product) > 0 && totalAvailable(product) <= 10 && (
+                          <span className="inline-flex items-center gap-1 rounded-full bg-brand-rust/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-rust">
+                            Only {totalAvailable(product)} left
+                          </span>
+                        )}
+                      </div>
+                    )}
                     <div className="mt-4">
                       <AddToCart product={product} />
                     </div>

@@ -56,6 +56,7 @@ function normalizeProducts(rows) {
         price: v.price,
         priceInclGst: v.priceInclGst ?? v.price,
         mrp: v.mrp ?? null,
+        available: null,
       })),
     }))
   }
@@ -79,6 +80,8 @@ function normalizeProducts(rows) {
         priceInclGst: v.priceInclGst != null ? Number(v.priceInclGst) : undefined,
         label: v.label ?? match?.label ?? (Number.isInteger(litres) ? `${litres}L can` : `${v.sizeMl} ml bottle`),
         mrp: v.mrp ?? match?.mrp ?? null,
+        // ADR-0033: live sellable units ride the catalog payload (honest scarcity).
+        available: v.available != null ? Number(v.available) : null,
       }
     })
     const priced = sizes.filter((s) => s.priceInclGst != null || s.price != null)
@@ -93,6 +96,9 @@ function normalizeProducts(rows) {
       category: fallback?.category ?? 'staples',
       img: mainImg,
       logo: fallback?.logo,
+      // ADR-0033: merchandising rank + newest released batch from the catalog.
+      sortRank: p.sortRank ?? fallback?.sortRank ?? 100,
+      currentBatch: p.currentBatch ?? null,
       badge: p.badge ?? fallback?.badge ?? '',
       desc: p.shortDesc ?? fallback?.desc ?? '',
       longDesc: p.longDesc ?? fallback?.longDesc ?? undefined,

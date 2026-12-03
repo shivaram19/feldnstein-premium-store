@@ -80,7 +80,9 @@ export default function ProductDetailView({ productId }) {
   const ctaOnScreen = useOnScreen(ctaRowRef)
 
   const priceOf = s => s.priceInclGst ?? s.price ?? 0
-  const current = sizes.find(s => s.variantId === chosen) ?? sizes[0]
+  // Default to the first IN-STOCK variant (Baymard: don't set the shopper up
+  // for a dead-end default); fall back to sizes[0] only when everything is out.
+  const current = sizes.find(s => s.variantId === chosen) ?? sizes.find(s => s.available !== 0) ?? sizes[0]
   const price = current ? priceOf(current) : product?.price ?? 0
   const mrp = current?.mrp ?? null
   const gallery = product?.gallery ?? [product?.img].filter(Boolean)
@@ -174,7 +176,7 @@ export default function ProductDetailView({ productId }) {
             <PriceBlock price={price} mrp={mrp} offer={product.offer ?? null} qty={qty} />
 
             <VariantSelector
-              options={sizes.map(s => ({ variantId: s.variantId, label: s.label, sizeMl: s.sizeMl, price: priceOf(s), mrp: s.mrp ?? null }))}
+              options={sizes.map(s => ({ variantId: s.variantId, label: s.label, sizeMl: s.sizeMl, price: priceOf(s), mrp: s.mrp ?? null, available: s.available ?? null }))}
               value={current?.variantId}
               onChange={setChosen}
             />
@@ -185,10 +187,10 @@ export default function ProductDetailView({ productId }) {
                 the action instead of gating it. */}
             <div ref={ctaRowRef} className="mt-6 flex flex-wrap items-stretch gap-3">
               <QuantityStepper qty={qty} onChange={setQty} />
-              <button id="detailAddBtn" className="btn btn-primary flex-1 min-w-[10rem] justify-center" disabled={!current} onClick={handleAddToCart}>
-                {t('pdp.addToCart')}
+              <button id="detailAddBtn" className="btn btn-primary flex-1 min-w-[10rem] justify-center" disabled={!current || current.available === 0} onClick={handleAddToCart}>
+                {current?.available === 0 ? 'Sold out' : t('pdp.addToCart')}
               </button>
-              <button id="detailBuyNowBtn" className="btn btn-gold flex-1 min-w-[10rem] justify-center" disabled={!current} onClick={handleBuyNow}>
+              <button id="detailBuyNowBtn" className="btn btn-gold flex-1 min-w-[10rem] justify-center" disabled={!current || current.available === 0} onClick={handleBuyNow}>
                 {t('pdp.buyNow')}
               </button>
             </div>

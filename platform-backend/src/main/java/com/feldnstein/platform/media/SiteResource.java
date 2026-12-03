@@ -2,6 +2,8 @@ package com.feldnstein.platform.media;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.feldnstein.platform.commerce.fulfillment.StockAllocator;
+import com.feldnstein.platform.gaanugu.catalog.CatalogInfoService;
 import com.feldnstein.platform.gaanugu.catalog.OilProduct;
 import com.feldnstein.platform.gaanugu.catalog.ProductVariant;
 import com.feldnstein.platform.gaanugu.settings.PriceConfig;
@@ -29,6 +31,8 @@ public class SiteResource {
     @Inject ProductMarketingRepository marketing;
     @Inject MediaService mediaService;
     @Inject ObjectMapper mapper;
+    @Inject CatalogInfoService catalogInfo;
+    @Inject StockAllocator stockAllocator;
 
     private record CacheEntry(Object body, Instant expires) {}
     private volatile CacheEntry productsCache;
@@ -43,12 +47,15 @@ public class SiteResource {
             return ok(cached.body());
         }
         List<Map<String, Object>> out = new ArrayList<>();
-        for (OilProduct p : OilProduct.<OilProduct>list("active", true)) {
+        // ADR-0033: owner-controlled merchandising order — the first card is
+        // where carousel attention lands, so it is a business decision.
+        for (OilProduct p : OilProduct.<OilProduct>list("active = ?1 order by sortRank asc, id asc", true)) {
             Map<String, Object> pm = new LinkedHashMap<>();
             pm.put("id", p.id);
             pm.put("code", p.code);
             pm.put("name", p.name);
             pm.put("oilSource", p.oilSource.name());
+            pm.put("sortRank", p.sortRank);
             ProductMarketing mkt = marketing.find("product.id", p.id).firstResult();
             if (mkt != null) {
                 if (mkt.badge != null) pm.put("badge", mkt.badge);
@@ -60,6 +67,12 @@ public class SiteResource {
                     pm.put("imageAlt", mkt.cardAsset.altText == null ? p.name : mkt.cardAsset.altText);
                 }
             }
+            // ADR-0033: the newest released batch rides the catalog payload so
+            // cards can state provenance without a per-card fetch.
+            catalogInfo.currentReleasedBatch(p.id).ifPresent(b ->
+                    pm.put("currentBatch", Map.of(
+                            "batchCode", b.get("batchCode"),
+                            "pressDate", b.get("pressDate"))));
             List<Map<String, Object>> varOut = new ArrayList<>();
             for (ProductVariant v : ProductVariant.<ProductVariant>list("product", p)) {
                 Map<String, Object> vm = new LinkedHashMap<>();
@@ -74,6 +87,9 @@ public class SiteResource {
                     vm.put("gstPct", price.gstPct);
                     vm.put("priceInclGst", price.amountInclGst());
                 }
+                // ADR-0033: live sellable units for honest scarcity display;
+                // the cart still enforces stock authoritatively at add time.
+                vm.put("available", stockAllocator.sellableUnits(v));
                 varOut.add(vm);
             }
             pm.put("variants", varOut);
@@ -81,6 +97,12 @@ public class SiteResource {
         }
         productsCache = new CacheEntry(out, Instant.now().plusSeconds(TTL_SECONDS));
         return ok(out);
+    }
+
+    /** Test seam: drop the 60s in-memory caches so tests see freshly seeded rows. */
+    void evictCaches() {
+        productsCache = null;
+        contentCache = null;
     }
 
     @GET

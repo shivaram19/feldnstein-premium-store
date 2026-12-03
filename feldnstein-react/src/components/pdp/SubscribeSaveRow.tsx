@@ -19,15 +19,14 @@ export default function SubscribeSaveRow({ checked, onChange, price }: {
   const discounted = Math.round(price * (1 - SUBSCRIBE_DISCOUNT_PERCENT / 100) * 100) / 100
   return (
     <div
-      role="switch"
-      aria-checked={checked}
-      tabIndex={-1}
       onClick={() => onChange(!checked)}
       className={`mt-3 flex items-start gap-3 rounded-2xl border p-4 cursor-pointer transition-colors ${checked ? 'border-brand-forest bg-brand-forest/5' : 'border-brand-border bg-white'}`}
       data-testid="subscribe-save"
     >
-      {/* p-1/-m-1 wraps the 32px switch in a 40px thumb target (Fitts/WCAG 2.5.8) */}
-      <span className="inline-flex p-1 -m-1">
+      {/* p-1/-m-1 wraps the 32px switch in a 40px thumb target (Fitts/WCAG 2.5.8).
+          stopPropagation: the Radix button already toggles via onCheckedChange —
+          without it the click bubbles to the row and fires a second, duplicate PUT. */}
+      <span className="inline-flex p-1 -m-1" onClick={e => e.stopPropagation()}>
         <Switch checked={checked} onCheckedChange={onChange} ariaLabel="Subscribe and save 10 percent" />
       </span>
       <div className="min-w-0">

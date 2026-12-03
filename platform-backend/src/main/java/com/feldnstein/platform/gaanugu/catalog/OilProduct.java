@@ -34,4 +34,8 @@ public class OilProduct extends PanacheEntity {
 
     @Column(nullable = false)
     public boolean active = true;
+
+    /** ADR-0033: owner-controlled merchandising order for /site/products (lower leads). */
+    @Column(name = "sort_rank", nullable = false)
+    public int sortRank = 100;
 }
