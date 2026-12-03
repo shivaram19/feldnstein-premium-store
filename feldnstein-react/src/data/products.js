@@ -19,9 +19,8 @@ export const products = [
     priceRange: '₹625 – ₹2,900',
     category: 'staples',
     img: assetUrl('/assets/img/img-02.jpg'),
-    // Peanut mark: Vecteezy Free License (attribution required — keep the
-    // credit line if the asset stays): https://www.vecteezy.com/free-png/peanut
-    logo: assetUrl('/assets/img/oils/groundnut-peanut.png'),
+    // Rail/comparison mark: client-owned ingredient logo (no license burden).
+    logo: assetUrl('/assets/img/oils/groundnut-logo.jpg'),
     badge: 'Single-Origin Harvest',
     desc: 'Cold-pressed from heirloom Saurashtra groundnuts in slow-turning stone Gaanuga.',
     tagline: 'Saurashtra peanuts · Bull-driven Gaanuga · Wood pressed & cold pressed · Unrefined · Lab-tested',
@@ -71,7 +70,7 @@ export const products = [
     priceRange: '₹600 – ₹2,775',
     category: 'staples therapeutic',
     img: assetUrl('/assets/img/img-03.jpg'),
-    logo: assetUrl('/assets/img/oils/coconut.jpg'),
+    logo: assetUrl('/assets/img/oils/coconut-logo.jpg'),
     badge: 'Sun-Dried Copra',
     desc: 'Extracted from natural sun-dried coastal copra. Solidifies naturally in cold weather.',
     tagline: 'Coastal copra · Sun-dried · Bull-driven Gaanuga · Wood pressed & cold pressed · Virgin',
@@ -121,7 +120,7 @@ export const products = [
     priceRange: '₹800 – ₹3,875',
     category: 'therapeutic',
     img: assetUrl('/assets/img/img-04.jpg'),
-    logo: assetUrl('/assets/img/oils/sesame.jpg'),
+    logo: assetUrl('/assets/img/oils/sesame-logo.jpg'),
     badge: 'Ayurvedic Grade',
     desc: 'Crushed slowly from native black sesame seeds with natural palm jaggery binding.',
     tagline: 'Native black sesame · Bull-driven Gaanuga · Wood pressed & cold pressed · Ayurvedic grade · Lab-tested',
@@ -171,7 +170,7 @@ export const products = [
     priceRange: '₹800 – ₹3,875',
     category: 'staples',
     img: assetUrl('/assets/img/img-05.jpg'),
-    logo: assetUrl('/assets/img/oils/sunflower.jpg'),
+    logo: assetUrl('/assets/img/oils/sunflower-logo.jpg'),
     badge: 'Open Pollinated Seeds',
     desc: 'Light golden cold-pressed oil with high natural Vitamin E and zero synthetic dewaxing.',
     tagline: 'Open-pollinated seeds · Bull-driven Gaanuga · Wood pressed & cold pressed · Unrefined · Lab-tested',

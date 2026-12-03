@@ -80,3 +80,11 @@ state; no new data model).
   Groundnut anchor also switched to a Vecteezy Free-License peanut PNG
   (attribution required — credit comment kept in products.js next to the
   logo field).
+- **Client-owned ingredient logos** (2026-12-03): rail/comparison marks now
+  use the client's own still-life logo set (`~/Downloads/feldnstein/assets/
+  logos/`, JPGs center-cropped to 400px) — groundnut (peanut-in-shell),
+  coconut, black-sesame spoon, sunflower. Replaces the Vecteezy PNG (and its
+  attribution burden) and the feldnstein.com bottle-shot circles; the
+  Vecteezy file and old crops are deleted from `public/`. Three more client
+  marks (safflower, mustard, nigella) exist in the source folder for future
+  catalog entries — not wired (YAGNI until those oils launch).
