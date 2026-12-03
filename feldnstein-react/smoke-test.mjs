@@ -157,6 +157,24 @@ check('description paragraph renders', (await page.$eval('#productStory', el => 
 check('nutrition table renders', (await page.$$('#nutritionTable tbody tr')).length >= 5)
 check('trust badges render', (await page.$$('.trust-badge')).length === 4)
 
+// Every Material Symbols ligature on the page must resolve to a glyph — an
+// unknown name renders as raw text (the 'jar' bug: "JAR" leaked onto the PDP).
+const brokenIcons = await page.evaluate(() => {
+  const names = [...new Set([...document.querySelectorAll('.material-symbols-outlined')].map(el => el.textContent.trim()).filter(Boolean))]
+  return names.filter(name => {
+    const s = document.createElement('span')
+    s.className = 'material-symbols-outlined'
+    s.style.cssText = 'position:absolute;visibility:hidden;font-size:24px'
+    s.textContent = name
+    document.body.appendChild(s)
+    const w = s.getBoundingClientRect().width
+    s.remove()
+    return w > 26
+  })
+})
+check('all icon ligatures resolve', brokenIcons.length === 0)
+if (brokenIcons.length) console.log('  broken icons:', brokenIcons.join(', '))
+
 // Selecting a variant updates the headline price
 const firstVariantPrice = await page.$eval('#variantGrid [role="radio"] .font-serif', el => el.textContent.trim())
 const headlinePrice = await page.$eval('#detailPrice', el => el.textContent.trim())

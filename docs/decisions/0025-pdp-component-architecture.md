@@ -161,3 +161,15 @@ tooling; named human owner accountable (§6).
   anchors MRP for the selection). Verified headless: scarcity in aria-label
   + visual, disabled card unselectable, first-oos default moves to 500ml,
   all-oos CTA reads "Sold out" disabled, orphan span 327px at 375w.
+- 2026-12-03 ("JAR" glyph leak — icon-ligature integrity): the Perfect For
+  panel's Pickling row rendered raw serif "JAR" over the label — the
+  Material Symbols build Google serves for the project's css2 URL predates
+  the `jar` icon, so the ligature never resolved and the fallback text
+  leaked into the layout. Systematic scan of all 53 icon names used in the
+  app (off-DOM span, natural width > 26px = unresolved) confirmed `jar` was
+  the ONLY broken name. Fix: `jar` → `water_bottle` (closest container
+  silhouette that the served font carries). Defense: smoke suite now
+  measures every rendered icon span's ligature and fails on any future
+  unresolved name — the bug class is caught at build time, not by the
+  client's eye. Verified: all 4 rows icon-aligned at 1440w; suite green
+  (36 checks).

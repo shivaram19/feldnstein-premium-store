@@ -42,7 +42,7 @@ export const products = [
       { icon: 'skillet', label: 'Deep Frying' },
       { icon: 'soup_kitchen', label: 'Sautéing' },
       { icon: 'dinner_dining', label: 'Cooking' },
-      { icon: 'jar', label: 'Pickling' },
+      { icon: 'water_bottle', label: 'Pickling' },
     ],
     ingredients: '100% Peanuts',
     storage: STORAGE,
