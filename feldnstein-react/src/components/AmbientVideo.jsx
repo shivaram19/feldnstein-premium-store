@@ -81,13 +81,9 @@ export default function AmbientVideo({
       {...rest}
     >
       <source data-src={lazy ? src : undefined} src={lazy ? undefined : src} type="video/mp4" />
-      {poster && (
-        <img
-          src={poster}
-          alt={ariaLabel || ''}
-          className="absolute inset-0 w-full h-full object-cover"
-        />
-      )}
+      {/* No <img> fallback here: children of <video> never render in modern
+          browsers, but the img still FETCHES — a duplicate download of the
+          poster the preload link and poster attribute already share. */}
     </video>
   )
 }

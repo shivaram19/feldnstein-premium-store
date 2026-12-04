@@ -137,7 +137,7 @@ export default function CollectionSection() {
             onClick={() => applyFilter('all')}
           >
             <span className={`rail-icon w-14 h-14 rounded-full border flex items-center justify-center overflow-hidden bg-white transition-colors ${filter === 'all' ? 'border-brand-forest' : 'border-brand-border'}`}>
-              <img src={assetUrl('/assets/img/emblem.png')} alt="FELD·N·STEIN emblem" className="w-full h-full object-cover" />
+              <img src={assetUrl('/assets/img/emblem.webp')} alt="FELD·N·STEIN emblem" className="w-full h-full object-cover" />
             </span>
             <span className={`text-[11px] font-bold uppercase tracking-wide whitespace-nowrap ${filter === 'all' ? 'text-brand-forest' : 'text-brand-subtle'}`}>All Oils</span>
             <span className={`h-0.5 w-8 rounded-full ${filter === 'all' ? 'bg-brand-forest' : 'bg-transparent'}`}></span>

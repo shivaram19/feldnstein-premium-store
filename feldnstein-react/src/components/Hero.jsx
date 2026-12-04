@@ -94,7 +94,7 @@ export default function Hero() {
         <AmbientVideo
           className="ambient-video absolute inset-0 w-full h-full object-cover"
           src={assetUrl('/assets/video/hero-cinematic.mp4')}
-          poster={assetUrl('/assets/video/hero-cinematic-poster.jpg')}
+          poster={assetUrl('/assets/video/hero-cinematic-poster.webp')}
           ariaLabel="Bulls circling the traditional gaanuga oil press at the Mothadaka farm"
         />
       )}
