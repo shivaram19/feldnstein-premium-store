@@ -66,3 +66,19 @@ final production architecture.
   Acceptable for interim; a real domain is the launch gate.
 - Migration path preserved: DB_* env vars are the only coupling to
   in-droplet Postgres.
+
+## Amendment — 2026-12-04 (admin console on the same origin)
+
+The RBAC admin SPA (`platform-admin/`) is deployed to the droplet at
+`https://168.144.181.10.sslip.io/admin` — built with `VITE_BASE=/admin/`
+and NO `VITE_API_BASE`, so its root-relative API calls are same-origin
+through the same Caddy host: no CORS change, no second hostname, no extra
+cost. Caddy routes `/admin*` to a gated static file server (everything else
+proxies to Quarkus). Because the console is internet-reachable while the
+backend still runs the demo Basic realm (ADR-0005), the admin path sits
+behind an ADDITIONAL Caddy `basic_auth` gate (bcrypt; credentials in the
+git-ignored `/access_token` file) — defense in depth until real auth lands.
+Verified headless: 401 without gate credentials, SPA boots with them, demo
+login (admin/admin123) reaches the full nav (Dashboard, Stock, Batches,
+Warehouses, Ledger, Procurement, Orders, QC). Admin redeploys are manual
+(build + scp) until CI is wired.
