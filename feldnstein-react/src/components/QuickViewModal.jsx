@@ -50,7 +50,7 @@ export default function QuickViewModal({ product, onClose }) {
         if (e.target === e.currentTarget) close()
       }}
     >
-      <div className="bg-white rounded-[2.5rem] border border-brand-border max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div className="bg-white rounded-[2.5rem] border border-brand-border max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90dvh] overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
         <button
           ref={closeBtnRef}
           onClick={close}

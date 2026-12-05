@@ -76,7 +76,7 @@ export default function CartView() {
 
   if (!loading && cart.lines.length === 0) {
     return (
-      <section className="min-h-[60vh] px-4 py-16" data-testid="cart-page">
+      <section className="min-h-[60svh] px-4 py-16" data-testid="cart-page">
         <div className="max-w-xl mx-auto flex flex-col items-center text-center gap-4 py-16">
           <span className="material-symbols-outlined text-5xl text-brand-charcoal/25">liquor</span>
           <h1 className="font-serif text-2xl font-bold text-brand-forest">Your cart is empty</h1>
@@ -88,7 +88,7 @@ export default function CartView() {
   }
 
   return (
-    <section className="min-h-[70vh] px-4 py-12" data-testid="cart-page">
+    <section className="min-h-[70svh] px-4 py-12" data-testid="cart-page">
       <div className="max-w-5xl mx-auto">
         <h1 className="font-serif text-3xl font-bold text-brand-forest">Your Cart {cart.itemCount > 0 && <span className="text-base font-sans font-normal text-brand-charcoal/50">({cart.itemCount} {cart.itemCount === 1 ? 'item' : 'items'})</span>}</h1>
 

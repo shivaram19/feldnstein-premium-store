@@ -25,7 +25,7 @@ export default function Gallery({ images, alt }: { images: string[]; alt: string
         </Dialog.Trigger>
         <Dialog.Content>
           <Dialog.HiddenTitle>{alt} — enlarged view</Dialog.HiddenTitle>
-          <img src={images[idx]} alt={alt} className="w-full max-h-[82vh] object-contain rounded-2xl bg-black" />
+          <img src={images[idx]} alt={alt} className="w-full max-h-[82svh] object-contain rounded-2xl bg-black" />
         </Dialog.Content>
       </Dialog>
 

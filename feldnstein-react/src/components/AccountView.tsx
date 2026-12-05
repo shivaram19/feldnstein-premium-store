@@ -32,7 +32,7 @@ export default function AccountView() {
 
   if (!customer) {
     return (
-      <section className="min-h-[60vh] px-4 py-16" data-testid="account-page">
+      <section className="min-h-[60svh] px-4 py-16" data-testid="account-page">
         <div className="max-w-xl mx-auto text-center flex flex-col items-center gap-4 py-16">
           <span className="material-symbols-outlined text-5xl text-brand-charcoal/25">lock</span>
           <h1 className="font-serif text-2xl font-bold text-brand-forest">Sign in to see your orders</h1>
@@ -52,7 +52,7 @@ export default function AccountView() {
   }
 
   return (
-    <section className="min-h-[70vh] px-4 py-12" data-testid="account-page">
+    <section className="min-h-[70svh] px-4 py-12" data-testid="account-page">
       <div className="max-w-3xl mx-auto">
         <h1 className="font-serif text-3xl font-bold text-brand-forest">My Orders</h1>
         {profile && (

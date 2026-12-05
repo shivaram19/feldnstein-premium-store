@@ -173,3 +173,32 @@ tooling; named human owner accountable (§6).
   unresolved name — the bug class is caught at build time, not by the
   client's eye. Verified: all 4 rows icon-aligned at 1440w; suite green
   (36 checks).
+- 2026-12-05 (height & viewport audit — every rule research-backed):
+  full inventory of height/viewport CSS against current documentation
+  (CSS Values L4 viewport units; [cssradar unit guidance](https://cssradar.com/blog/css-dvh-svh-lvh-viewport-units.html);
+  NN/g "illusion of completeness" as summarized in [fold research roundups](https://github.com/modiqo/stranger-test/blob/main/skills/clarity-fold/references/fold-experts.md)
+  and [St Andrews digital comms](https://digitalcommunications.wp.st-andrews.ac.uk/2020/09/21/scrolling-and-the-illusion-of-completeness/);
+  WCAG 2.5.8 / Apple HIG 44pt / Material 48dp touch targets).
+  MEASURED VIOLATION — false floor: hero bottom == viewport bottom exactly
+  (mobile 813/812, desktop 901/900), ticker fully below fold, no mobile cue
+  (NN/g: an exactly-filling hero suppresses scrolling; "a beautiful hero
+  that fills the viewport exactly is a conversion bug"). Fixes:
+  (1) hero floor now subtracts the next section's height —
+  `calc(100svh-4rem-6.5rem)` mobile (clears 64px tab bar + shows 41px of
+  the MOVING ticker: motion at the fold edge is the strongest directional
+  cue), `calc(100svh-5rem-3.5rem)` desktop (55px peek + existing cue);
+  (2) `[@media(max-height:720px)]:py-12` — spacing yields before signifiers
+  do, so short phones (667px) keep the peek instead of the hero sliding
+  under the tab bar; (3) unit correctness — `vh` is LARGEST-viewport per
+  spec: QuickViewModal `max-h-[90vh]`→`90dvh` (modals must track chrome;
+  90vh could clip under the URL bar), Gallery `82vh`→`82svh`, utility-page
+  floors (Cart/Track/Checkout/Account 60–70vh) and PolicyView
+  `min-h-screen`→`svh` equivalents (stable floors).
+  RULES CONFIRMED CORRECT (citation, no change): hero `svh` base choice;
+  14× `min-h-[40/44px]` touch targets (WCAG 2.5.8 AA ≥24px, HIG 44pt);
+  tab bar `h-16` + `env(safe-area-inset-bottom)` (HIG); header 64/80→56/64
+  shrink; floating actions `bottom-20` mobile (clear the 64px tab bar +
+  16px gap) / `bottom-6` desktop; sticky ATC (Baymard mobile-PDP canon);
+  `min-h` never `h` on text containers (content may grow — svh guidance).
+  Verified headless: ticker peek 41px @375×812, 41px @375×667, 55px
+  @1440×900; smoke ALL 36 CHECKS PASSED against the droplet backend.

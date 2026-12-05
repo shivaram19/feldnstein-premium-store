@@ -176,7 +176,7 @@ export default function CheckoutView() {
 
   if (step === 'done' && lastOrder) {
     return (
-      <section className="min-h-[70vh] flex items-center justify-center px-4 py-16" data-testid="order-confirmation">
+      <section className="min-h-[70svh] flex items-center justify-center px-4 py-16" data-testid="order-confirmation">
         <div className="max-w-lg w-full bg-white rounded-2xl border border-brand-border shadow-xl p-8 text-center">
           <span className="material-symbols-outlined text-5xl text-brand-forest">check_circle</span>
           <h1 className="font-serif text-2xl font-bold text-brand-forest mt-3">Order placed — thank you!</h1>
@@ -249,7 +249,7 @@ export default function CheckoutView() {
   }
 
   return (
-    <section className="min-h-[70vh] px-4 py-16" data-testid="checkout">
+    <section className="min-h-[70svh] px-4 py-16" data-testid="checkout">
       <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
         <div>
           <h1 className="font-serif text-3xl font-bold text-brand-forest">Checkout</h1>

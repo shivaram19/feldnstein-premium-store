@@ -46,7 +46,7 @@ export default function TrackOrder() {
   const cancelled = order?.status === 'CANCELLED'
 
   return (
-    <section className="min-h-[70vh] px-4 py-16" data-testid="track-order">
+    <section className="min-h-[70svh] px-4 py-16" data-testid="track-order">
       <div className="max-w-xl mx-auto">
         <h1 className="font-serif text-3xl font-bold text-brand-forest">Track your order</h1>
         <p className="text-sm text-brand-charcoal/60 mt-1">Enter the order code from your confirmation and your email.</p>
