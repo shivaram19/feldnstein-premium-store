@@ -122,8 +122,20 @@ public class SiteResource {
         return ok(out);
     }
 
-    /** Public, cache-immutable media byte serving. */
+    /**
+     * Public business parameters the storefront must display but never define
+     * (ADR-0038 derived-values rule): the subscription discount the backend
+     * actually charges, so client copy can never drift from the charge.
+     */
     @GET
+    @Path("/config")
+    public Map<String, Object> config() {
+        return Map.of("subscribeDiscountPct",
+                com.feldnstein.platform.commerce.order.CustomerOrder.SUBSCRIBE_DISCOUNT_RATE
+                        .multiply(java.math.BigDecimal.valueOf(100)).intValue());
+    }
+
+    /** Public, cache-immutable media byte serving. */    @GET
     @Path("/media/file/{key:.+}")
     @Produces("image/jpeg")
     public Response file(@PathParam("key") String key) {

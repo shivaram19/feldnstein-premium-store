@@ -1,6 +1,10 @@
 import Switch from '../ui/switch'
 import { inr } from '../../api/shopApi'
+import { useContent } from '../../context/ContentContext'
 
+/** Shipped fallback only — the live value comes from GET /site/config, the
+ *  same backend constant that computes the charge (ADR-0038 derived-values
+ *  rule: displayed math must be defined where it is charged). */
 export const SUBSCRIBE_DISCOUNT_PERCENT = 10
 
 /**
@@ -16,7 +20,9 @@ export default function SubscribeSaveRow({ checked, onChange, price }: {
   onChange: (checked: boolean) => void
   price: number
 }) {
-  const discounted = Math.round(price * (1 - SUBSCRIBE_DISCOUNT_PERCENT / 100) * 100) / 100
+  const { subscribeDiscountPct } = useContent()
+  const pct = subscribeDiscountPct ?? SUBSCRIBE_DISCOUNT_PERCENT
+  const discounted = Math.round(price * (1 - pct / 100) * 100) / 100
   return (
     <div
       onClick={() => onChange(!checked)}
@@ -27,13 +33,13 @@ export default function SubscribeSaveRow({ checked, onChange, price }: {
           stopPropagation: the Radix button already toggles via onCheckedChange —
           without it the click bubbles to the row and fires a second, duplicate PUT. */}
       <span className="inline-flex p-1 -m-1" onClick={e => e.stopPropagation()}>
-        <Switch checked={checked} onCheckedChange={onChange} ariaLabel="Subscribe and save 10 percent" />
+        <Switch checked={checked} onCheckedChange={onChange} ariaLabel={`Subscribe and save ${pct} percent`} />
       </span>
       <div className="min-w-0">
         <p className="text-sm font-bold text-brand-forest">
           Kitchen Reserve — Subscribe & Save
           <span className="ml-2 rounded-md bg-brand-ochre/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-ochreDeep">
-            Save {SUBSCRIBE_DISCOUNT_PERCENT}%
+            Save {pct}%
           </span>
         </p>
         <p className="mt-1 text-xs leading-relaxed text-brand-charcoal/70">

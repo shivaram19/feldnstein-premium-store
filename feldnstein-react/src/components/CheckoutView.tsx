@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react'
 import { useCart } from '../context/CartContext'
 import { useCustomer } from '../context/CustomerContext'
 import { shopApi, UPI_VPA, type CheckoutDetails } from '../api/shopApi'
+import { useContent } from '../context/ContentContext'
 
 declare global {
   interface Window {
@@ -36,6 +37,9 @@ const FIELDS: { key: keyof CheckoutDetails; label: string; placeholder: string; 
 
 /** Checkout: address form → demo payment → confirmation with order code. */
 export default function CheckoutView() {
+  // ADR-0038: the discount percent is displayed from the backend constant
+  // that charged it — never re-typed here.
+  const { subscribeDiscountPct } = useContent()
   const { cart, placeOrder, payOrder, lastOrder, setLastOrder, setView, showToast } = useCart()
   const { customer, profile, requestLink } = useCustomer()
   const [step, setStep] = useState<Step>('details')
@@ -197,7 +201,7 @@ export default function CheckoutView() {
             </div>
             {(lastOrder as { subscription?: boolean; discountTotal?: number }).subscription && (
               <p className="text-xs text-brand-herb mt-2" data-testid="subscription-discount">
-                Kitchen Reserve subscription applied — you saved {inr((lastOrder as { discountTotal?: number }).discountTotal ?? 0)} (10% off).
+                Kitchen Reserve subscription applied — you saved {inr((lastOrder as { discountTotal?: number }).discountTotal ?? 0)} ({subscribeDiscountPct ?? 10}% off).
               </p>
             )}
             {lastOrder.loyalty && lastOrder.loyalty.earned > 0 && (

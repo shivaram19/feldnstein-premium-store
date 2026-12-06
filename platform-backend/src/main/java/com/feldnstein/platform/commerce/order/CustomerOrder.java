@@ -34,6 +34,11 @@ import java.util.List;
 @Table(name = "customer_order")
 public class CustomerOrder extends PanacheEntity {
 
+    /** Standing Kitchen Reserve benefit — the ONE authoritative definition.
+     *  The storefront reads it via GET /site/config (ADR-0038 derived-values
+     *  rule); never re-type it in a client. */
+    public static final BigDecimal SUBSCRIBE_DISCOUNT_RATE = new BigDecimal("0.10");
+
     public enum Status { PENDING, PAID, CONFIRMED, SHIPPED, DELIVERED, CANCELLED }
 
     /** A priced line as handed to {@link #place} — the factory turns it into an OrderLine. */
@@ -141,7 +146,7 @@ public class CustomerOrder extends PanacheEntity {
             // Standing Kitchen Reserve benefit: 10% off the pre-tax base, GST scaled
             // proportionally so tax is computed on the price actually charged.
             BigDecimal discount = sub.amount()
-                    .multiply(new BigDecimal("0.10"))
+                    .multiply(SUBSCRIBE_DISCOUNT_RATE)
                     .setScale(2, java.math.RoundingMode.HALF_UP);
             BigDecimal discountedSub = sub.amount().subtract(discount);
             BigDecimal scaledGst = gst.amount().multiply(discountedSub)

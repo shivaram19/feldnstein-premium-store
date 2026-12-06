@@ -3,7 +3,7 @@ import Reveal from './Reveal'
 import QuickViewModal from './QuickViewModal'
 import AddToCart from './AddToCart'
 import StarRating from './StarRating'
-import { useContent } from '../context/ContentContext'
+import { useContent, useSectionHead } from '../context/ContentContext'
 import { useCart } from '../context/CartContext'
 import { useLanguage } from '../context/LanguageContext'
 import { inr, shopApi, assetUrl } from '../api/shopApi'
@@ -14,6 +14,7 @@ const CARD_WIDTH = 360
 export default function CollectionSection() {
   const { t } = useLanguage()
   const { products } = useContent()
+  const head = useSectionHead('collection')
   const { openProduct } = useCart()
   const [filter, setFilter] = useState('all')
   const [currentDot, setCurrentDot] = useState(0)
@@ -116,9 +117,9 @@ export default function CollectionSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal className="section-head">
           <div className="hairline-rule"></div>
-          <div className="section-label">{t('section.reserve')}</div>
-          <h2 className="section-title">The <em>absolute</em> reserve collection</h2>
-          <p className="section-sub">{t('collection.sub')}</p>
+          <div className="section-label">{head?.label ?? t('section.reserve')}</div>
+          <h2 className="section-title">{head?.title ?? <>The <em>absolute</em> reserve collection</>}</h2>
+          <p className="section-sub">{head?.sub ?? t('collection.sub')}</p>
         </Reveal>
         {/* Segregation rail (ADR-0031): logo-only anchors + active underline —
             recognition before reading (Treisman pre-attentive shapes; Paivio

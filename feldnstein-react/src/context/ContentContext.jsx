@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState } from 'react'
 import { products as defaultProducts, categories as defaultCategories } from '../data/products'
 import { testimonials as defaultTestimonials } from '../data/testimonials'
 import { inr, assetUrl } from '../api/shopApi'
+import { useLanguage } from './LanguageContext'
 
 const API_BASE = import.meta.env.VITE_SITE_API ?? ''
 const ContentCtx = createContext(null)
@@ -129,6 +130,11 @@ export function ContentProvider({ children }) {
     banner: null,
     testimonials: defaultTestimonials,
     ticker: null,
+    heads: null,
+    processCopy: null,
+    subscribe: null,
+    subscribeDiscountPct: null,
+    footerInfo: null,
     live: false,
   })
 
@@ -136,9 +142,13 @@ export function ContentProvider({ children }) {
     let cancelled = false
     ;(async () => {
       try {
-        const [products, content] = await Promise.all([
+        const [products, content, config] = await Promise.all([
           fetchJson('/site/products'),
           fetchJson('/site/content'),
+          // ADR-0038 derived-values rule: business parameters (subscription
+          // discount) come from the backend that charges them. Non-fatal on
+          // older backends — the shipped constant remains the fallback.
+          fetchJson('/site/config').catch(() => null),
         ])
         if (cancelled) return
         const hero = content['hero:main'] ? { ...content['hero:main'], imageUrl: abs(content['hero:main'].imageUrl) } : null
@@ -150,6 +160,13 @@ export function ContentProvider({ children }) {
           banner,
           testimonials: content['testimonials']?.items?.length ? normalizeTestimonials(content.testimonials.items) : defaultTestimonials,
           ticker: content['ticker:items']?.items?.length ? content['ticker:items'].items : null,
+          // ADR-0038: customer-editable copy blocks. Each consumer falls back
+          // per-field to the shipped static strings — a partial block is safe.
+          heads: content['section:heads'] ?? null,
+          processCopy: content['process:copy'] ?? null,
+          subscribe: content['subscribe:main'] ?? null,
+          footerInfo: content['footer:main'] ?? null,
+          subscribeDiscountPct: Number.isFinite(config?.subscribeDiscountPct) ? config.subscribeDiscountPct : null,
           live: true,
         })
       } catch {
@@ -164,4 +181,17 @@ export function ContentProvider({ children }) {
 
 export function useContent() {
   return useContext(ContentCtx)
+}
+
+/**
+ * ADR-0038: customer-edited head for one section ({label,title,sub}).
+ * Returns null when the buyer reads Telugu (the hand-written dictionary
+ * wins, ADR-0029) or when no override exists — callers fall back per-field.
+ */
+export function useSectionHead(key) {
+  const ctx = useContext(ContentCtx)
+  const { lang } = useLanguage()
+  if (lang !== 'en') return null
+  const h = ctx?.heads?.[key]
+  return h && typeof h === 'object' ? h : null
 }

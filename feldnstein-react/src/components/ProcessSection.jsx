@@ -3,6 +3,7 @@ import Reveal from './Reveal'
 import AmbientVideo from './AmbientVideo'
 import { assetUrl } from '../api/shopApi'
 import { useLanguage } from '../context/LanguageContext'
+import { useContent, useSectionHead } from '../context/ContentContext'
 
 const STEP_CARDS = [
   {
@@ -130,7 +131,12 @@ function StepCard({ card, anchorId }) {
 }
 
 export default function ProcessSection() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
+  const head = useSectionHead('process')
+  // ADR-0038: per-step copy overrides ({steps: {"1": {short,title,body}}}),
+  // English only — the Telugu step names stay dictionary-owned (ADR-0029).
+  const { processCopy } = useContent()
+  const stepOv = (id) => (lang === 'en' ? processCopy?.steps?.[String(id)] : null) ?? null
   const [activeStep, setActiveStep] = useState(0)
   const trackRef = useRef(null)
 
@@ -156,21 +162,26 @@ export default function ProcessSection() {
     }
   }
 
+  const cards = STEP_CARDS.map(c => {
+    const ov = stepOv(c.id)
+    return ov ? { ...c, title: ov.title ?? c.title, body: ov.body ?? c.body } : c
+  })
+
   return (
     <section id="process" className="py-20 lg:py-24 bg-white border-y border-brand-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal className="section-head">
           <div className="hairline-rule"></div>
-          <div className="section-label"><span className="material-symbols-outlined text-sm">history_edu</span> {t('section.process')}</div>
-          <h2 className="section-title">{t('process.title')}</h2>
-          <p className="section-sub">{t('process.sub')}</p>
+          <div className="section-label"><span className="material-symbols-outlined text-sm">history_edu</span> {head?.label ?? t('section.process')}</div>
+          <h2 className="section-title">{head?.title ?? t('process.title')}</h2>
+          <p className="section-sub">{head?.sub ?? t('process.sub')}</p>
         </Reveal>
 
         {/* Step segregation rail (ADR-0031 grammar extended): each preparation
             phase as an icon mark + label + active underline; on mobile it is
             the carousel's navigator, on desktop a quick-jump to the grid. */}
         <div className="flex justify-start lg:justify-center gap-5 sm:gap-9 mb-10 overflow-x-auto pb-2 px-1" data-testid="step-rail" role="tablist" aria-label="Preparation steps">
-          {STEP_CARDS.map((card, i) => {
+          {cards.map((card, i) => {
             const active = activeStep === i
             return (
               <button
@@ -185,7 +196,7 @@ export default function ProcessSection() {
                   <span className={`material-symbols-outlined text-xl ${active ? 'text-brand-forest' : 'text-brand-ochre'}`}>{card.icon}</span>
                 </span>
                 <span className={`text-[11px] font-bold uppercase tracking-wide whitespace-nowrap ${active ? 'text-brand-forest' : 'text-brand-subtle'}`}>
-                  <span className="mr-1 text-brand-ochre">{card.num}</span>{t(STEP_SHORT_KEYS[i])}
+                  <span className="mr-1 text-brand-ochre">{card.num}</span>{stepOv(card.id)?.short ?? t(STEP_SHORT_KEYS[i])}
                 </span>
                 <span className={`h-0.5 w-8 rounded-full ${active ? 'bg-brand-forest' : 'bg-transparent'}`}></span>
               </button>
@@ -207,14 +218,14 @@ export default function ProcessSection() {
           aria-label="Preparation steps"
           style={{ scrollbarWidth: 'none' }}
         >
-          {STEP_CARDS.map(card => (
+          {cards.map(card => (
             <div key={card.id} data-step-card className="w-[86%] sm:w-[58%] flex-none snap-center">
               <StepCard card={card} anchorId={undefined} />
             </div>
           ))}
         </div>
         <div className="hidden lg:grid lg:grid-cols-4 gap-6">
-          {STEP_CARDS.map(card => (
+          {cards.map(card => (
             <StepCard key={card.id} card={card} anchorId={`process-step-${card.id}`} />
           ))}
         </div>

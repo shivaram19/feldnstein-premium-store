@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Reveal from './Reveal'
 import MobileComparisonCarousel from './MobileComparisonCarousel'
 import { useLanguage } from '../context/LanguageContext'
+import { useSectionHead } from '../context/ContentContext'
 
 const ROWS = [
   {
@@ -46,6 +47,7 @@ const MOBILE_QUERY = '(max-width: 767px)'
 
 export default function MatrixSection() {
   const { t } = useLanguage()
+  const head = useSectionHead('matrix')
   const [isMobile, setIsMobile] = useState(() => window.matchMedia(MOBILE_QUERY).matches)
 
   useEffect(() => {
@@ -62,9 +64,9 @@ export default function MatrixSection() {
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10 mb-14">
             <div className="max-w-xl text-left">
               <div className="hairline-rule" style={{ marginLeft: 0, marginRight: 0 }}></div>
-              <div className="section-label"><span className="material-symbols-outlined text-sm">balance</span> {t('section.standard')}</div>
-              <h2 className="section-title !text-left">{t('matrix.title')}</h2>
-              <p className="section-sub !mt-3">{t('matrix.sub')}</p>
+              <div className="section-label"><span className="material-symbols-outlined text-sm">balance</span> {head?.label ?? t('section.standard')}</div>
+              <h2 className="section-title !text-left">{head?.title ?? t('matrix.title')}</h2>
+              <p className="section-sub !mt-3">{head?.sub ?? t('matrix.sub')}</p>
             </div>
           </div>
           <div className="bg-white rounded-3xl border border-brand-border shadow-sm overflow-hidden">

@@ -3,9 +3,13 @@ import Reveal from './Reveal'
 import { useCart } from '../context/CartContext'
 import { shopApi } from '../api/shopApi'
 import { useLanguage } from '../context/LanguageContext'
+import { useContent, useSectionHead } from '../context/ContentContext'
 
 export default function SubscriptionSection() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
+  const head = useSectionHead('subscribe')
+  const { subscribe } = useContent()
+  const subOv = lang === 'en' ? subscribe : null
   const { showToast } = useCart()
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -40,15 +44,15 @@ export default function SubscriptionSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal className="section-head">
           <div className="hairline-rule"></div>
-          <div className="section-label"><span className="material-symbols-outlined text-sm">sync</span> {t('section.subscribe')}</div>
-          <h2 className="section-title">How FELD·N·STEIN <em>Fits in Your Day</em></h2>
+          <div className="section-label"><span className="material-symbols-outlined text-sm">sync</span> {head?.label ?? t('section.subscribe')}</div>
+          <h2 className="section-title">{head?.title ?? <>How FELD·N·STEIN <em>Fits in Your Day</em></>}</h2>
         </Reveal>
         <Reveal as="div" className="max-w-5xl mx-auto mt-8">
           <div className="rounded-3xl bg-white border border-brand-border p-6 lg:p-8">
             <div className="flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-10">
               <div className="lg:max-w-sm">
-                <h3 className="font-serif text-2xl font-semibold text-brand-forest mb-2">{t('subscribe.heading')}</h3>
-                <p className="text-sm text-brand-subtle leading-relaxed">{t('subscribe.sub')}</p>
+                <h3 className="font-serif text-2xl font-semibold text-brand-forest mb-2">{subOv?.heading ?? t('subscribe.heading')}</h3>
+                <p className="text-sm text-brand-subtle leading-relaxed">{subOv?.sub ?? t('subscribe.sub')}</p>
               </div>
               <form onSubmit={handleSubscribe} className="flex-1 flex flex-col sm:flex-row gap-3.5" data-testid="subscribe-form">
                   <input

@@ -5,7 +5,7 @@ import { type OilProduct, gaanugu } from '../api/types'
 import { providerTone, tryParseJson, useAiGenerate } from '../api/marketing'
 
 /* ================= SITE CONTENT ================= */
-const TABS = ['Hero', 'Banner', 'Testimonials', 'Ticker', 'Products'] as const
+const TABS = ['Hero', 'Banner', 'Testimonials', 'Ticker', 'Headings', 'Process', 'Subscribe', 'Footer', 'Products', 'Advanced'] as const
 
 export function SiteContentScreen() {
   const [sub, setSub] = useState<(typeof TABS)[number]>('Hero')
@@ -22,7 +22,12 @@ export function SiteContentScreen() {
       {sub === 'Banner' && <BannerEditor />}
       {sub === 'Testimonials' && <TestimonialsEditor />}
       {sub === 'Ticker' && <TickerEditor />}
+      {sub === 'Headings' && <HeadingsEditor />}
+      {sub === 'Process' && <ProcessEditor />}
+      {sub === 'Subscribe' && <SubscribeEditor />}
+      {sub === 'Footer' && <FooterEditor />}
       {sub === 'Products' && <ProductsEditor />}
+      {sub === 'Advanced' && <AdvancedEditor />}
     </section>
   )
 }
@@ -310,5 +315,211 @@ function ProductsEditor() {
         )
       })}
     </>
+  )
+}
+
+/* ================= ADR-0038 editors =================
+   Typed-first (poka-yoke: the form makes malformed content unrepresentable),
+   empty fields are OMITTED on save so the storefront's per-field fallback
+   (override ?? shipped default) keeps working. Length limits come from the
+   measured layout envelopes (docs/research/customer-editable-content-
+   research.md §4/§6). */
+
+const HEAD_SECTIONS = [
+  { key: 'collection', label: 'Collection (the oils rail)' },
+  { key: 'process', label: 'Process (seed to bottle)' },
+  { key: 'matrix', label: 'Standard (comparison)' },
+  { key: 'subscribe', label: 'Subscribe' },
+  { key: 'testimonials', label: 'Testimonials' },
+] as const
+
+type HeadForm = Record<string, { label: string; title: string; sub: string }>
+
+function HeadingsEditor() {
+  const { payload, loading, save } = useBlock('section:heads')
+  const [form, setForm] = useState<HeadForm>({})
+  useEffect(() => {
+    if (!payload) return
+    const next: HeadForm = {}
+    for (const s of HEAD_SECTIONS) {
+      const h = (payload[s.key] ?? {}) as Record<string, unknown>
+      next[s.key] = { label: String(h.label ?? ''), title: String(h.title ?? ''), sub: String(h.sub ?? '') }
+    }
+    setForm(next)
+  }, [payload])
+  if (loading || !payload) return <LoadingRows cols={3} />
+  const set = (key: string, patch: Partial<{ label: string; title: string; sub: string }>) =>
+    setForm((f) => ({ ...f, [key]: { ...f[key], ...patch } }))
+  const submit = () => {
+    const out: Record<string, Record<string, string>> = {}
+    for (const s of HEAD_SECTIONS) {
+      const f = form[s.key]
+      const clean = Object.fromEntries(Object.entries(f ?? {}).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v))
+      if (Object.keys(clean).length) out[s.key] = clean
+    }
+    save(out)
+  }
+  return (
+    <BlockCard title="Section headings — blank field = shipped default stays">
+      {HEAD_SECTIONS.map((s) => (
+        <div key={s.key} style={{ border: '1px solid var(--hairline)', borderRadius: 8, padding: 12, marginBottom: 12 }}>
+          <div style={{ fontWeight: 700, fontSize: 12, marginBottom: 8 }}>{s.label}</div>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <Field label="Label (≤60)"><input className="input" maxLength={60} value={form[s.key]?.label ?? ''} onChange={(e) => set(s.key, { label: e.target.value })} /></Field>
+            <Field label="Title (≤90)"><input className="input" style={{ width: 320 }} maxLength={90} value={form[s.key]?.title ?? ''} onChange={(e) => set(s.key, { title: e.target.value })} /></Field>
+          </div>
+          <Field label="Subtitle (≤220)"><input className="input" style={{ width: '100%' }} maxLength={220} value={form[s.key]?.sub ?? ''} onChange={(e) => set(s.key, { sub: e.target.value })} /></Field>
+        </div>
+      ))}
+      <Button variant="gold" onClick={submit}>Save headings</Button>
+    </BlockCard>
+  )
+}
+
+const PROCESS_STEPS = [
+  { id: '1', name: 'Sourcing & Sun-Drying' },
+  { id: '2', name: 'Bull Pressing' },
+  { id: '3', name: 'Natural Settling' },
+  { id: '4', name: 'Bottling' },
+] as const
+
+type StepForm = Record<string, { short: string; title: string; body: string }>
+
+function ProcessEditor() {
+  const { payload, loading, save } = useBlock('process:copy')
+  const [form, setForm] = useState<StepForm>({})
+  useEffect(() => {
+    if (!payload) return
+    const steps = (payload.steps ?? {}) as Record<string, Record<string, unknown>>
+    const next: StepForm = {}
+    for (const s of PROCESS_STEPS) {
+      const st = steps[s.id] ?? {}
+      next[s.id] = { short: String(st.short ?? ''), title: String(st.title ?? ''), body: String(st.body ?? '') }
+    }
+    setForm(next)
+  }, [payload])
+  if (loading || !payload) return <LoadingRows cols={3} />
+  const set = (id: string, patch: Partial<{ short: string; title: string; body: string }>) =>
+    setForm((f) => ({ ...f, [id]: { ...f[id], ...patch } }))
+  const submit = () => {
+    const steps: Record<string, Record<string, string>> = {}
+    for (const s of PROCESS_STEPS) {
+      const clean = Object.fromEntries(Object.entries(form[s.id] ?? {}).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v))
+      if (Object.keys(clean).length) steps[s.id] = clean
+    }
+    save({ ...payload, steps })
+  }
+  return (
+    <BlockCard title="Process steps — blank field = shipped default stays">
+      {PROCESS_STEPS.map((s) => (
+        <div key={s.id} style={{ border: '1px solid var(--hairline)', borderRadius: 8, padding: 12, marginBottom: 12 }}>
+          <div style={{ fontWeight: 700, fontSize: 12, marginBottom: 8 }}>Step {s.id} — {s.name}</div>
+          <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+            <Field label="Rail label (≤20)"><input className="input" maxLength={20} value={form[s.id]?.short ?? ''} onChange={(e) => set(s.id, { short: e.target.value })} /></Field>
+            <Field label="Card title (≤60)"><input className="input" style={{ width: 300 }} maxLength={60} value={form[s.id]?.title ?? ''} onChange={(e) => set(s.id, { title: e.target.value })} /></Field>
+          </div>
+          <Field label="Card body (≤400)"><textarea className="input" style={{ width: '100%', minHeight: 64 }} maxLength={400} value={form[s.id]?.body ?? ''} onChange={(e) => set(s.id, { body: e.target.value })} /></Field>
+        </div>
+      ))}
+      <Button variant="gold" onClick={submit}>Save process copy</Button>
+    </BlockCard>
+  )
+}
+
+function SubscribeEditor() {
+  const { payload, loading, save } = useBlock('subscribe:main')
+  const [form, setForm] = useState({ heading: '', sub: '' })
+  useEffect(() => { if (payload) setForm({ heading: String(payload.heading ?? ''), sub: String(payload.sub ?? '') }) }, [payload])
+  if (loading || !payload) return <LoadingRows cols={2} />
+  const submit = () => {
+    const clean = Object.fromEntries(Object.entries(form).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v))
+    save(clean)
+  }
+  return (
+    <BlockCard title="Subscribe panel — blank field = shipped default stays">
+      <Field label="Heading (≤90)"><input className="input" style={{ width: '100%' }} maxLength={90} value={form.heading} onChange={(e) => setForm((f) => ({ ...f, heading: e.target.value }))} placeholder="Get First Press Access" /></Field>
+      <Field label="Pitch (≤220)"><textarea className="input" style={{ width: '100%', minHeight: 64 }} maxLength={220} value={form.sub} onChange={(e) => setForm((f) => ({ ...f, sub: e.target.value }))} /></Field>
+      <Button variant="gold" onClick={submit}>Save subscribe copy</Button>
+    </BlockCard>
+  )
+}
+
+function FooterEditor() {
+  const { payload, loading, save } = useBlock('footer:main')
+  const [form, setForm] = useState({ about: '', store: '', mill: '', email: '' })
+  useEffect(() => { if (payload) setForm({
+    about: String(payload.about ?? ''), store: String(payload.store ?? ''),
+    mill: String(payload.mill ?? ''), email: String(payload.email ?? ''),
+  }) }, [payload])
+  if (loading || !payload) return <LoadingRows cols={2} />
+  const submit = () => {
+    const clean = Object.fromEntries(Object.entries(form).map(([k, v]) => [k, v.trim()]).filter(([, v]) => v))
+    save(clean)
+  }
+  const emailBad = form.email.trim() !== '' && !/.+@.+\..+/.test(form.email.trim())
+  return (
+    <BlockCard title="Footer — blank field = shipped default stays">
+      <Field label="Brand blurb (≤240)"><textarea className="input" style={{ width: '100%', minHeight: 64 }} maxLength={240} value={form.about} onChange={(e) => setForm((f) => ({ ...f, about: e.target.value }))} /></Field>
+      <Field label="Store address (≤120)"><input className="input" style={{ width: '100%' }} maxLength={120} value={form.store} onChange={(e) => setForm((f) => ({ ...f, store: e.target.value }))} /></Field>
+      <Field label="Mill address (≤120)"><input className="input" style={{ width: '100%' }} maxLength={120} value={form.mill} onChange={(e) => setForm((f) => ({ ...f, mill: e.target.value }))} /></Field>
+      <Field label="Contact email">
+        <input className="input" style={{ width: '100%', borderColor: emailBad ? 'var(--red, #b3261e)' : undefined }} value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} placeholder="contact@feldnstein.com" />
+        {emailBad && <div style={{ fontSize: 11, color: 'var(--red, #b3261e)', marginTop: 4 }}>That doesn’t look like an email address.</div>}
+      </Field>
+      <Button variant="gold" disabled={emailBad} onClick={submit}>Save footer</Button>
+    </BlockCard>
+  )
+}
+
+/* ---- Advanced: any block key, raw JSON (ADR-0038 rule 4) ---- */
+function AdvancedEditor() {
+  const [key, setKey] = useState('')
+  const [loadedKey, setLoadedKey] = useState<string | null>(null)
+  const [text, setText] = useState('')
+  const [busy, setBusy] = useState(false)
+  const toast = useToast()
+  let parseError: string | null = null
+  try { JSON.parse(text || 'null') } catch (e) { parseError = e instanceof Error ? e.message : 'invalid JSON' }
+  const load = async () => {
+    const k = key.trim()
+    if (!k) return
+    setBusy(true)
+    try {
+      const b = await api.get<{ payload: unknown }>(`/g/site-content/${encodeURIComponent(k)}`)
+      const raw = b?.payload
+      const parsed = typeof raw === 'string' ? tryParseJson(raw) : raw
+      setText(JSON.stringify(parsed ?? {}, null, 2))
+      setLoadedKey(k)
+    } catch {
+      setText('{}')
+      setLoadedKey(k)
+      toast('error', `No existing block "${k}" — saving will create it.`)
+    } finally { setBusy(false) }
+  }
+  const saveAdvanced = async () => {
+    if (!loadedKey || parseError) return
+    try {
+      await api.update(`/g/site-content/${encodeURIComponent(loadedKey)}`, { payload: text })
+      toast('success', `Saved ${loadedKey}`)
+    } catch (e) { toast('error', e instanceof Error ? e.message : String(e)) }
+  }
+  return (
+    <BlockCard title="Advanced — raw block editor (know the catalog in ADR-0038 before saving)">
+      <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
+        <input className="input" style={{ flex: 1 }} value={key} onChange={(e) => setKey(e.target.value)}
+          placeholder="block key — e.g. section:heads, hero:main, ticker:items" />
+        <Button variant="ghost" disabled={busy || !key.trim()} onClick={load}>{busy ? 'Loading…' : 'Load'}</Button>
+      </div>
+      {loadedKey && (
+        <>
+          <textarea className="input" style={{ width: '100%', minHeight: 280, fontFamily: 'monospace', fontSize: 12 }}
+            value={text} onChange={(e) => setText(e.target.value)} spellCheck={false} />
+          {parseError
+            ? <div style={{ fontSize: 11, color: 'var(--red, #b3261e)', margin: '6px 0' }}>Invalid JSON: {parseError}</div>
+            : <div style={{ fontSize: 11, color: 'var(--muted)', margin: '6px 0' }}>Valid JSON — saving to “{loadedKey}”.</div>}
+          <Button variant="gold" disabled={!!parseError} onClick={saveAdvanced}>Save {loadedKey}</Button>
+        </>
+      )}
+    </BlockCard>
   )
 }

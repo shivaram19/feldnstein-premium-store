@@ -1,12 +1,13 @@
 import Reveal from './Reveal'
 import TestimonialCard from './TestimonialCard'
-import { useContent } from '../context/ContentContext'
+import { useContent, useSectionHead } from '../context/ContentContext'
 import { testimonialSubtitle } from '../data/testimonials'
 import { useLanguage } from '../context/LanguageContext'
 
 export default function TestimonialsSection() {
   const { t } = useLanguage()
   const { testimonials } = useContent()
+  const head = useSectionHead('testimonials')
   const items = Array.isArray(testimonials) ? testimonials : []
 
   return (
@@ -14,9 +15,9 @@ export default function TestimonialsSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal className="section-head">
           <div className="hairline-rule"></div>
-          <div className="section-label"><span className="material-symbols-outlined text-sm">reviews</span> {t('section.testimonials')}</div>
-          <h2 className="section-title">{t('testimonials.title')}</h2>
-          {testimonialSubtitle && <p className="section-sub">{testimonialSubtitle}</p>}
+          <div className="section-label"><span className="material-symbols-outlined text-sm">reviews</span> {head?.label ?? t('section.testimonials')}</div>
+          <h2 className="section-title">{head?.title ?? t('testimonials.title')}</h2>
+          {(head?.sub ?? testimonialSubtitle) && <p className="section-sub">{head?.sub ?? testimonialSubtitle}</p>}
         </Reveal>
         {items.length === 0 ? (
           <Reveal className="rounded-2xl bg-white border border-brand-border p-10 md:p-14 text-center">
