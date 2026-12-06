@@ -67,3 +67,35 @@ established the field's consensus:
 - Argus eval directory (`~/Documents/argus-eval`) is disposable.
 - If CI ever needs agent-authored steps at run time, Stagehand is the
   pre-researched upgrade path (Module 7).
+
+## Amendment — 2026-12-05 (PaperCoder as the papers→code stage)
+
+[Paper2Code / PaperCoder](https://github.com/going-doer/paper2code) (Seo,
+Baek, Lee, Hwang — ICLR 2026; planning→analysis→coding multi-agent pipeline)
+is adopted as the standing tool for turning research papers into working
+code — with a strict precedence rule, because a code-availability audit of
+our literature modules (5 Dec 2026) found most key papers already ship
+official or community code:
+
+  official repo  >  community implementation  >  PaperCoder  >  skip
+
+Audit results: Mind2Web/WebArena/SeeAct/UGround/WebVoyager/SWE-agent/
+OpenHands/browser-use/Stagehand — official code exists. Meta TestGen-LLM —
+unreleased by Meta, but Qodo's Cover-Agent is the accepted open
+implementation (use it, not PaperCoder). TRAP (Oxford RML) and BrowseSafe —
+release status tracked in the queue below.
+
+Setup: `~/Documents/research-tools/paper2code` (venv, openai 3.65 ready).
+Execution needs `OPENAI_API_KEY` (o3-mini, ~$0.50–0.70/paper) or the vLLM
+path on a GPU box. Input format: arXiv LaTeX source preferred
+(`run_latex.sh`), else PDF→JSON via s2orc-doc2json/grobid.
+
+Queue (papers worth generating when a key is present, ranked by stack value):
+1. TRAP harness — if Oxford hasn't released code: red-team our own agent
+   loop against persuasion injections (Module 5).
+2. Budget-constrained web-agent study (2026) — token-budget policy for
+   exploration runs.
+Rule for everything else: if official/community code appears, delete from
+the queue and evaluate that instead. PaperCoder output is research-grade
+code — it enters our stack only after the same deterministic-filter gate as
+any agent-authored test (Module 4 pattern).

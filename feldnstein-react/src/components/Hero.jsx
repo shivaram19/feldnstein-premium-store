@@ -100,7 +100,7 @@ export default function Hero() {
       )}
       <div className="absolute inset-0 bg-gradient-to-r from-brand-forestDark/95 via-brand-forestDark/70 to-brand-forestDark/25 pointer-events-none"></div>
       <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-brand-forestDark/70 to-transparent pointer-events-none"></div>
-      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 py-20 lg:py-36 w-full [@media(max-height:720px)]:py-12">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 py-20 lg:py-24 w-full [@media(max-height:720px)]:py-12">
         <div className="max-w-3xl">
           <Reveal className="section-label">
             <span className="material-symbols-outlined text-sm">eco</span> {t('hero.label')}
