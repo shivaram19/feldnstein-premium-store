@@ -120,9 +120,10 @@ export default function CollectionSection() {
           <h2 className="section-title">The <em>absolute</em> reserve collection</h2>
           <p className="section-sub">{t('collection.sub')}</p>
         </Reveal>
-        {/* Segregation rail (ADR-0031): product-photo anchors + label beneath +
-            active underline — recognition before reading (Treisman pre-attentive
-            shapes; Paivio dual coding). Replaces the single-pill non-choice. */}
+        {/* Segregation rail (ADR-0031): logo-only anchors + active underline —
+            recognition before reading (Treisman pre-attentive shapes; Paivio
+            dual coding). Labels removed 2026-12-06: the label-logos carry the
+            identity; names live in aria-labels for screen readers. */}
         <div
           className="flex justify-start sm:justify-center gap-5 sm:gap-9 mb-10 overflow-x-auto pb-2 px-1"
           data-testid="oil-rail"
@@ -132,24 +133,24 @@ export default function CollectionSection() {
           <button
             role="tab"
             aria-selected={filter === 'all'}
+            aria-label="All oils"
             data-testid="rail-item-all"
             className="rail-item flex flex-col items-center gap-2 shrink-0"
             onClick={() => applyFilter('all')}
           >
             <span className={`rail-icon w-14 h-14 rounded-full border flex items-center justify-center overflow-hidden bg-white transition-colors ${filter === 'all' ? 'border-brand-forest' : 'border-brand-border'}`}>
-              <img src={assetUrl('/assets/img/emblem.webp')} alt="FELD·N·STEIN emblem" className="w-full h-full object-cover" />
+              <img src={assetUrl('/assets/img/emblem.webp')} alt="" className="w-full h-full object-cover" />
             </span>
-            <span className={`text-[11px] font-bold uppercase tracking-wide whitespace-nowrap ${filter === 'all' ? 'text-brand-forest' : 'text-brand-subtle'}`}>All Oils</span>
             <span className={`h-0.5 w-8 rounded-full ${filter === 'all' ? 'bg-brand-forest' : 'bg-transparent'}`}></span>
           </button>
           {products.map(p => {
-            const short = p.name.replace('Bull Pressed ', '').replace(' (Copra)', '').replace(' Oil', '')
             const active = filter === p.id
             return (
               <button
                 key={p.id}
                 role="tab"
                 aria-selected={active}
+                aria-label={p.name}
                 data-testid={`rail-item-${p.id}`}
                 className="rail-item flex flex-col items-center gap-2 shrink-0"
                 onClick={() => applyFilter(p.id)}
@@ -159,7 +160,6 @@ export default function CollectionSection() {
                       mark through which the oil is recognized — not a generic crop. */}
                   <img src={p.logo ?? p.img} alt="" className="w-full h-full object-cover" loading="lazy" />
                 </span>
-                <span className={`text-[11px] font-bold uppercase tracking-wide whitespace-nowrap ${active ? 'text-brand-forest' : 'text-brand-subtle'}`}>{short}</span>
                 <span className={`h-0.5 w-8 rounded-full ${active ? 'bg-brand-forest' : 'bg-transparent'}`}></span>
               </button>
             )

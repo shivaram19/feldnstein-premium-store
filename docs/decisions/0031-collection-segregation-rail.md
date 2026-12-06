@@ -88,3 +88,8 @@ state; no new data model).
   Vecteezy file and old crops are deleted from `public/`. Three more client
   marks (safflower, mustard, nigella) exist in the source folder for future
   catalog entries — not wired (YAGNI until those oils launch).
+- **Logo-only rail** (2026-12-06, client directive): text labels beneath the
+  rail icons removed — the client logos are the recognition anchor ("people
+  can understand by seeing logos"). Product names move to `aria-label` on
+  each tab so screen readers and the smoke suite's `data-testid` selectors
+  are unaffected. Trivial presentation change under this record.
