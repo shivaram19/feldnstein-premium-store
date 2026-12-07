@@ -47,6 +47,12 @@ const CONTRACT = {
   'axeCriticalSerious.desktop': { max: 0, why: 'axe-core (Deque): critical/serious WCAG violations' },
 }
 // Every audited surface carries the same generic contract.
+CONTRACT['pdp.headerPctVp.mobile'] = { max: 10, why: 'NN/g sticky-header budget: chrome ≤10% of viewport' }
+CONTRACT['pdp.headerPctVp.desktop'] = { max: 10, why: 'NN/g sticky-header budget' }
+CONTRACT['pdp.buyAffordanceVp.mobile'] = { min: 1, why: 'Baymard mobile PDP: buy affordance (inline CTA or sticky bar) in first viewport' }
+CONTRACT['pdp.buyAffordanceVp.desktop'] = { min: 1, why: 'buy column above the fold' }
+CONTRACT['pdp.galleryAspect.mobile'] = { min: 0.95, why: 'square gallery (Baymard image primacy; one ratio across surfaces)' }
+CONTRACT['pdp.galleryAspect.desktop'] = { min: 0.95, why: 'square gallery' }
 for (const pfx of ['pdp', 'cart', 'checkout', 'track', 'account']) {
   CONTRACT[`${pfx}.smallTapTargets.mobile`] = { max: 0, why: `${pfx}: every tap target ≥40px` }
   CONTRACT[`${pfx}.contrastViolations.mobile`] = { max: 0, why: `${pfx}: WCAG 1.4.3 AA` }
@@ -150,6 +156,16 @@ async function measure(browser, vp, path = '', prefix = '') {
     // rail image integrity
     out.deadRailImages = [...document.querySelectorAll('[data-testid="oil-rail"] img')]
       .filter(i => !i.complete || i.naturalWidth === 0).length
+    // PDP spatial doctrine (docs/research/pdp-spatial-doctrine.md)
+    const hdr = document.querySelector('#siteHeader')
+    out.headerPctVp = hdr ? +(hdr.getBoundingClientRect().height / innerHeight * 100).toFixed(1) : 0
+    const cta = [...document.querySelectorAll('button')].find(x => /add to cart/i.test(x.textContent) && !x.closest('.fixed'))
+    const sticky = [...document.querySelectorAll('div.fixed')].find(el =>
+      /lg:hidden/.test(el.className) && el.getBoundingClientRect().height > 0 &&
+      ['none', 'matrix(1, 0, 0, 1, 0, 0)'].includes(getComputedStyle(el).transform) && el.getBoundingClientRect().bottom <= innerHeight + 1)
+    out.buyAffordanceVp = (cta && cta.getBoundingClientRect().bottom <= innerHeight) || sticky ? 1 : 0
+    const gal = document.querySelector('main .aspect-square, main figure')
+    out.galleryAspect = gal ? +((gal.getBoundingClientRect().height / gal.getBoundingClientRect().width) || 0).toFixed(2) : 0
     // section order (visual hierarchy skeleton)
     const order = ['hero', 'ticker', 'collection', 'process', 'matrix', 'subscription']
       .map(id => document.getElementById(id)?.getBoundingClientRect().top ?? null)
@@ -202,6 +218,8 @@ for (const vp of VIEWPORTS) {
       if (k === 'contrastDetail' || k === 'axeDetail') { if (v.length) results[`${prefix}${k}.${vp.name}`] = v; continue }
       // home-only metrics (fold cue, rail, section order) are skipped on PDP
       if (prefix && ['foldPeekPx', 'deadRailImages', 'sectionOrderOk'].includes(k)) continue
+      if (!prefix && ['headerPctVp', 'buyAffordanceVp', 'galleryAspect'].includes(k)) continue
+      if (prefix && prefix !== 'pdp.' && ['buyAffordanceVp', 'galleryAspect'].includes(k)) continue
       results[`${prefix}${k}.${vp.name}`] = v
     }
   }
