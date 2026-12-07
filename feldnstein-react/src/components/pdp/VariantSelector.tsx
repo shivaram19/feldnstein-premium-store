@@ -33,7 +33,13 @@ export default function VariantSelector({ options, value, onChange }: {
       <RadioGroup
         id="variantGrid"
         aria-label="Select variant"
-        className="mt-2 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3"
+        // Three-or-fewer variants render as ONE equal-width row on every
+        // viewport: the per-litre normalizer's job is side-by-side size
+        // comparison, and a wrapped orphan card breaks that comparison
+        // (measured 2026-12-07: mobile rendered 2+1 with the third card
+        // stretched full-width). Four-plus variants fall back to the 2-col
+        // grid with the orphan spanning its row.
+        className={`mt-2 grid gap-2.5 sm:gap-3 ${options.length <= 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-3'}`}
         // Items carry string values — the bound value must be a string too,
         // or Radix never matches and no radio ever renders checked.
         value={value != null ? String(value) : undefined}
@@ -52,9 +58,9 @@ export default function VariantSelector({ options, value, onChange }: {
             key={s.variantId}
             value={String(s.variantId)}
             disabled={soldOut}
-            // Odd card count on the 2-col mobile grid leaves a half-width
-            // orphan — the last card spans the row instead (alignment grid).
-            className={`p-2 sm:p-3 ${options.length % 2 === 1 && i === options.length - 1 ? 'col-span-2 sm:col-span-1' : ''} ${soldOut ? 'opacity-60 cursor-not-allowed' : ''}`}
+            // 2-col fallback only: odd count on THAT grid leaves a half-width
+            // orphan, which spans its row instead (alignment grid).
+            className={`p-2 sm:p-3 ${options.length > 3 && options.length % 2 === 1 && i === options.length - 1 ? 'col-span-2 sm:col-span-1' : ''} ${soldOut ? 'opacity-60 cursor-not-allowed' : ''}`}
             aria-label={`${s.label ?? `${s.sizeMl} ml`}, ${s.price} rupees${stockNote}`}
             onFocus={() => onChange(s.variantId)}
           >
