@@ -15,6 +15,13 @@ import { z } from 'zod'
 
 const API = (process.env.FELDNSTEIN_API ?? 'https://168.144.181.10.sslip.io').replace(/\/$/, '')
 
+/** Impact instrumentation: one JSON line per tool call on stderr. Agent
+ *  adoption is the earliest leading indicator of agentic-commerce impact
+ *  (docs/outcomes/client-impact.md) — count calls, never arguments. */
+function logCall(tool, ok) {
+  process.stderr.write(JSON.stringify({ at: new Date().toISOString(), tool, ok }) + '\n')
+}
+
 async function getJson(path) {
   const res = await fetch(`${API}${path}`)
   if (!res.ok) throw new Error(`${path} → HTTP ${res.status}`)
@@ -53,6 +60,7 @@ server.tool(
   {},
   async () => {
     const rows = await getJson('/site/products')
+    logCall('list_products', true)
     const lines = rows.map((p) => {
       const variants = (p.variants ?? [])
         .map((v) => {
@@ -76,6 +84,7 @@ server.tool(
     const rows = await getJson('/site/products')
     const p = findProduct(rows, code)
     if (!p) {
+      logCall('get_product', false)
       const known = rows.map((r) => `${r.code} (${r.name})`).join(', ')
       return { content: [{ type: 'text', text: `Unknown product "${code}". Known: ${known}` }], isError: true }
     }
@@ -98,6 +107,7 @@ server.tool(
     const variants = (p.variants ?? [])
       .map((v) => `  - ${v.sizeMl} ml (${v.sku}): ${inr(v.priceInclGst ?? v.price)}, stock ${v.available ?? 'n/a'}`)
       .join('\n')
+    logCall('get_product', true)
     return {
       content: [{
         type: 'text',
@@ -113,6 +123,7 @@ server.tool(
   {},
   async () => {
     const config = await getJson('/site/config')
+    logCall('get_policies', true)
     return {
       content: [{
         type: 'text',
