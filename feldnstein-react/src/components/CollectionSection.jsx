@@ -2,14 +2,13 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import Reveal from './Reveal'
 import QuickViewModal from './QuickViewModal'
 import AddToCart from './AddToCart'
-import StarRating from './StarRating'
 import { useContent, useSectionHead } from '../context/ContentContext'
 import { useCart } from '../context/CartContext'
 import { useLanguage } from '../context/LanguageContext'
 import { inr, shopApi, assetUrl } from '../api/shopApi'
 import { OIL_ID } from '../data/oilIds'
 
-const CARD_WIDTH = 360
+const CARD_WIDTH = 200
 
 export default function CollectionSection() {
   const { t } = useLanguage()
@@ -195,10 +194,14 @@ export default function CollectionSection() {
             ref={trackRef}
             onScroll={onTrackScroll}
             id="productCarousel"
-            className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-ochre rounded-2xl"
+            className="flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-ochre rounded-2xl sm:justify-center"
             style={{ scrollbarWidth: 'none', scrollPadding: '0 16px' }}
             role="region"
             aria-roledescription="carousel"
+            /* sm:justify-center balances the small tile row under the centered
+               rail. Safe only while tiles fit without overflow at sm+ (≈6 tiles
+               at 184px in the 7xl container); if the catalog outgrows that,
+               drop the centering — centered flex scroll clips its start edge. */
             aria-label="Products"
             tabIndex={0}
             onKeyDown={e => {
@@ -214,71 +217,68 @@ export default function CollectionSection() {
                 <Reveal
                   as="article"
                   key={product.id}
-                  className="product-item card-lift card-img-zoom arch-frame bg-white border border-brand-border flex flex-col min-w-[300px] sm:min-w-[340px] snap-start"
+                  className="product-item card-lift snap-start min-w-[168px] sm:min-w-[184px] max-w-[184px] flex flex-col"
                   style={{ display: show ? 'flex' : 'none' }}
                   data-category={product.category}
                 >
-                  <div className="relative">
-                    <button
-                      className="product-card-link block w-full"
-                      onClick={() => openProduct(product.id)}
-                      aria-label={`View ${product.name}`}
-                    >
-                      <img loading="lazy" src={product.img} alt={product.name} className="w-full h-64 object-cover" />
-                    </button>
-                    <span className="absolute top-4 left-1/2 -translate-x-1/2 text-[10px] font-bold uppercase tracking-wider bg-white/90 text-brand-forest rounded-full px-3 py-1">{product.badge}</span>
-                  </div>
-                  <div className="p-6 flex flex-col flex-1 text-center">
-                    <button
-                      className="product-card-link font-serif text-lg font-semibold text-brand-forest hover:text-brand-ochreDeep transition-colors py-1.5"
-                      onClick={() => openProduct(product.id)}
-                    >
-                      {product.name}
-                    </button>
-                    <p className="mt-1 text-xs text-brand-charcoal/70 leading-relaxed flex-1">{product.desc}</p>
-                    {ratings[product.id] && (
-                      <a
-                        href={`#product-${product.id}`}
-                        onClick={e => { e.preventDefault(); openProduct(product.id) }}
-                        className="mt-2 inline-flex items-center justify-center gap-1.5 py-2"
-                        data-testid="card-rating"
-                        aria-label={`${Number(ratings[product.id].average).toFixed(1)} stars, ${ratings[product.id].count} reviews — view ${product.name}`}
-                      >
-                        <StarRating rating={ratings[product.id].average} />
-                        <span className="text-xs font-semibold text-brand-charcoal/70">
-                          {Number(ratings[product.id].average).toFixed(1)} · {ratings[product.id].count} review{ratings[product.id].count === 1 ? '' : 's'}
-                        </span>
-                      </a>
+                  {/* Compact tile (Blinkit/quick-commerce grammar; Baymard
+                      product-list 2025: image-first scannability, consistent
+                      ratio, visible price, one-tap add). Full commerce detail
+                      lives one tap away on the PDP. */}
+                  <button
+                    className="product-card-link relative block w-full aspect-square rounded-2xl overflow-hidden bg-brand-warmCard border border-brand-border"
+                    onClick={() => openProduct(product.id)}
+                    aria-label={`View ${product.name}`}
+                  >
+                    <img loading="lazy" src={product.img} alt={product.name} className="w-full h-full object-cover" />
+                    {product.badge && (
+                      <span className="absolute top-2 left-2 text-[9px] font-bold uppercase tracking-wider bg-white/90 text-brand-forest rounded-full px-2 py-0.5">{product.badge}</span>
                     )}
-                    <div className="mt-4 flex items-baseline justify-center gap-2">
-                      <span className="font-serif text-xl font-bold text-brand-forest">{inr(product.price)}</span>
-                      {product.priceRange && <span className="text-xs text-brand-charcoal/50">Range: {product.priceRange}</span>}
-                    </div>
                     {(batchLabel(product.currentBatch) || (totalAvailable(product) != null && totalAvailable(product) > 0 && totalAvailable(product) <= 10)) && (
-                      <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5" data-testid="card-live-signals">
+                      <span className="absolute bottom-2 left-2 right-2 flex flex-wrap gap-1" data-testid="card-live-signals">
                         {batchLabel(product.currentBatch) && (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-brand-border bg-brand-warmCard px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-forest">
-                            <span className="material-symbols-outlined text-xs text-brand-ochre" aria-hidden="true">history</span>
+                          <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-brand-forest">
+                            <span className="material-symbols-outlined text-[10px] text-brand-ochre" aria-hidden="true">history</span>
                             {batchLabel(product.currentBatch)}
                           </span>
                         )}
                         {totalAvailable(product) != null && totalAvailable(product) > 0 && totalAvailable(product) <= 10 && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-brand-rust/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-brand-rust">
+                          <span className="inline-flex items-center rounded-full bg-brand-rust/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">
                             Only {totalAvailable(product)} left
                           </span>
                         )}
-                      </div>
+                      </span>
                     )}
-                    <div className="mt-4">
-                      <AddToCart product={product} />
-                    </div>
-                    <button
-                      className="btn btn-ghost mt-2 w-full quick-view-btn"
-                      onClick={e => openQuickView(product, e.currentTarget)}
-                    >
-                      Quick View
-                    </button>
+                  </button>
+                  <button
+                    className="product-card-link mt-1 text-left text-xs font-bold text-brand-forest leading-snug line-clamp-2 min-h-[40px] flex items-center hover:text-brand-ochreDeep transition-colors"
+                    onClick={() => openProduct(product.id)}
+                  >
+                    {product.name}
+                  </button>
+                  <div className="mt-0.5 flex items-baseline gap-1.5">
+                    <span className="text-sm font-bold text-brand-forest">{inr(product.price)}</span>
+                    {ratings[product.id] && (
+                      <a
+                        href={`#product-${product.id}`}
+                        onClick={e => { e.preventDefault(); openProduct(product.id) }}
+                        className="inline-flex items-center gap-0.5 min-h-[40px] px-1 -my-2.5 text-[10px] font-semibold text-brand-charcoal/70"
+                        data-testid="card-rating"
+                        aria-label={`${Number(ratings[product.id].average).toFixed(1)} stars, ${ratings[product.id].count} reviews — view ${product.name}`}
+                      >
+                        ★ {Number(ratings[product.id].average).toFixed(1)} ({ratings[product.id].count})
+                      </a>
+                    )}
                   </div>
+                  <div className="mt-2">
+                    <AddToCart product={product} compact />
+                  </div>
+                  <button
+                    className="quick-view-btn mt-0.5 text-[10px] font-semibold text-brand-subtle hover:text-brand-ochreDeep transition-colors self-start min-h-[40px] inline-flex items-center px-1 -my-1.5"
+                    onClick={e => openQuickView(product, e.currentTarget)}
+                  >
+                    Quick view
+                  </button>
                 </Reveal>
               )
             })}

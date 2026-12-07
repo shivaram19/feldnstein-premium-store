@@ -12,9 +12,10 @@ interface SizeOption {
 }
 
 /** Size/variant selector + add-to-cart button — used on product cards and the quick-view modal. */
-export default function AddToCart({ product, ghost, chosen: chosenProp, onChosenChange, onAdded }: {
+export default function AddToCart({ product, ghost, compact, chosen: chosenProp, onChosenChange, onAdded }: {
   product: { name: string; sizes?: SizeOption[] }
   ghost?: boolean
+  compact?: boolean
   chosen?: number
   onChosenChange?: (variantId: number) => void
   onAdded?: () => void
@@ -27,6 +28,22 @@ export default function AddToCart({ product, ghost, chosen: chosenProp, onChosen
 
   if (!current) return null
   const price = current.priceInclGst ?? current.price ?? 0
+
+  // Compact tile mode (Blinkit-pattern, research: Baymard product-list 2025):
+  // one tap adds the default variant; full variant choice lives on the PDP.
+  if (compact) {
+    return (
+      <button
+        className="quick-add min-h-[40px] w-full rounded-xl bg-brand-forest text-white text-xs font-bold hover:bg-brand-forestDark transition-colors"
+        onClick={() => {
+          addToCart(current.variantId, product.name, price, current.sizeMl)
+          onAdded?.()
+        }}
+      >
+        Add · {inr(price)}
+      </button>
+    )
+  }
 
   const setChosen = (variantId: number) => {
     if (chosenProp == null) setInternal(variantId)
