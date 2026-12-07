@@ -12,3 +12,4 @@ _site/
 
 # Client DigitalOcean API token (never commit)
 /access_token
+feldnstein-react/scripts/ui-perception/artifacts/

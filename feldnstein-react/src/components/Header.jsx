@@ -122,7 +122,7 @@ export default function Header() {
             <span className="w-9 h-9 lg:w-10 lg:h-10 rounded-full overflow-hidden border border-brand-forest/15 shadow-sm flex-none transition-transform duration-300 group-hover:scale-105">
               <img src={assetUrl('/assets/img/logo-green.jpg')} alt="" width="40" height="40" className="w-full h-full object-cover" />
             </span>
-            <span className="font-serif text-xl lg:text-2xl font-medium text-brand-forest tracking-[0.12em]">FELD·N·STEIN</span>
+            <span className="font-serif text-base sm:text-xl lg:text-2xl font-medium text-brand-forest tracking-[0.12em]">FELD·N·STEIN</span>
           </a>
           <nav className="hidden lg:flex items-center gap-8 text-sm font-semibold" aria-label="Primary">
             {NAV_LINKS.map(({ href, labelKey }) => (
@@ -131,7 +131,7 @@ export default function Header() {
               </a>
             ))}
           </nav>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             <button
               data-testid="lang-toggle"
               onClick={() => setLang(lang === 'en' ? 'te' : 'en')}

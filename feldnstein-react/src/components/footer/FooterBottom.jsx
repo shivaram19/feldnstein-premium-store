@@ -27,7 +27,7 @@ export default function FooterBottom() {
     <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/60">
       <div className="flex flex-col gap-1.5 items-center md:items-start">
         <p>© 2026 Feldnstein. All Rights Reserved. | Crafted with care, pressed with tradition.</p>
-        <p className="text-[10px] text-white/40">
+        <p className="text-[10px] text-white/70">
           Every photo and video on this site was shot at our Mothadaka mill. No AI-generated imagery.
         </p>
       </div>

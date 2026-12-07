@@ -1,0 +1,20 @@
+{
+  "url": "http://localhost:4174/",
+  "acceptedAt": "2026-12-07T04:55:25.718Z",
+  "results": {
+    "foldPeekPx.mobile": 41,
+    "smallTapTargets.mobile": 0,
+    "contrastViolations.mobile": 0,
+    "horizontalOverflowPx.mobile": 0,
+    "deadRailImages.mobile": 0,
+    "sectionOrderOk.mobile": 1,
+    "cls.mobile": 0.0085,
+    "foldPeekPx.desktop": 50,
+    "smallTapTargets.desktop": 4,
+    "contrastViolations.desktop": 0,
+    "horizontalOverflowPx.desktop": 0,
+    "deadRailImages.desktop": 0,
+    "sectionOrderOk.desktop": 1,
+    "cls.desktop": 0.0085
+  }
+}

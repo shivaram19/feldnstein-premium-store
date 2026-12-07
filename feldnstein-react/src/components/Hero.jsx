@@ -119,7 +119,7 @@ export default function Hero() {
       </div>
       {/* Scroll cue (ADR-0027): Nielsen — users scroll when the above-fold
           content signals there is more; the cue makes the promise explicit. */}
-      <p className="absolute bottom-5 right-5 z-10 hidden sm:block text-[10px] uppercase tracking-[0.15em] text-white/50">
+      <p className="absolute bottom-5 right-5 z-10 hidden sm:block text-[10px] uppercase tracking-[0.15em] text-white/70">
         {t('hero.caption')}
       </p>
       <a
