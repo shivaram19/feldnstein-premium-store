@@ -22,6 +22,12 @@ const HERE = dirname(fileURLToPath(import.meta.url))
 const URL_ARG = process.argv.find(a => a.startsWith('http')) ?? 'http://localhost:4174/'
 const UPDATE = process.argv.includes('--update-baseline')
 const BASELINE_PATH = join(HERE, 'baseline.json')
+// ADR-0042: when FELDNSTEIN_AGENT_INGEST is set, the run is recorded in the
+// agent observability store (admin console → Agent Runs). Ingestion failure
+// logs a warning and never fails the audit — the contract is with the site,
+// not the store. FELDNSTEIN_AGENT_AUTH is 'user:pass' or a full Basic header.
+const INGEST_BASE = process.env.FELDNSTEIN_AGENT_INGEST
+const INGEST_AUTH = process.env.FELDNSTEIN_AGENT_AUTH
 const ARTIFACTS = join(HERE, 'artifacts', new Date().toISOString().replace(/[:.]/g, '-'))
 mkdirSync(ARTIFACTS, { recursive: true })
 
@@ -202,6 +208,7 @@ async function measure(browser, vp, path = '', prefix = '') {
   return m
 }
 
+const startedAt = new Date().toISOString()
 const browser = await puppeteer.launch({
   executablePath: '/usr/bin/chromium', headless: 'new',
   args: ['--no-sandbox', '--disable-dev-shm-usage'],
@@ -238,15 +245,58 @@ let baseline = null
 try { baseline = JSON.parse(readFileSync(BASELINE_PATH, 'utf8')) } catch { /* first run */ }
 
 let failures = 0
+const eventRows = []
 for (const [key, rule] of Object.entries(CONTRACT)) {
   const v = results[key]
   if (v === undefined) { console.log(`SKIP  ${key} (not measured)`); continue }
   const bad = (rule.min !== undefined && v < rule.min) || (rule.max !== undefined && v > rule.max)
   const drift = baseline && baseline.results[key] !== undefined && baseline.results[key] !== v
   console.log(`${bad ? 'FAIL' : 'PASS'}  ${key} = ${v}  (contract ${rule.min !== undefined ? '≥' + rule.min : '≤' + rule.max}${drift ? `; baseline was ${baseline.results[key]}` : ''}) — ${rule.why}`)
+  eventRows.push({
+    spanKey: key, seq: 1, kind: 'CHECK',
+    status: bad ? 'FAIL' : 'PASS',
+    message: `value ${v} (contract ${rule.min !== undefined ? '≥' + rule.min : '≤' + rule.max})`,
+    meta: { value: v, contract: { min: rule.min, max: rule.max } },
+  })
   if (bad) failures++
 }
 
 console.log(`\nartifacts: ${ARTIFACTS}`)
+if (!UPDATE) await ingestRun(failures === 0 ? 'PASSED' : 'FAILED', eventRows)
 if (failures) { console.log(`${failures} contract violation(s)`); process.exit(1) }
 console.log('UI perception audit: contract satisfied')
+
+/** ADR-0042: post run + per-check span events + the raw report to the agent
+ *  observability store. Fire-and-forget: any failure is a warning, never an
+ *  audit failure. No-op unless FELDNSTEIN_AGENT_INGEST is set. */
+async function ingestRun(status, events) {
+  if (!INGEST_BASE) return
+  const runKey = `audit-${new Date().toISOString().slice(0, 10)}-${Math.random().toString(36).slice(2, 8)}`
+  const headers = { 'Content-Type': 'application/json' }
+  if (INGEST_AUTH) {
+    headers.Authorization = INGEST_AUTH.startsWith('Basic ') ? INGEST_AUTH
+      : 'Basic ' + Buffer.from(INGEST_AUTH).toString('base64')
+  }
+  const post = async (path, body) => {
+    const res = await fetch(INGEST_BASE.replace(/\/$/, '') + path, {
+      method: 'POST', headers, body: JSON.stringify(body),
+    })
+    if (!res.ok) throw new Error(`${path} → HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`)
+  }
+  try {
+    await post('/g/agent-runs', {
+      runKey, pipeline: 'ui-perception', origin: URL_ARG, status,
+      startedAt, finishedAt: new Date().toISOString(),
+      summary: { total: events.length, failed: events.filter((e) => e.status === 'FAIL').length },
+      meta: { artifacts: ARTIFACTS },
+    })
+    await post(`/g/agent-runs/${runKey}/events`, events)
+    await post(`/g/agent-runs/${runKey}/payloads`, {
+      kind: 'report', payloadKey: runKey,
+      body: JSON.stringify({ url: URL_ARG, at: new Date().toISOString(), results }),
+    })
+    console.log(`ingested as agent run ${runKey}`)
+  } catch (e) {
+    console.warn(`agent-run ingestion skipped: ${e.message}`)
+  }
+}

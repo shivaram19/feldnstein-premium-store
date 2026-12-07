@@ -20,6 +20,7 @@ import { AlertsScreen, SettingsScreen, AuditLogScreen, HoldReleaseScreen } from 
 import { CountsScreen } from './screens/counts'
 import { MediaScreen } from './screens/media'
 import { SiteContentScreen } from './screens/content'
+import { AgentRunsScreen } from './screens/agent-runs'
 import { ReportsScreen } from './screens/reports'
 import { MarketingScreen } from './screens/marketing'
 import { LoyaltyScreen } from './screens/loyalty'
@@ -170,6 +171,14 @@ const NAV: NavGroup[] = [
       N('g-marketing', '✨', 'Marketing', MarketingScreen,
         <>AI <em>marketing</em></>,
         'Copy assistant powered by the provider-fallback AI engine, plus newsletter subscribers.'),
+    ],
+  },
+  {
+    section: 'Agents', icon: '🤖',
+    items: [
+      N('g-agent-runs', '🤖', 'Agent Runs', AgentRunsScreen,
+        <>Agent <em>runs</em></>,
+        'Pipeline history — perception audits, TRAP evaluations: spans, verdicts, payloads.'),
     ],
   },
   {

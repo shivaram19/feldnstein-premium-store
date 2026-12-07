@@ -29,6 +29,20 @@ export interface YieldClaim {
   submittedBy?: string; submittedAt?: string; reviewedBy?: string; reviewedAt?: string
   rejectReason?: string; createdAt: string
 }
+/** ADR-0042 — one agent pipeline execution (SmithDB-style run header). */
+export interface AgentRun {
+  runKey: string; pipeline: string; origin?: string; status: string
+  startedAt: string; finishedAt?: string
+  summary?: Record<string, unknown>; meta?: Record<string, unknown>
+}
+export interface AgentSpan {
+  spanKey: string; seq: number; kind: string; status?: string
+  startedAt: string; finishedAt?: string; message?: string
+  meta?: Record<string, unknown>
+}
+export interface AgentPayloadPointer {
+  id: number; kind: string; payloadKey?: string; createdAt: string; sizeChars: number
+}
 export interface StockLevel {
   id: number; onHand: number; reserved: number; onHold?: number; unitCost?: number; expiryDate?: string
   variant?: ProductVariant & { product?: NamedRef }; batch?: NamedRef; warehouse?: NamedRef
