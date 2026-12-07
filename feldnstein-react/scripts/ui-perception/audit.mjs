@@ -13,6 +13,10 @@ import puppeteer from 'puppeteer-core'
 import { readFileSync, writeFileSync, mkdirSync } from 'fs'
 import { dirname, join } from 'path'
 import { fileURLToPath } from 'url'
+import { createRequire } from 'module'
+
+const require = createRequire(import.meta.url)
+const AXE_SOURCE = readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8')
 
 const HERE = dirname(fileURLToPath(import.meta.url))
 const URL_ARG = process.argv.find(a => a.startsWith('http')) ?? 'http://localhost:4174/'
@@ -39,6 +43,8 @@ const CONTRACT = {
   'cls.desktop': { max: 0.1, why: 'Core Web Vitals "good" threshold' },
   'deadRailImages.mobile': { max: 0, why: 'logo rail is the navigation identity (ADR-0031)' },
   'sectionOrderOk.desktop': { min: 1, why: 'hero→ticker→collection→process→matrix→subscription order' },
+  'axeCriticalSerious.mobile': { max: 0, why: 'axe-core (Deque): critical/serious WCAG violations — the industry floor' },
+  'axeCriticalSerious.desktop': { max: 0, why: 'axe-core (Deque): critical/serious WCAG violations' },
 }
 
 /* ---------- WCAG contrast helpers (computed in-page) ---------- */
@@ -143,6 +149,29 @@ async function measure(browser, vp) {
     return out
   })
   m.cls = await Promise.race([clsPromise, new Promise(r => setTimeout(() => r(0), 9500))])
+  // ADR-0040 §4 (research: ux-perception-people-and-repos.md): the Deque
+  // axe-core engine — the industry's deterministic floor (WebAIM-six and
+  // ~90 more rules). Violations carry selector + help so the report is
+  // fix-oriented, not just a count.
+  await page.addScriptTag({ content: AXE_SOURCE })
+  const axe = await page.evaluate(async () => {
+    const res = await window.axe.run(document, { resultTypes: ['violations'] })
+    const sev = { critical: 0, serious: 0, moderate: 0, minor: 0 }
+    const detail = []
+    for (const v of res.violations) {
+      sev[v.impact ?? 'minor'] += v.nodes.length
+      if (v.impact === 'critical' || v.impact === 'serious') {
+        detail.push({
+          id: v.id, impact: v.impact, help: v.help,
+          selectors: v.nodes.slice(0, 3).map(n => n.target.join(' ')),
+        })
+      }
+    }
+    return { sev, detail }
+  })
+  m.axeCriticalSerious = axe.sev.critical + axe.sev.serious
+  m.axeModerate = axe.sev.moderate
+  if (axe.detail.length) m.axeDetail = axe.detail
   await page.screenshot({ path: join(ARTIFACTS, `full-${vp.name}.png`), fullPage: true })
   await page.close()
   return m
@@ -157,7 +186,7 @@ const results = {}
 for (const vp of VIEWPORTS) {
   const m = await measure(browser, vp)
   for (const [k, v] of Object.entries(m)) {
-    if (k === 'contrastDetail') { if (v.length) results[`contrastDetail.${vp.name}`] = v; continue }
+    if (k === 'contrastDetail' || k === 'axeDetail') { if (v.length) results[`${k}.${vp.name}`] = v; continue }
     results[`${k}.${vp.name}`] = v
   }
 }

@@ -124,7 +124,7 @@ export default function Hero() {
       </p>
       <a
         href="#collection"
-        aria-label="Scroll to the collection"
+        aria-label={`${t('hero.scrollCue')} — scroll to the collection`}
         className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 hidden lg:flex flex-col items-center gap-1 text-white/70 hover:text-brand-ochre transition-colors"
       >
         <span className="text-[10px] font-bold uppercase tracking-[0.25em]">{t('hero.scrollCue')}</span>

@@ -196,7 +196,7 @@ export default function ProcessSection() {
                   <span className={`material-symbols-outlined text-xl ${active ? 'text-brand-forest' : 'text-brand-ochre'}`}>{card.icon}</span>
                 </span>
                 <span className={`text-[11px] font-bold uppercase tracking-wide whitespace-nowrap ${active ? 'text-brand-forest' : 'text-brand-subtle'}`}>
-                  <span className="mr-1 text-brand-ochre">{card.num}</span>{stepOv(card.id)?.short ?? t(STEP_SHORT_KEYS[i])}
+                  <span className="mr-1 text-brand-ochreInk">{card.num}</span>{stepOv(card.id)?.short ?? t(STEP_SHORT_KEYS[i])}
                 </span>
                 <span className={`h-0.5 w-8 rounded-full ${active ? 'bg-brand-forest' : 'bg-transparent'}`}></span>
               </button>
@@ -212,6 +212,7 @@ export default function ProcessSection() {
           ref={trackRef}
           onScroll={onTrackScroll}
           className="lg:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-6 px-6"
+          tabIndex={0} role="group" aria-label="Preparation steps — scroll horizontally"
           data-testid="step-carousel"
           role="region"
           aria-roledescription="carousel"

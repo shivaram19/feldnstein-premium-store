@@ -136,7 +136,7 @@ export default function Header() {
               data-testid="lang-toggle"
               onClick={() => setLang(lang === 'en' ? 'te' : 'en')}
               title={t('lang.note')}
-              aria-label={lang === 'en' ? 'Switch to Telugu' : 'Switch to English'}
+              aria-label={lang === 'en' ? 'తెలుగు — switch language to Telugu' : 'English — switch language to English'}
               className="min-h-[44px] h-9 px-2.5 rounded-full border border-brand-border text-[11px] font-bold tracking-wide text-brand-forest hover:bg-brand-warmCard transition-colors"
             >
               {t('lang.toggle')}

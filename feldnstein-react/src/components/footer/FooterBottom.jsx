@@ -33,7 +33,7 @@ export default function FooterBottom() {
       </div>
       <div className="flex items-center gap-4">
         <span className="flex items-center gap-2">
-          <span className="text-[10px] uppercase tracking-wider text-white/40">Find us</span>
+          <span className="text-[10px] uppercase tracking-wider text-white/70">Find us</span>
           {FIND_US.map(f => (
             <a key={f.label} href={f.href} target="_blank" rel="noopener noreferrer"
                className="hover:text-brand-ochre transition-colors underline-offset-2 hover:underline min-h-[40px] inline-flex items-center">
