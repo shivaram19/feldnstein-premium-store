@@ -2,8 +2,9 @@ name: deploy
 
 on:
   push:
-    # premium-redesign is the repo default branch (where PRs land); main is kept aligned
-    branches: [premium-redesign, main]
+    # Pages environment protection allows only premium-redesign; main pushes
+    # reach here via branch-sync's workflow_dispatch (ADR-0039 amendment).
+    branches: [premium-redesign]
   workflow_dispatch:
 
 permissions:
