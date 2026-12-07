@@ -4,6 +4,7 @@
 platform-backend/target/
 platform-admin/node_modules/
 platform-admin/dist/
+platform-mcp/node_modules/
 .tools/
 platform-backend/media/
 /media/

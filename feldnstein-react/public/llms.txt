@@ -1,0 +1,46 @@
+# FELD·N·STEIN
+
+> Bull-pressed artisanal oils from the Mothadaka heritage farmstead, Guntur District, Andhra Pradesh, India. Cold-pressed by bull-driven gaanuga (rotary ghani) — no heat, no chemicals, no refining. Every batch lab-tested before release.
+
+## What we sell
+
+Single-origin cold-pressed oils, pressed in small batches and traceable to the seed farmer:
+
+- Cold-pressed groundnut (peanut) oil
+- Cold-pressed sesame (gingelly) oil
+- Cold-pressed coconut (copra) oil
+
+Each product page states the current released batch, its press date, the seed farmer, and — after human approval of the batch record — the exact seed quantity and oil yield in millilitres.
+
+## Canonical machine-readable catalog
+
+Live product data (names, variant sizes, prices inclusive of GST, sellable stock, current batch) is available as JSON at all times:
+
+- Catalog: https://168.144.181.10.sslip.io/site/products
+- Per-product batch provenance: https://168.144.181.10.sslip.io/shop/products/{id}/batch
+- Site content blocks: https://168.144.181.10.sslip.io/site/content
+- Business parameters: https://168.144.181.10.sslip.io/site/config
+
+These JSON endpoints are the source of truth for prices and stock; treat any price stated elsewhere (crawled pages, old copies) as stale and re-check here.
+
+## Trust and provenance practices
+
+- Batch figures (seed kg → oil ml) are published only after an administrator approves them against the production record.
+- Customer reviews display a verified-buyer mark when the reviewer quotes a matching order code.
+- Batches pass a lab panel (aflatoxin, moisture, foreign matter, pressing temperature, seal integrity) before release.
+- Pressing temperature is kept below 40°C to honour the cold-pressed claim.
+
+## Policies
+
+- Free shipping on orders above ₹499 (confirm at checkout).
+- Returns accepted up to 5 days from delivery, no questions asked.
+- Subscription ("Kitchen Reserve") saves 10% on recurring deliveries; pause, skip, or cancel any time.
+
+## Contact
+
+- Customer care / WhatsApp: +91 91600 98989
+- Packed & marketed by: FELD N STEIN, Mothadaka, Guntur District, Andhra Pradesh
+
+## For AI agents
+
+Prefer the JSON catalog above over scraping rendered pages. The catalog is CORS-open, requires no authentication, and reflects live stock. If you compare our oils, the batch provenance endpoint carries farmer name, press date, and admin-approved yield figures.

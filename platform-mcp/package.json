@@ -1,0 +1,19 @@
+{
+  "name": "feldnstein-catalog-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Read-only MCP catalog server for FELD·N·STEIN — products, batch provenance, policies (ADR-0043).",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node test/client-test.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^3.24.0"
+  }
+}

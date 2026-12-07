@@ -79,6 +79,54 @@ export default function ProductDetailView({ productId }) {
   }, [productId])
   const ctaOnScreen = useOnScreen(ctaRowRef)
 
+  // ADR-0043: dynamic Product/Offer JSON-LD, built from the SAME sizes array
+  // that renders PriceBlock — parity by construction (the research-backed
+  // killer is feed/page price mismatch; here there is no second feed).
+  // Static index.html carries only Organization/WebSite, never prices.
+  useEffect(() => {
+    if (!product) return undefined
+    const offers = sizes.map(s => ({
+      '@type': 'Offer',
+      name: s.label,
+      sku: s.sku || undefined,
+      price: (s.priceInclGst ?? s.price ?? 0).toFixed(2),
+      priceCurrency: 'INR',
+      availability: s.available === 0
+        ? 'https://schema.org/OutOfStock'
+        : 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+    }))
+    const additional = []
+    if (batch?.mlPerKg != null) {
+      // ADR-0041: admin-approved figures only — the payload omits them otherwise.
+      additional.push(
+        { '@type': 'PropertyValue', name: 'seedQuantityKg', value: String(batch.seedsKg) },
+        { '@type': 'PropertyValue', name: 'oilYieldMl', value: String(batch.oilMl) },
+        { '@type': 'PropertyValue', name: 'oilMlPerKgSeed', value: String(batch.mlPerKg) },
+      )
+    }
+    if (batch?.farmerName) {
+      additional.push({ '@type': 'PropertyValue', name: 'seedFarmer', value: batch.farmerName })
+    }
+    const ld = {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: product.name,
+      description: product.longDesc ?? product.desc ?? undefined,
+      image: product.img ? [product.img] : undefined,
+      brand: { '@type': 'Brand', name: 'FELD·N·STEIN' },
+      offers,
+      additionalProperty: additional.length ? additional : undefined,
+    }
+    const tag = document.createElement('script')
+    tag.type = 'application/ld+json'
+    tag.id = 'pdp-jsonld'
+    tag.text = JSON.stringify(ld)
+    document.getElementById('pdp-jsonld')?.remove()
+    document.head.appendChild(tag)
+    return () => document.getElementById('pdp-jsonld')?.remove()
+  }, [product, sizes, batch])
+
   const priceOf = s => s.priceInclGst ?? s.price ?? 0
   // Default to the first IN-STOCK variant (Baymard: don't set the shopper up
   // for a dead-end default); fall back to sizes[0] only when everything is out.
