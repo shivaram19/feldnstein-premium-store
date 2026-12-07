@@ -18,7 +18,7 @@ export default function PolicyView({ policyKey }) {
         <button
           data-testid="policy-back"
           onClick={() => setView('home')}
-          className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-brand-forest/60 hover:text-brand-ochre transition-colors mb-4 min-h-[44px]"
+          className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-brand-forest/60 hover:text-brand-ochre transition-colors mb-4 min-h-[2.75rem]"
         >
           <span className="material-symbols-outlined text-sm" aria-hidden="true">arrow_back</span>
           Back to the collection

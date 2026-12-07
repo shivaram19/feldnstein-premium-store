@@ -12,7 +12,7 @@ export default function UspChips({ items }: { items: string[] }) {
       {items.map(item => (
         <li
           key={item}
-          className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-white px-3 py-1.5 text-[11px] font-semibold text-brand-forest"
+          className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-white px-3 py-1.5 text-[0.6875rem] font-semibold text-brand-forest"
         >
           <span className="material-symbols-outlined text-sm text-brand-ochre" aria-hidden="true">verified</span>
           {item}

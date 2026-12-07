@@ -17,10 +17,10 @@ export default function FooterBrand() {
         {footerInfo?.about ?? 'Handcrafted single-origin cold-pressed oils. Unheated, untreated, and extracted with traditional granite stone Gaanuga churners for pure bioavailability.'}
       </p>
       <div className="flex flex-wrap items-center gap-2">
-        <span className="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-[11px] font-bold uppercase flex items-center gap-1">
+        <span className="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-[0.6875rem] font-bold uppercase flex items-center gap-1">
           <span className="material-symbols-outlined text-xs text-brand-ochre">verified</span> Lab Verified · Batch 042
         </span>
-        <span className="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-[11px] font-bold uppercase flex items-center gap-1">
+        <span className="px-3 py-1 rounded-full bg-white/10 border border-white/20 text-white text-[0.6875rem] font-bold uppercase flex items-center gap-1">
           <span className="material-symbols-outlined text-xs text-brand-ochre">shield</span> FSSAI Certified Mill
         </span>
       </div>

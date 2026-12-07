@@ -36,7 +36,7 @@ export default function MobileComparisonCarousel({ rows }) {
   return (
     <div>
       <div className="flex items-center justify-between gap-4 mb-4">
-        <span className="text-[11px] font-bold uppercase tracking-widest text-brand-subtle" aria-live="polite">
+        <span className="text-[0.6875rem] font-bold uppercase tracking-widest text-brand-subtle" aria-live="polite">
           Comparison {index + 1} of {count}
         </span>
         <div className="flex items-center gap-2">
@@ -75,7 +75,7 @@ export default function MobileComparisonCarousel({ rows }) {
                     <span className="w-2.5 h-2.5 rounded-full bg-brand-rust"></span>
                     <span className="text-xs font-bold uppercase tracking-wider text-brand-rust">Commercial Baseline</span>
                   </div>
-                  <span className="text-[11px] text-brand-subtle font-medium">Refined Seed Oils</span>
+                  <span className="text-[0.6875rem] text-brand-subtle font-medium">Refined Seed Oils</span>
                 </div>
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="material-symbols-outlined text-base text-brand-rust flex-shrink-0">close</span>
@@ -89,7 +89,7 @@ export default function MobileComparisonCarousel({ rows }) {
                     <span className="w-2.5 h-2.5 rounded-full bg-brand-ochre"></span>
                     <span className="text-xs font-bold uppercase tracking-wider text-white">FELD·N·STEIN</span>
                   </div>
-                  <span className="text-[11px] text-white/90 font-medium">Vedic Gaanuga Mill</span>
+                  <span className="text-[0.6875rem] text-white/90 font-medium">Vedic Gaanuga Mill</span>
                 </div>
                 <div className="flex items-center gap-2 mb-1.5">
                   <span className="material-symbols-outlined text-base text-brand-ochre flex-shrink-0">check_circle</span>

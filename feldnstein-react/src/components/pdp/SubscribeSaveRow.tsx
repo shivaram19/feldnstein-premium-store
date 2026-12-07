@@ -38,7 +38,7 @@ export default function SubscribeSaveRow({ checked, onChange, price }: {
       <div className="min-w-0">
         <p className="text-sm font-bold text-brand-forest">
           Kitchen Reserve — Subscribe & Save
-          <span className="ml-2 rounded-md bg-brand-ochre/20 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-forest">
+          <span className="ml-2 rounded-md bg-brand-ochre/20 px-1.5 py-0.5 text-[0.625rem] font-bold uppercase tracking-wide text-brand-forest">
             Save {pct}%
           </span>
         </p>

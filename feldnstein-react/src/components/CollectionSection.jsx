@@ -217,7 +217,7 @@ export default function CollectionSection() {
                 <Reveal
                   as="article"
                   key={product.id}
-                  className="product-item card-lift snap-start min-w-[168px] sm:min-w-[184px] max-w-[184px] flex flex-col"
+                  className="product-item card-lift snap-start min-w-[168px] sm:min-w-[11.5rem] max-w-[11.5rem] flex flex-col"
                   style={{ display: show ? 'flex' : 'none' }}
                   data-category={product.category}
                 >
@@ -232,18 +232,18 @@ export default function CollectionSection() {
                   >
                     <img loading="lazy" src={product.img} alt={product.name} className="w-full h-full object-cover" />
                     {product.badge && (
-                      <span className="absolute top-2 left-2 text-[9px] font-bold uppercase tracking-wider bg-white/90 text-brand-forest rounded-full px-2 py-0.5">{product.badge}</span>
+                      <span className="absolute top-2 left-2 text-[0.5625rem] font-bold uppercase tracking-wider bg-white/90 text-brand-forest rounded-full px-2 py-0.5">{product.badge}</span>
                     )}
                     {(batchLabel(product.currentBatch) || (totalAvailable(product) != null && totalAvailable(product) > 0 && totalAvailable(product) <= 10)) && (
                       <span className="absolute bottom-2 left-2 right-2 flex flex-wrap gap-1" data-testid="card-live-signals">
                         {batchLabel(product.currentBatch) && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-brand-forest">
-                            <span className="material-symbols-outlined text-[10px] text-brand-ochre" aria-hidden="true">history</span>
+                          <span className="inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-0.5 text-[0.5625rem] font-bold uppercase tracking-wide text-brand-forest">
+                            <span className="material-symbols-outlined text-[0.625rem] text-brand-ochre" aria-hidden="true">history</span>
                             {batchLabel(product.currentBatch)}
                           </span>
                         )}
                         {totalAvailable(product) != null && totalAvailable(product) > 0 && totalAvailable(product) <= 10 && (
-                          <span className="inline-flex items-center rounded-full bg-brand-rust/90 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white">
+                          <span className="inline-flex items-center rounded-full bg-brand-rust/90 px-2 py-0.5 text-[0.5625rem] font-bold uppercase tracking-wide text-white">
                             Only {totalAvailable(product)} left
                           </span>
                         )}
@@ -251,7 +251,7 @@ export default function CollectionSection() {
                     )}
                   </button>
                   <button
-                    className="product-card-link mt-1 text-left text-xs font-bold text-brand-forest leading-snug line-clamp-2 min-h-[40px] flex items-center hover:text-brand-ochreDeep transition-colors"
+                    className="product-card-link mt-1 text-left text-xs font-bold text-brand-forest leading-snug line-clamp-2 min-h-[2.5rem] flex items-center hover:text-brand-ochreDeep transition-colors"
                     onClick={() => openProduct(product.id)}
                   >
                     {product.name}
@@ -262,7 +262,7 @@ export default function CollectionSection() {
                       <a
                         href={`#product-${product.id}`}
                         onClick={e => { e.preventDefault(); openProduct(product.id) }}
-                        className="inline-flex items-center gap-0.5 min-h-[40px] px-1 -my-2.5 text-[10px] font-semibold text-brand-charcoal/70"
+                        className="inline-flex items-center gap-0.5 min-h-[2.5rem] px-1 -my-2.5 text-[0.625rem] font-semibold text-brand-charcoal/70"
                         data-testid="card-rating"
                         aria-label={`${Number(ratings[product.id].average).toFixed(1)} stars, ${ratings[product.id].count} reviews — view ${product.name}`}
                       >
@@ -274,7 +274,7 @@ export default function CollectionSection() {
                     <AddToCart product={product} compact />
                   </div>
                   <button
-                    className="quick-view-btn mt-0.5 text-[10px] font-semibold text-brand-subtle hover:text-brand-ochreDeep transition-colors self-start min-h-[40px] inline-flex items-center px-1 -my-1.5"
+                    className="quick-view-btn mt-0.5 text-[0.625rem] font-semibold text-brand-subtle hover:text-brand-ochreDeep transition-colors self-start min-h-[2.5rem] inline-flex items-center px-1 -my-1.5"
                     onClick={e => openQuickView(product, e.currentTarget)}
                   >
                     Quick view

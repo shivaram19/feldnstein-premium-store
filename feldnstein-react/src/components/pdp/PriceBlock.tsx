@@ -27,7 +27,7 @@ export default function PriceBlock({ price, mrp, offer, qty, loyaltyPercent = 5 
     <div className="mt-5 rounded-2xl border border-brand-border bg-brand-warmCard p-4 sm:p-5" data-testid="price-block">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-brand-charcoal/80">
+          <span className="text-[0.625rem] font-bold uppercase tracking-wider text-brand-charcoal/80">
             {offerPrice ? 'Our Price' : 'Your Price'}
           </span>
           <div className="mt-0.5 flex items-baseline gap-2.5">
@@ -47,7 +47,7 @@ export default function PriceBlock({ price, mrp, offer, qty, loyaltyPercent = 5 
       </p>
       {/* Per-day cost (tension 2): the earned-premium defense — certainty
           priced in care vocabulary, never in discounts. */}
-      <p className="mt-1 text-[11px] text-brand-charcoal/75">
+      <p className="mt-1 text-[0.6875rem] text-brand-charcoal/75">
         ≈ {inr(Math.max(1, Math.round(price / 42)))} a day at typical family use
       </p>
 
@@ -56,10 +56,10 @@ export default function PriceBlock({ price, mrp, offer, qty, loyaltyPercent = 5 
           <span className="absolute inset-0 overflow-hidden rounded-xl pointer-events-none" aria-hidden="true">
             <span className="offer-shine absolute top-0 h-full w-1/3" />
           </span>
-          <span className="relative z-10 text-[10px] font-bold uppercase tracking-wider opacity-80">{offer.label}</span>
+          <span className="relative z-10 text-[0.625rem] font-bold uppercase tracking-wider opacity-80">{offer.label}</span>
           <span className="relative z-10 font-serif text-lg font-bold leading-none">{offerPrice ? inr(offerPrice) : ''}</span>
           {offer.code && (
-            <span className="relative z-10 ml-auto rounded-md border border-dashed border-white/50 px-2 py-0.5 text-[11px] font-bold tracking-wide">
+            <span className="relative z-10 ml-auto rounded-md border border-dashed border-white/50 px-2 py-0.5 text-[0.6875rem] font-bold tracking-wide">
               {offer.code}
             </span>
           )}

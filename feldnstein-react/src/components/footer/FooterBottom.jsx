@@ -27,16 +27,16 @@ export default function FooterBottom() {
     <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/60">
       <div className="flex flex-col gap-1.5 items-center md:items-start">
         <p>© 2026 Feldnstein. All Rights Reserved. | Crafted with care, pressed with tradition.</p>
-        <p className="text-[10px] text-white/70">
+        <p className="text-[0.625rem] text-white/70">
           Every photo and video on this site was shot at our Mothadaka mill. No AI-generated imagery.
         </p>
       </div>
       <div className="flex items-center gap-4">
         <span className="flex items-center gap-2">
-          <span className="text-[10px] uppercase tracking-wider text-white/70">Find us</span>
+          <span className="text-[0.625rem] uppercase tracking-wider text-white/70">Find us</span>
           {FIND_US.map(f => (
             <a key={f.label} href={f.href} target="_blank" rel="noopener noreferrer"
-               className="hover:text-brand-ochre transition-colors underline-offset-2 hover:underline min-h-[40px] inline-flex items-center">
+               className="hover:text-brand-ochre transition-colors underline-offset-2 hover:underline min-h-[2.5rem] inline-flex items-center">
               {f.label}
             </a>
           ))}
@@ -44,7 +44,7 @@ export default function FooterBottom() {
         <button
           onClick={toggle}
           aria-pressed={!muted}
-          className="inline-flex items-center gap-1.5 hover:text-brand-ochre transition-colors uppercase tracking-wider text-[10px] font-bold min-h-[40px]"
+          className="inline-flex items-center gap-1.5 hover:text-brand-ochre transition-colors uppercase tracking-wider text-[0.625rem] font-bold min-h-[2.5rem]"
         >
           <span className="material-symbols-outlined text-sm" aria-hidden="true">
             {muted ? 'volume_off' : 'volume_up'}

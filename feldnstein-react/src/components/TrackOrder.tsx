@@ -63,7 +63,7 @@ export default function TrackOrder() {
           <div className="mt-8 bg-white rounded-2xl border border-brand-border p-6" data-testid="track-result">
             <div className="flex items-baseline justify-between">
               <h2 className="font-serif text-lg font-bold text-brand-forest">{order.orderCode}</h2>
-              <span className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${cancelled ? 'bg-red-100 text-red-800' : 'bg-brand-forest/10 text-brand-forest'}`}>
+              <span className={`text-[0.6875rem] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${cancelled ? 'bg-red-100 text-red-800' : 'bg-brand-forest/10 text-brand-forest'}`}>
                 {LABELS[order.status] ?? order.status}
               </span>
             </div>
@@ -90,7 +90,7 @@ export default function TrackOrder() {
                     </div>
                     <div className="pb-5">
                       <p className={`text-sm font-bold ${reached ? 'text-brand-forest' : 'text-brand-charcoal/75'}`}>{LABELS[s]}</p>
-                      {when && <p className="text-[11px] text-brand-charcoal/75">{new Date(when).toLocaleString('en-IN')}</p>}
+                      {when && <p className="text-[0.6875rem] text-brand-charcoal/75">{new Date(when).toLocaleString('en-IN')}</p>}
                     </div>
                   </li>
                 )

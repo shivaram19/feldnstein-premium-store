@@ -31,8 +31,8 @@ function FactRow({ icon, label, value }) {
     <div className="flex items-start gap-3">
       <span className="material-symbols-outlined text-brand-ochre text-xl mt-0.5">{icon}</span>
       <div>
-        <span className="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal/80">{label}</span>
-        <span className="text-[13px] text-brand-charcoal/85 leading-snug">{value}</span>
+        <span className="block text-[0.625rem] font-bold uppercase tracking-wider text-brand-charcoal/80">{label}</span>
+        <span className="text-[0.8125rem] text-brand-charcoal/85 leading-snug">{value}</span>
       </div>
     </div>
   )
@@ -132,7 +132,7 @@ export default function ProductDetailView({ productId }) {
         <button
           id="backToCollection"
           onClick={goToCollection}
-          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-forest hover:text-brand-ochreDeep transition-colors min-h-[44px]"
+          className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-forest hover:text-brand-ochreDeep transition-colors min-h-[2.75rem]"
         >
           <span className="material-symbols-outlined text-base">arrow_back</span>
           Back to the collection
@@ -143,7 +143,7 @@ export default function ProductDetailView({ productId }) {
 
           <div>
             {product.tagline && (
-              <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-brand-subtle/80">{product.tagline}</p>
+              <p className="text-[0.625rem] font-bold uppercase tracking-[0.14em] text-brand-subtle/80">{product.tagline}</p>
             )}
             <div className="mt-1.5 flex items-start justify-between gap-4">
               <h1 className="font-serif text-3xl lg:text-4xl font-semibold text-brand-forest leading-tight">{product.name}</h1>
@@ -160,7 +160,7 @@ export default function ProductDetailView({ productId }) {
               <a
                 href="#pdp-reviews"
                 onClick={e => { e.preventDefault(); document.getElementById('pdp-reviews')?.scrollIntoView({ behavior: 'smooth' }) }}
-                className="mt-2 inline-flex items-center gap-2 min-h-[40px]"
+                className="mt-2 inline-flex items-center gap-2 min-h-[2.5rem]"
                 data-testid="pdp-rating"
               >
                 <StarRating rating={liveRating?.average ?? product.rating} />
@@ -208,7 +208,7 @@ export default function ProductDetailView({ productId }) {
             {product.highlights?.length > 0 && (
               <div className="mt-6 flex flex-wrap gap-2">
                 {product.highlights.map(h => (
-                  <span key={h} className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-brand-warmCard px-3 py-1.5 text-[11px] font-semibold text-brand-forest">
+                  <span key={h} className="inline-flex items-center gap-1.5 rounded-full border border-brand-border bg-brand-warmCard px-3 py-1.5 text-[0.6875rem] font-semibold text-brand-forest">
                     <span className="material-symbols-outlined text-sm text-brand-ochre">check_circle</span>
                     {h}
                   </span>
@@ -224,11 +224,11 @@ export default function ProductDetailView({ productId }) {
                     {product.perfectFor.map(f => (
                       <div key={f.label} className="flex items-center gap-3">
                         <span className="material-symbols-outlined text-brand-forest text-xl w-6 flex justify-center shrink-0">{f.icon}</span>
-                        <span className="text-[13px] font-semibold text-brand-charcoal/85">{f.label}</span>
+                        <span className="text-[0.8125rem] font-semibold text-brand-charcoal/85">{f.label}</span>
                       </div>
                     ))}
                   </div>
-                  <p className="mt-4 border-t border-brand-border pt-3 text-[11px] leading-relaxed text-brand-charcoal/80">
+                  <p className="mt-4 border-t border-brand-border pt-3 text-[0.6875rem] leading-relaxed text-brand-charcoal/80">
                     From the bottle label — the same facts you hold in your hand, nothing more.
                   </p>
                 </div>
@@ -279,7 +279,7 @@ export default function ProductDetailView({ productId }) {
                     ))}
                   </tbody>
                 </table>
-                <p className="mt-2 text-[10px] text-brand-charcoal/75">* Percent Daily Values are based on a 2,000 calorie diet.</p>
+                <p className="mt-2 text-[0.625rem] text-brand-charcoal/75">* Percent Daily Values are based on a 2,000 calorie diet.</p>
               </div>
             )}
 
@@ -289,7 +289,7 @@ export default function ProductDetailView({ productId }) {
                 <div key={t.title} className="trust-badge flex flex-col items-center text-center gap-1.5">
                   <span className="material-symbols-outlined text-3xl text-brand-forest">{t.icon}</span>
                   <span className="text-xs font-bold text-brand-forest">{t.title}</span>
-                  <span className="text-[11px] text-brand-charcoal/80">{t.sub}</span>
+                  <span className="text-[0.6875rem] text-brand-charcoal/80">{t.sub}</span>
                 </div>
               ))}
             </div>

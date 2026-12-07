@@ -106,9 +106,9 @@ export default function CartView() {
                   <p className="text-xs text-brand-charcoal/80 mt-0.5">{line.sizeMl} ml bottle · {line.sku}</p>
                   <p className="text-sm font-bold text-brand-forest mt-2">{inr(line.unitPrice)} <span className="font-normal text-brand-charcoal/80">+ {line.gstPct}% GST</span></p>
                   {line.available < line.qty && (
-                    <p className="text-[11px] text-red-700 mt-1">Only {line.available} left in stock</p>
+                    <p className="text-[0.6875rem] text-red-700 mt-1">Only {line.available} left in stock</p>
                   )}
-                  <button className="text-xs text-brand-charcoal/75 hover:text-red-700 mt-2 min-h-[40px] inline-flex items-center gap-1" aria-label="Remove item" onClick={() => removeItem(line.variantId)}>
+                  <button className="text-xs text-brand-charcoal/75 hover:text-red-700 mt-2 min-h-[2.5rem] inline-flex items-center gap-1" aria-label="Remove item" onClick={() => removeItem(line.variantId)}>
                     <span className="material-symbols-outlined text-sm">delete</span> Remove
                   </button>
                 </div>
@@ -132,7 +132,7 @@ export default function CartView() {
             ))}
             {complement && !cart.lines.some(l => l.product === complement.product.name) && (
               <div className="rounded-2xl border border-dashed border-brand-ochre/50 bg-brand-warmCard/50 p-4" data-testid="cart-cross-sell">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal/80">Pairs in your kitchen</p>
+                <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-brand-charcoal/80">Pairs in your kitchen</p>
                 <div className="mt-2 flex items-center gap-4">
                   <img src={complement.product.img} alt={complement.product.name} className="w-16 h-16 rounded-xl object-cover border border-brand-border/60" loading="lazy" />
                   <div className="flex-1 min-w-0">

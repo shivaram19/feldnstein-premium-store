@@ -43,24 +43,24 @@ export default function ReviewsSection({ oilProductId }) {
           <figure key={r.id} className="rounded-2xl border border-brand-border bg-white p-5">
             <div className="flex items-center justify-between gap-3">
               <StarRating rating={r.rating} />
-              <figcaption className="text-[11px] text-brand-charcoal/80">
+              <figcaption className="text-[0.6875rem] text-brand-charcoal/80">
                 {r.author} · {dateOf(r.date)}
               </figcaption>
             </div>
             <h3 className="mt-2 text-sm font-bold text-brand-forest flex items-center gap-2 flex-wrap">
               {r.title}
               {r.verified && (
-                <span className="inline-flex items-center gap-0.5 rounded-full bg-brand-forest/10 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-brand-forest" data-testid="verified-badge">
-                  <span className="material-symbols-outlined text-[11px]">verified</span> Verified buyer
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-brand-forest/10 px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-wide text-brand-forest" data-testid="verified-badge">
+                  <span className="material-symbols-outlined text-[0.6875rem]">verified</span> Verified buyer
                 </span>
               )}
             </h3>
-            <blockquote className="mt-1.5 text-[13px] leading-relaxed text-brand-charcoal/80">{r.body}</blockquote>
+            <blockquote className="mt-1.5 text-[0.8125rem] leading-relaxed text-brand-charcoal/80">{r.body}</blockquote>
           </figure>
         ))}
       </div>
 
-      <p className="mt-4 text-[11px] text-brand-charcoal/75">
+      <p className="mt-4 text-[0.6875rem] text-brand-charcoal/75">
         Bought a bottle? Sign in and open your order to leave a review — it appears here after a quick check.
       </p>
     </section>

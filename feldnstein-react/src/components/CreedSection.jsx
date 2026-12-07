@@ -31,7 +31,7 @@ export default function CreedSection() {
           {/* Outlined NO */}
           <div className="flex justify-center md:justify-end">
             <svg
-              className="w-full max-w-[340px] overflow-visible sm:max-w-[440px] lg:max-w-[520px]"
+              className="w-full max-w-[340px] overflow-visible sm:max-w-[27.5rem] lg:max-w-[32.5rem]"
               viewBox="0 0 500 250"
               role="img"
               aria-labelledby="creed-no-title"
@@ -73,7 +73,7 @@ export default function CreedSection() {
 
           {/* Strong, readable statements */}
           <div className="flex flex-col items-center text-center md:items-start md:text-left">
-            <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.25em] text-brand-ochre sm:text-xs">
+            <p className="mb-4 text-[0.625rem] font-semibold uppercase tracking-[0.25em] text-brand-ochre sm:text-xs">
               A different way of making oil
             </p>
 

@@ -52,7 +52,7 @@ export default function Tour3DSection() {
               <span className="text-white text-xs font-bold uppercase tracking-[0.2em] drop-shadow">
                 {phase === 'error' ? '3D unavailable on this device — tap to retry' : 'Tour the mill in 3D'}
               </span>
-              <span className="text-white/70 text-[11px] drop-shadow">drags to orbit · scroll to zoom</span>
+              <span className="text-white/70 text-[0.6875rem] drop-shadow">drags to orbit · scroll to zoom</span>
             </button>
           )}
 
@@ -70,7 +70,7 @@ export default function Tour3DSection() {
           )}
         </Reveal>
 
-        <Reveal className="max-w-5xl mx-auto mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-brand-subtle">
+        <Reveal className="max-w-5xl mx-auto mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[0.6875rem] text-brand-subtle">
           <span>Captured on location at Mothadaka · reconstructed with the free Brush pipeline</span>
           <span>best on desktop · works on any WebGPU or WebGL2 browser</span>
         </Reveal>

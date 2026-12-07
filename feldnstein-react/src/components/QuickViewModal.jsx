@@ -64,7 +64,7 @@ export default function QuickViewModal({ product, onClose }) {
             <img src={product?.img || ''} alt={product?.name || ''} className="max-h-64 object-contain" />
           </div>
           <div>
-            <span id="modalBadge" className="text-[11px] font-bold uppercase tracking-wider text-brand-ochre block mb-1">{product?.badge || 'Cold Pressed Batch'}</span>
+            <span id="modalBadge" className="text-[0.6875rem] font-bold uppercase tracking-wider text-brand-ochre block mb-1">{product?.badge || 'Cold Pressed Batch'}</span>
             <h3 id="modalTitle" className="font-serif text-2xl font-bold text-brand-forest">{product?.name || 'Product Name'}</h3>
             <p id="modalDesc" className="text-xs text-brand-subtle mt-2 leading-relaxed">{product?.desc || 'Artisanal single-origin stone churned oil.'}</p>
             <div className="mt-4 flex items-baseline gap-2">

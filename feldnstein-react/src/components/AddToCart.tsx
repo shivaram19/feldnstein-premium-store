@@ -34,7 +34,7 @@ export default function AddToCart({ product, ghost, compact, chosen: chosenProp,
   if (compact) {
     return (
       <button
-        className="quick-add min-h-[40px] w-full rounded-xl bg-brand-forest text-white text-xs font-bold hover:bg-brand-forestDark transition-colors"
+        className="quick-add min-h-[2.5rem] w-full rounded-xl bg-brand-forest text-white text-xs font-bold hover:bg-brand-forestDark transition-colors"
         onClick={() => {
           addToCart(current.variantId, product.name, price, current.sizeMl)
           onAdded?.()
@@ -54,7 +54,7 @@ export default function AddToCart({ product, ghost, compact, chosen: chosenProp,
     <div className="flex flex-col gap-2 w-full">
       {priced.length > 1 && (
         <div className="flex flex-col gap-1.5 w-full text-left">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal/60">Size</span>
+          <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-brand-charcoal/60">Size</span>
           <Select
             ariaLabel="Choose size"
             value={chosen}

@@ -67,7 +67,7 @@ export default function ReviewComposer({ open, onClose, productName, orderCode }
         ) : (
           <form onSubmit={submit} className="flex flex-col gap-3">
             <h3 className="font-serif text-lg font-bold text-brand-forest">Review {productName}</h3>
-            <p className="text-[11px] text-brand-charcoal/50">Order {orderCode} · appears publicly after moderation</p>
+            <p className="text-[0.6875rem] text-brand-charcoal/50">Order {orderCode} · appears publicly after moderation</p>
             <div className="flex items-center gap-1" role="radiogroup" aria-label="Rating">
               {[1, 2, 3, 4, 5].map(n => (
                 <button
@@ -86,7 +86,7 @@ export default function ReviewComposer({ open, onClose, productName, orderCode }
             </div>
             <input className="input" placeholder="Your name (optional)" value={author} onChange={e => setAuthor(e.target.value)} maxLength={96} data-testid="review-author" />
             <input className="input" placeholder="Headline" value={title} onChange={e => setTitle(e.target.value)} maxLength={160} required data-testid="review-title" />
-            <textarea className="input min-h-[96px]" placeholder="How is the oil? What did you cook?" value={body} onChange={e => setBody(e.target.value)} maxLength={2000} required data-testid="review-body" />
+            <textarea className="input min-h-[6rem]" placeholder="How is the oil? What did you cook?" value={body} onChange={e => setBody(e.target.value)} maxLength={2000} required data-testid="review-body" />
             {error && <p className="text-xs text-red-700" role="alert">{error}</p>}
             <button className="btn btn-primary w-full" disabled={sending || !title.trim() || !body.trim()} data-testid="review-submit">
               {sending ? 'Sending…' : 'Submit review'}

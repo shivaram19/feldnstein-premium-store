@@ -85,14 +85,14 @@ export default function MatrixSection() {
                       <span className="w-2.5 h-2.5 rounded-full bg-brand-rust"></span>
                       <span className="text-xs font-bold uppercase tracking-wider text-brand-rust">Commercial Baseline</span>
                     </div>
-                    <span className="text-[11px] text-brand-subtle font-medium">Refined Seed Oils</span>
+                    <span className="text-[0.6875rem] text-brand-subtle font-medium">Refined Seed Oils</span>
                   </div>
                   <div className="md:col-span-4 p-5 sm:p-6 bg-brand-forest text-white flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className="w-2.5 h-2.5 rounded-full bg-brand-ochre"></span>
                       <span className="text-xs font-bold uppercase tracking-wider text-white">Vedic Gaanuga Mill</span>
                     </div>
-                    <span className="text-[11px] text-white/90 font-medium">FELD·N·STEIN Artisanal</span>
+                    <span className="text-[0.6875rem] text-white/90 font-medium">FELD·N·STEIN Artisanal</span>
                   </div>
                 </div>
                 <div className="divide-y divide-brand-border/60">

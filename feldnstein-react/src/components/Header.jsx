@@ -118,7 +118,7 @@ export default function Header() {
           }`}
           id="headerInner"
         >
-          <a href="#hero" className="flex items-center gap-2.5 group min-h-[44px]" aria-label="FELD·N·STEIN home" onClick={e => goTo(e, '#hero')}>
+          <a href="#hero" className="flex items-center gap-2.5 group min-h-[2.75rem]" aria-label="FELD·N·STEIN home" onClick={e => goTo(e, '#hero')}>
             <span className="w-9 h-9 lg:w-10 lg:h-10 rounded-full overflow-hidden border border-brand-forest/15 shadow-sm flex-none transition-transform duration-300 group-hover:scale-105">
               <img src={assetUrl('/assets/img/logo-green.jpg')} alt="" width="40" height="40" className="w-full h-full object-cover" />
             </span>
@@ -137,7 +137,7 @@ export default function Header() {
               onClick={() => setLang(lang === 'en' ? 'te' : 'en')}
               title={t('lang.note')}
               aria-label={lang === 'en' ? 'తెలుగు — switch language to Telugu' : 'English — switch language to English'}
-              className="min-h-[44px] h-9 px-2.5 rounded-full border border-brand-border text-[11px] font-bold tracking-wide text-brand-forest hover:bg-brand-warmCard transition-colors"
+              className="min-h-[2.75rem] h-9 px-2.5 rounded-full border border-brand-border text-[0.6875rem] font-bold tracking-wide text-brand-forest hover:bg-brand-warmCard transition-colors"
             >
               {t('lang.toggle')}
             </button>
@@ -153,7 +153,7 @@ export default function Header() {
                 </button>
                 {accountOpen && (
                   <div className="absolute right-0 top-full mt-2 w-52 bg-white border border-brand-border rounded-xl shadow-2xl p-1.5 z-50" role="menu">
-                    <p className="px-3 py-2 text-[11px] text-brand-charcoal/50 truncate border-b border-brand-border mb-1">{customer.email}</p>
+                    <p className="px-3 py-2 text-[0.6875rem] text-brand-charcoal/50 truncate border-b border-brand-border mb-1">{customer.email}</p>
                     <button
                       className="w-full text-left px-3 py-2 text-sm font-semibold text-brand-forest rounded-lg hover:bg-brand-warmCard"
                       role="menuitem"
@@ -190,7 +190,7 @@ export default function Header() {
               <span className="material-symbols-outlined">shopping_bag</span>
               <span
                 id="cartCount"
-                className={`absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-brand-ochre text-brand-forestDark text-[10px] font-bold items-center justify-center ${
+                className={`absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-brand-ochre text-brand-forestDark text-[0.625rem] font-bold items-center justify-center ${
                   cartItems > 0 ? 'flex' : 'hidden'
                 }`}
               >

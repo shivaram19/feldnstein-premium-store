@@ -87,7 +87,7 @@ function StepCard({ card, anchorId }) {
       className="scroll-mt-24 rounded-2xl bg-white border border-brand-border p-6 flex flex-col justify-between card-lift card-img-zoom overflow-hidden relative h-full"
     >
       {card.ribbon && (
-        <span className="absolute top-0 right-0 bg-brand-forest text-white text-[10px] font-bold uppercase tracking-wider px-3.5 py-1 rounded-bl-xl z-10 shadow-sm">{card.ribbon}</span>
+        <span className="absolute top-0 right-0 bg-brand-forest text-white text-[0.625rem] font-bold uppercase tracking-wider px-3.5 py-1 rounded-bl-xl z-10 shadow-sm">{card.ribbon}</span>
       )}
       <div>
         <div className="relative w-full h-56 rounded-xl bg-brand-warmCard overflow-hidden mb-5 border border-brand-border/60 flex items-center justify-center">
@@ -103,14 +103,14 @@ function StepCard({ card, anchorId }) {
             <img loading="lazy" src={card.media.src} alt={card.media.alt} className="w-full h-full object-cover transition-transform duration-700" />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></div>
-          <span className="absolute top-3 left-3 bg-brand-forest/90 backdrop-blur-md text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-white/10 shadow-sm">{card.phase}</span>
+          <span className="absolute top-3 left-3 bg-brand-forest/90 backdrop-blur-md text-white text-[0.625rem] font-bold uppercase tracking-widest px-3 py-1 rounded-full border border-white/10 shadow-sm">{card.phase}</span>
           <span className="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-white/95 backdrop-blur-md text-brand-forest flex items-center justify-center shadow-md">
             <span className={`material-symbols-outlined text-lg ${card.tagHighlight ? 'text-brand-forest' : 'text-brand-ochre'}`}>{card.icon}</span>
           </span>
         </div>
         <div className="flex items-center justify-between mb-2">
           <span className="font-serif text-3xl font-bold text-brand-ochre leading-none">{card.num}</span>
-          <span className={`text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${
+          <span className={`text-[0.6875rem] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full border ${
             card.tagHighlight
               ? 'text-brand-forestDark bg-brand-ochre/20 border-brand-ochre/30'
               : 'text-brand-subtle bg-brand-warmCard border-brand-border/60'
@@ -119,7 +119,7 @@ function StepCard({ card, anchorId }) {
         <h3 className="font-serif text-xl font-bold text-brand-forest mb-2.5 leading-snug">{card.title}</h3>
         <p className="text-xs sm:text-sm text-brand-subtle leading-relaxed mb-4">{card.body}</p>
       </div>
-      <div className="pt-4 border-t border-brand-border/60 flex items-center justify-between text-[11px] font-semibold text-brand-forest">
+      <div className="pt-4 border-t border-brand-border/60 flex items-center justify-between text-[0.6875rem] font-semibold text-brand-forest">
         <span className="inline-flex items-center gap-1.5">
           <span className="material-symbols-outlined text-sm text-brand-ochre">{card.footerIcon}</span>
           {card.footer}
@@ -195,7 +195,7 @@ export default function ProcessSection() {
                 <span className={`w-14 h-14 rounded-full border flex items-center justify-center transition-colors ${active ? 'border-brand-forest bg-brand-forest/5' : 'border-brand-border bg-white'}`}>
                   <span className={`material-symbols-outlined text-xl ${active ? 'text-brand-forest' : 'text-brand-ochre'}`}>{card.icon}</span>
                 </span>
-                <span className={`text-[11px] font-bold uppercase tracking-wide whitespace-nowrap ${active ? 'text-brand-forest' : 'text-brand-subtle'}`}>
+                <span className={`text-[0.6875rem] font-bold uppercase tracking-wide whitespace-nowrap ${active ? 'text-brand-forest' : 'text-brand-subtle'}`}>
                   <span className="mr-1 text-brand-ochreInk">{card.num}</span>{stepOv(card.id)?.short ?? t(STEP_SHORT_KEYS[i])}
                 </span>
                 <span className={`h-0.5 w-8 rounded-full ${active ? 'bg-brand-forest' : 'bg-transparent'}`}></span>

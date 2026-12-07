@@ -111,12 +111,12 @@ export default function CartDrawer() {
               />
               <div className="flex-1 min-w-0">
                 <p className="font-serif font-semibold text-brand-forest text-sm truncate">{line.product}</p>
-                <p className="text-[11px] text-brand-charcoal/80">{line.sizeMl} ml bottle</p>
+                <p className="text-[0.6875rem] text-brand-charcoal/80">{line.sizeMl} ml bottle</p>
                 <p className="text-xs font-bold text-brand-forest mt-1">{inr(line.unitPrice)} <span className="font-normal text-brand-charcoal/80">+ {line.gstPct}% GST</span></p>
                 {line.available < line.qty && (
-                  <p className="text-[11px] text-red-700 mt-1">Only {line.available} left in stock</p>
+                  <p className="text-[0.6875rem] text-red-700 mt-1">Only {line.available} left in stock</p>
                 )}
-                <button className="text-[11px] text-brand-charcoal/75 hover:text-red-700 mt-1 inline-flex items-center gap-0.5" aria-label="Remove item" onClick={() => removeItem(line.variantId)}>
+                <button className="text-[0.6875rem] text-brand-charcoal/75 hover:text-red-700 mt-1 inline-flex items-center gap-0.5" aria-label="Remove item" onClick={() => removeItem(line.variantId)}>
                   <span className="material-symbols-outlined text-sm">delete</span> Remove
                 </button>
               </div>

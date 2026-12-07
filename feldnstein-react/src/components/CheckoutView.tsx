@@ -263,7 +263,7 @@ export default function CheckoutView() {
             <form className="mt-6 flex flex-col gap-4" onSubmit={submitDetails}>
               {FIELDS.map(f => (
                 <label key={f.key} className="flex flex-col gap-1">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal/80">{f.label}</span>
+                  <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-brand-charcoal/80">{f.label}</span>
                   <input
                     className="input"
                     data-testid={`field-${f.key}`}
@@ -280,7 +280,7 @@ export default function CheckoutView() {
               ))}
               {emailValid && (
                 <div className="bg-brand-cream rounded-xl p-4 flex flex-col gap-1" data-testid="rewards-block">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal/80">Feldnstein Rewards</span>
+                  <span className="text-[0.6875rem] font-bold uppercase tracking-wider text-brand-charcoal/80">Feldnstein Rewards</span>
                   <input
                     className="input"
                     data-testid="field-points"
@@ -316,7 +316,7 @@ export default function CheckoutView() {
               {error && <p className="text-sm text-red-700 mt-3" role="alert">{error}</p>}
               {lastOrder.checkout?.provider !== 'RAZORPAY' && (
                 <div className="mt-4 rounded-xl border border-brand-border p-4" data-testid="upi-intent">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal/80">Pay by UPI</p>
+                  <p className="text-[0.6875rem] font-bold uppercase tracking-wider text-brand-charcoal/80">Pay by UPI</p>
                   <p className="mt-1 text-xs text-brand-charcoal/80 leading-relaxed">
                     Opens GPay, PhonePe or Paytm with the amount ({inr(lastOrder.grandTotal)}) and order code pre-filled.
                     After paying, tap the button below to confirm — the demo gateway confirms instantly.

@@ -50,7 +50,7 @@ export function StickyATCBar({ visible, img, name, price, onAdd }: {
           <p className="truncate text-xs font-bold text-brand-forest">{name}</p>
           <p className="text-sm font-serif font-bold text-brand-forest">₹{price.toLocaleString('en-IN')}</p>
         </div>
-        <button className="btn btn-primary shrink-0 !py-3 !px-6 text-sm min-h-[44px]" onClick={onAdd}>Add to Cart</button>
+        <button className="btn btn-primary shrink-0 !py-3 !px-6 text-sm min-h-[2.75rem]" onClick={onAdd}>Add to Cart</button>
       </div>
     </div>
   )

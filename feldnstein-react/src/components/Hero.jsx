@@ -116,7 +116,7 @@ export default function Hero() {
       </div>
       {/* Scroll cue (ADR-0027): Nielsen — users scroll when the above-fold
           content signals there is more; the cue makes the promise explicit. */}
-      <p className="absolute bottom-5 right-5 z-10 hidden sm:block text-[10px] uppercase tracking-[0.15em] text-white/70">
+      <p className="absolute bottom-5 right-5 z-10 hidden sm:block text-[0.625rem] uppercase tracking-[0.15em] text-white/70">
         {t('hero.caption')}
       </p>
       <a
@@ -124,7 +124,7 @@ export default function Hero() {
         aria-label={`${t('hero.scrollCue')} — scroll to the collection`}
         className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 hidden lg:flex flex-col items-center gap-1 text-white/70 hover:text-brand-ochre transition-colors"
       >
-        <span className="text-[10px] font-bold uppercase tracking-[0.25em]">{t('hero.scrollCue')}</span>
+        <span className="text-[0.625rem] font-bold uppercase tracking-[0.25em]">{t('hero.scrollCue')}</span>
         <span className="material-symbols-outlined text-xl animate-bounce" aria-hidden="true">keyboard_arrow_down</span>
       </a>
     </section>

@@ -45,13 +45,13 @@ export default function ComparisonTable({ currentId, oils }: { currentId: string
       <p className="section-label">Find Your Oil</p>
       <h2 id="compare-heading" className="section-title">Which <em>reserve</em> oil is yours?</h2>
       <div className="mt-6 overflow-x-auto rounded-2xl border border-brand-border bg-white">
-        <table className="w-full min-w-[640px] text-xs">
+        <table className="w-full min-w-[40rem] text-xs">
           <thead>
             <tr className="border-b border-brand-border">
               <th scope="col" className="sticky left-0 bg-white text-left p-4 font-bold uppercase tracking-wider text-brand-charcoal/75 w-28">Attribute</th>
               {[first, ...rest].map(o => (
                 <th key={o.id} scope="col" className={`p-4 text-left ${o.id === highlight ? 'bg-brand-forest/5' : ''}`}>
-                  <a href={`#product/${o.id}`} className={`font-serif text-sm font-bold hover:underline inline-flex flex-col gap-1.5 min-h-[40px] ${o.id === highlight ? 'text-brand-forest' : 'text-brand-charcoal'}`}>
+                  <a href={`#product/${o.id}`} className={`font-serif text-sm font-bold hover:underline inline-flex flex-col gap-1.5 min-h-[2.5rem] ${o.id === highlight ? 'text-brand-forest' : 'text-brand-charcoal'}`}>
                     <span className={`w-11 h-11 rounded-full border overflow-hidden ${o.id === highlight ? 'border-brand-forest ring-2 ring-brand-forest/25' : 'border-brand-border'}`}>
                       <img src={logoOf(o.id)} alt="" className="w-full h-full object-cover" loading="lazy" />
                     </span>
@@ -70,7 +70,7 @@ export default function ComparisonTable({ currentId, oils }: { currentId: string
                     {key === 'uses' ? (
                       <span className="flex flex-wrap gap-1">
                         {(o.uses as string[]).map(u => (
-                          <span key={u} className="rounded-full bg-brand-warmCard border border-brand-border/70 px-2 py-0.5 text-[10px] font-semibold">{u}</span>
+                          <span key={u} className="rounded-full bg-brand-warmCard border border-brand-border/70 px-2 py-0.5 text-[0.625rem] font-semibold">{u}</span>
                         ))}
                       </span>
                     ) : String(o[key])}

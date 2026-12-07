@@ -77,7 +77,7 @@ export default function AccountView() {
             <article key={order.orderCode} className="bg-white rounded-2xl border border-brand-border p-5" data-testid="account-order">
               <div className="flex items-baseline justify-between gap-3 flex-wrap">
                 <h2 className="font-serif text-lg font-bold text-brand-forest">{order.orderCode}</h2>
-                <span className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
+                <span className={`text-[0.6875rem] font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
                   order.status === 'CANCELLED' ? 'bg-red-100 text-red-800' : 'bg-brand-forest/10 text-brand-forest'
                 }`}>
                   {STATUS_LABEL[order.status] ?? order.status}
@@ -92,7 +92,7 @@ export default function AccountView() {
                     <span>{line.qty} × {line.product} ({line.sizeMl} ml)</span>
                     {REVIEWABLE.has(order.status) && (
                       <button
-                        className="text-[11px] font-bold uppercase tracking-wide text-brand-ochreDeep hover:text-brand-forest inline-flex items-center gap-0.5 shrink-0"
+                        className="text-[0.6875rem] font-bold uppercase tracking-wide text-brand-ochreDeep hover:text-brand-forest inline-flex items-center gap-0.5 shrink-0"
                         data-testid="write-review-btn"
                         onClick={() => setComposer({ productName: line.product, orderCode: order.orderCode })}
                       >
