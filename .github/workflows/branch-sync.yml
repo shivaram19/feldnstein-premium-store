@@ -1,0 +1,37 @@
+name: branch-sync
+
+# ADR-0039: main and premium-redesign must never drift — premium-redesign is
+# the deploy face (DO App Platform + default branch), main is where work is
+# pushed. On any push to either, fast-forward the other. A plain git push is
+# fast-forward-only by default, so a divergence fails this job loudly instead
+# of silently merging. GITHUB_TOKEN pushes do not retrigger workflows, so
+# there is no recursion; deploy.yml already fires on the original push.
+
+on:
+  push:
+    branches: [main, premium-redesign]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: branch-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fast-forward the sibling branch
+        env:
+          PUSHED: ${{ github.ref_name }}
+        run: |
+          git fetch origin main premium-redesign
+          if [ "$PUSHED" = "main" ]; then
+            git push origin origin/main:refs/heads/premium-redesign
+          else
+            git push origin origin/premium-redesign:refs/heads/main
+          fi
