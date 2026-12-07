@@ -314,6 +314,9 @@ function ProductsEditor() {
           </BlockCard>
         )
       })}
+      {prods.filter((p) => p.active).map((p) => (
+        <ProductRichEditor key={`rich-${p.id}`} code={p.code} name={p.name} />
+      ))}
     </>
   )
 }
@@ -520,6 +523,64 @@ function AdvancedEditor() {
           <Button variant="gold" disabled={!!parseError} onClick={saveAdvanced}>Save {loadedKey}</Button>
         </>
       )}
+    </BlockCard>
+  )
+}
+
+/* ---- Product rich content (ADR-0038: product:rich:<code> blocks) ---- */
+function ProductRichEditor({ code, name }: { code: string; name: string }) {
+  const key = `product:rich:${code.toLowerCase()}`
+  const { payload, loading, save } = useBlock(key)
+  const [form, setForm] = useState({ tagline: '', story: '', highlights: '', perfectFor: '', ingredients: '', storage: '', shelfLife: '' })
+  useEffect(() => {
+    if (!payload) return
+    const pf = Array.isArray(payload.perfectFor)
+      ? (payload.perfectFor as { icon?: string; label?: string }[]).map((x) => `${x.icon ?? 'restaurant'}: ${x.label ?? ''}`).join('\n')
+      : ''
+    setForm({
+      tagline: String(payload.tagline ?? ''),
+      story: Array.isArray(payload.story) ? (payload.story as string[]).join('\n\n') : String(payload.story ?? ''),
+      highlights: Array.isArray(payload.highlights) ? (payload.highlights as string[]).join('\n') : '',
+      perfectFor: pf,
+      ingredients: String(payload.ingredients ?? ''),
+      storage: String(payload.storage ?? ''),
+      shelfLife: String(payload.shelfLife ?? ''),
+    })
+  }, [payload])
+  if (loading || !payload) return <LoadingRows cols={2} />
+  const set = (k: keyof typeof form) => (e: { target: { value: string } }) => setForm((f) => ({ ...f, [k]: e.target.value }))
+  const submit = () => {
+    const out: Record<string, unknown> = {}
+    if (form.tagline.trim()) out.tagline = form.tagline.trim()
+    const story = form.story.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean)
+    if (story.length) out.story = story
+    const hl = form.highlights.split('\n').map((s) => s.trim()).filter(Boolean)
+    if (hl.length) out.highlights = hl
+    const pf = form.perfectFor.split('\n').map((l) => {
+      const [icon, ...rest] = l.split(':')
+      const label = rest.join(':').trim()
+      return label ? { icon: icon.trim() || 'restaurant', label } : null
+    }).filter(Boolean)
+    if (pf.length) out.perfectFor = pf
+    for (const k of ['ingredients', 'storage', 'shelfLife'] as const) {
+      if (form[k].trim()) out[k] = form[k].trim()
+    }
+    save(out)
+  }
+  return (
+    <BlockCard title={`${name} — rich PDP content (blank = shipped default)`}>
+      <Field label="Tagline (≤160)"><input className="input" style={{ width: '100%' }} maxLength={160} value={form.tagline} onChange={set('tagline')} placeholder="Saurashtra peanuts · Bull-driven Gaanuga · …" /></Field>
+      <Field label="Story — paragraphs separated by a blank line"><textarea className="input" style={{ width: '100%', minHeight: 100 }} value={form.story} onChange={set('story')} /></Field>
+      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+        <Field label="Highlights — one per line"><textarea className="input" style={{ width: 260, minHeight: 80 }} value={form.highlights} onChange={set('highlights')} placeholder={'Bull Driven Gaanuga\nWood Pressed'} /></Field>
+        <Field label="Perfect for — one per line, 'icon: Label'"><textarea className="input" style={{ width: 260, minHeight: 80 }} value={form.perfectFor} onChange={set('perfectFor')} placeholder={'skillet: Deep Frying\nsoup_kitchen: Sautéing'} /></Field>
+      </div>
+      <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
+        <Field label="Ingredients"><input className="input" style={{ width: 220 }} maxLength={80} value={form.ingredients} onChange={set('ingredients')} /></Field>
+        <Field label="Storage"><input className="input" style={{ width: 300 }} maxLength={120} value={form.storage} onChange={set('storage')} /></Field>
+        <Field label="Shelf life"><input className="input" style={{ width: 240 }} maxLength={80} value={form.shelfLife} onChange={set('shelfLife')} /></Field>
+      </div>
+      <Button variant="gold" onClick={submit}>Save rich content</Button>
     </BlockCard>
   )
 }

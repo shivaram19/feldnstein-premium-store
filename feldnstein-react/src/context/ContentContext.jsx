@@ -42,7 +42,34 @@ function pickRich(fallback) {
   return rich
 }
 
-function normalizeProducts(rows) {
+function normalizeProducts(rows, content) {
+  // ADR-0038: customer-edited rich content per product (block key
+  // product:rich:<code>) overlays the static catalog per field. Product
+  // copy is English-only by design (ADR-0029), so no language gate here.
+  const richOv = (id) => {
+    const ov = content?.[`product:rich:${id}`]
+    return ov && typeof ov === 'object' ? ov : null
+  }
+  const strOr = (v) => (typeof v === 'string' && v.trim() ? v : undefined)
+  const arrOr = (v) => (Array.isArray(v) && v.length ? v : undefined)
+  const mergeRich = (base, ov) => {
+    if (!ov) return base
+    const out = { ...base }
+    const tagline = strOr(ov.tagline)
+    if (tagline) out.tagline = tagline
+    const story = arrOr(ov.story) ?? (strOr(ov.story) ? [ov.story] : undefined)
+    if (story) out.story = story
+    const highlights = arrOr(ov.highlights)?.filter((h) => typeof h === 'string')
+    if (highlights?.length) out.highlights = highlights
+    const perfectFor = arrOr(ov.perfectFor)?.filter((p) => p && typeof p.label === 'string')
+    if (perfectFor?.length) out.perfectFor = perfectFor.map((p) => ({ icon: p.icon || 'restaurant', label: p.label }))
+    for (const k of ['ingredients', 'storage', 'shelfLife']) {
+      const v = strOr(ov[k])
+      if (v) out[k] = v
+    }
+    return out
+  }
+
   // Static fallback must expose the same `sizes` shape the API path builds —
   // otherwise an API outage (or a non-CORS origin like the smoke-test server)
   // silently removes every Add-to-Cart button from the store.
@@ -104,7 +131,7 @@ function normalizeProducts(rows) {
       desc: p.shortDesc ?? fallback?.desc ?? '',
       longDesc: p.longDesc ?? fallback?.longDesc ?? undefined,
       variants: staticVariants,
-      ...pickRich(fallback),
+      ...mergeRich(pickRich(fallback), richOv(fallback?.id ?? String(p.code ?? p.id).toLowerCase())),
       gallery: [mainImg, ...(fallback?.gallery ?? []).slice(1)],
       sizes,
     }
@@ -154,7 +181,7 @@ export function ContentProvider({ children }) {
         const hero = content['hero:main'] ? { ...content['hero:main'], imageUrl: abs(content['hero:main'].imageUrl) } : null
         const banner = content['banner:main'] ? { ...content['banner:main'], imageUrl: abs(content['banner:main'].imageUrl) } : null
         setState({
-          products: normalizeProducts(products),
+          products: normalizeProducts(products, content),
           categories: defaultCategories,
           hero,
           banner,
