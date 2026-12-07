@@ -48,7 +48,7 @@ export default function ComparisonTable({ currentId, oils }: { currentId: string
         <table className="w-full min-w-[640px] text-xs">
           <thead>
             <tr className="border-b border-brand-border">
-              <th scope="col" className="sticky left-0 bg-white text-left p-4 font-bold uppercase tracking-wider text-brand-charcoal/50 w-28">Attribute</th>
+              <th scope="col" className="sticky left-0 bg-white text-left p-4 font-bold uppercase tracking-wider text-brand-charcoal/75 w-28">Attribute</th>
               {[first, ...rest].map(o => (
                 <th key={o.id} scope="col" className={`p-4 text-left ${o.id === highlight ? 'bg-brand-forest/5' : ''}`}>
                   <a href={`#product/${o.id}`} className={`font-serif text-sm font-bold hover:underline inline-flex flex-col gap-1.5 min-h-[40px] ${o.id === highlight ? 'text-brand-forest' : 'text-brand-charcoal'}`}>
@@ -64,7 +64,7 @@ export default function ComparisonTable({ currentId, oils }: { currentId: string
           <tbody>
             {rows.map(({ label, key }) => (
               <tr key={label} className="border-b border-brand-border/60 last:border-0 align-top">
-                <th scope="row" className="sticky left-0 bg-white p-4 text-left font-bold uppercase tracking-wider text-brand-charcoal/50">{label}</th>
+                <th scope="row" className="sticky left-0 bg-white p-4 text-left font-bold uppercase tracking-wider text-brand-charcoal/75">{label}</th>
                 {[first, ...rest].map(o => (
                   <td key={o.id} className={`p-4 leading-relaxed text-brand-charcoal/85 ${o.id === highlight ? 'bg-brand-forest/5' : ''}`}>
                     {key === 'uses' ? (

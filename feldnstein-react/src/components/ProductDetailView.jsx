@@ -31,7 +31,7 @@ function FactRow({ icon, label, value }) {
     <div className="flex items-start gap-3">
       <span className="material-symbols-outlined text-brand-ochre text-xl mt-0.5">{icon}</span>
       <div>
-        <span className="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal/55">{label}</span>
+        <span className="block text-[10px] font-bold uppercase tracking-wider text-brand-charcoal/80">{label}</span>
         <span className="text-[13px] text-brand-charcoal/85 leading-snug">{value}</span>
       </div>
     </div>
@@ -219,7 +219,7 @@ export default function ProductDetailView({ productId }) {
             <div className="mt-8 grid sm:grid-cols-2 gap-4">
               {product.perfectFor?.length > 0 && (
                 <div className="rounded-2xl border border-brand-border bg-white p-5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-brand-charcoal/60">Perfect For</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-brand-charcoal/80">Perfect For</span>
                   <div className="mt-3 flex flex-col gap-2.5">
                     {product.perfectFor.map(f => (
                       <div key={f.label} className="flex items-center gap-3">
@@ -228,13 +228,13 @@ export default function ProductDetailView({ productId }) {
                       </div>
                     ))}
                   </div>
-                  <p className="mt-4 border-t border-brand-border pt-3 text-[11px] leading-relaxed text-brand-charcoal/60">
+                  <p className="mt-4 border-t border-brand-border pt-3 text-[11px] leading-relaxed text-brand-charcoal/80">
                     From the bottle label — the same facts you hold in your hand, nothing more.
                   </p>
                 </div>
               )}
               <div className="rounded-2xl border border-brand-border bg-white p-5 space-y-3">
-                <span className="block text-xs font-bold uppercase tracking-wider text-brand-charcoal/60">Good to Know</span>
+                <span className="block text-xs font-bold uppercase tracking-wider text-brand-charcoal/80">Good to Know</span>
                 {product.ingredients && <FactRow icon="inventory_2" label="Ingredients" value={product.ingredients} />}
                 {product.storage && <FactRow icon="warehouse" label="Storage" value={product.storage} />}
                 {product.shelfLife && <FactRow icon="event_available" label="Best Before" value={product.shelfLife} />}
@@ -265,21 +265,21 @@ export default function ProductDetailView({ productId }) {
             {product.nutrition && (
               <div className="mt-6 rounded-2xl border-2 border-brand-charcoal bg-white p-5 max-w-md">
                 <h3 className="font-serif text-lg font-bold text-brand-forest">
-                  Nutrition Facts <span className="font-sans text-xs font-normal text-brand-charcoal/60">(Approx.)</span>
+                  Nutrition Facts <span className="font-sans text-xs font-normal text-brand-charcoal/80">(Approx.)</span>
                 </h3>
-                <p className="mt-1 border-b border-brand-border pb-2 text-xs text-brand-charcoal/60">Serving Size: {product.nutrition.serving}</p>
+                <p className="mt-1 border-b border-brand-border pb-2 text-xs text-brand-charcoal/80">Serving Size: {product.nutrition.serving}</p>
                 <table id="nutritionTable" className="mt-1 w-full text-xs">
                   <tbody>
                     {product.nutrition.rows.map(([name, amount, dv]) => (
                       <tr key={name} className="border-b border-brand-border/60 last:border-0">
                         <td className="py-1.5 text-brand-charcoal">{name}</td>
                         <td className="py-1.5 text-right font-semibold text-brand-charcoal">{amount}</td>
-                        <td className="py-1.5 w-12 text-right text-brand-charcoal/60">{dv}</td>
+                        <td className="py-1.5 w-12 text-right text-brand-charcoal/80">{dv}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
-                <p className="mt-2 text-[10px] text-brand-charcoal/50">* Percent Daily Values are based on a 2,000 calorie diet.</p>
+                <p className="mt-2 text-[10px] text-brand-charcoal/75">* Percent Daily Values are based on a 2,000 calorie diet.</p>
               </div>
             )}
 
@@ -289,7 +289,7 @@ export default function ProductDetailView({ productId }) {
                 <div key={t.title} className="trust-badge flex flex-col items-center text-center gap-1.5">
                   <span className="material-symbols-outlined text-3xl text-brand-forest">{t.icon}</span>
                   <span className="text-xs font-bold text-brand-forest">{t.title}</span>
-                  <span className="text-[11px] text-brand-charcoal/60">{t.sub}</span>
+                  <span className="text-[11px] text-brand-charcoal/80">{t.sub}</span>
                 </div>
               ))}
             </div>

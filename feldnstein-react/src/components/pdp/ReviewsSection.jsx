@@ -43,7 +43,7 @@ export default function ReviewsSection({ oilProductId }) {
           <figure key={r.id} className="rounded-2xl border border-brand-border bg-white p-5">
             <div className="flex items-center justify-between gap-3">
               <StarRating rating={r.rating} />
-              <figcaption className="text-[11px] text-brand-charcoal/55">
+              <figcaption className="text-[11px] text-brand-charcoal/80">
                 {r.author} · {dateOf(r.date)}
               </figcaption>
             </div>
@@ -60,7 +60,7 @@ export default function ReviewsSection({ oilProductId }) {
         ))}
       </div>
 
-      <p className="mt-4 text-[11px] text-brand-charcoal/50">
+      <p className="mt-4 text-[11px] text-brand-charcoal/75">
         Bought a bottle? Sign in and open your order to leave a review — it appears here after a quick check.
       </p>
     </section>

@@ -1,6 +1,6 @@
 {
   "url": "http://localhost:4174/",
-  "acceptedAt": "2026-12-07T05:16:42.473Z",
+  "acceptedAt": "2026-12-07T05:48:42.811Z",
   "results": {
     "foldPeekPx.mobile": 41,
     "smallTapTargets.mobile": 0,
@@ -8,17 +8,29 @@
     "horizontalOverflowPx.mobile": 0,
     "deadRailImages.mobile": 0,
     "sectionOrderOk.mobile": 1,
-    "cls.mobile": 0.0079,
+    "cls.mobile": 0.0138,
     "axeCriticalSerious.mobile": 0,
     "axeModerate.mobile": 1,
+    "pdp.smallTapTargets.mobile": 0,
+    "pdp.contrastViolations.mobile": 0,
+    "pdp.horizontalOverflowPx.mobile": 0,
+    "pdp.cls.mobile": 0.0039,
+    "pdp.axeCriticalSerious.mobile": 0,
+    "pdp.axeModerate.mobile": 1,
     "foldPeekPx.desktop": 50,
     "smallTapTargets.desktop": 4,
     "contrastViolations.desktop": 0,
     "horizontalOverflowPx.desktop": 0,
     "deadRailImages.desktop": 0,
     "sectionOrderOk.desktop": 1,
-    "cls.desktop": 0.0085,
+    "cls.desktop": 0,
     "axeCriticalSerious.desktop": 0,
-    "axeModerate.desktop": 1
+    "axeModerate.desktop": 1,
+    "pdp.smallTapTargets.desktop": 4,
+    "pdp.contrastViolations.desktop": 0,
+    "pdp.horizontalOverflowPx.desktop": 0,
+    "pdp.cls.desktop": 0.0086,
+    "pdp.axeCriticalSerious.desktop": 0,
+    "pdp.axeModerate.desktop": 1
   }
 }

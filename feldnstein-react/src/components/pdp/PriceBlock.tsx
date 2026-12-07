@@ -27,12 +27,12 @@ export default function PriceBlock({ price, mrp, offer, qty, loyaltyPercent = 5 
     <div className="mt-5 rounded-2xl border border-brand-border bg-brand-warmCard p-4 sm:p-5" data-testid="price-block">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <span className="text-[10px] font-bold uppercase tracking-wider text-brand-charcoal/60">
+          <span className="text-[10px] font-bold uppercase tracking-wider text-brand-charcoal/80">
             {offerPrice ? 'Our Price' : 'Your Price'}
           </span>
           <div className="mt-0.5 flex items-baseline gap-2.5">
             <span id="detailPrice" className="font-serif text-3xl font-bold text-brand-forest" aria-live="polite">{inr(price)}</span>
-            {hasMrp && <span className="text-sm text-brand-charcoal/50 line-through">{inr(mrp)}</span>}
+            {hasMrp && <span className="text-sm text-brand-charcoal/70 line-through">{inr(mrp)}</span>}
           </div>
         </div>
         {discount && (
@@ -41,13 +41,13 @@ export default function PriceBlock({ price, mrp, offer, qty, loyaltyPercent = 5 
           </span>
         )}
       </div>
-      <p className="mt-1.5 text-xs text-brand-charcoal/55">
+      <p className="mt-1.5 text-xs text-brand-charcoal/80">
         MRP incl. of all taxes
         {hasMrp && <> · You save {inr(mrp - price)}</>}
       </p>
       {/* Per-day cost (tension 2): the earned-premium defense — certainty
           priced in care vocabulary, never in discounts. */}
-      <p className="mt-1 text-[11px] text-brand-charcoal/50">
+      <p className="mt-1 text-[11px] text-brand-charcoal/75">
         ≈ {inr(Math.max(1, Math.round(price / 42)))} a day at typical family use
       </p>
 

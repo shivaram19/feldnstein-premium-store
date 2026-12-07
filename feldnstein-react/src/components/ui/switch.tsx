@@ -16,9 +16,9 @@ export default function Switch({ checked, onCheckedChange, ariaLabel }: {
       checked={checked}
       onCheckedChange={onCheckedChange}
       aria-label={ariaLabel}
-      className="relative h-8 w-14 shrink-0 rounded-full bg-brand-border transition-colors data-[state=checked]:bg-brand-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ochre/60"
+      className="relative h-10 w-[68px] shrink-0 rounded-full bg-brand-border transition-colors data-[state=checked]:bg-brand-forest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-ochre/60"
     >
-      <SwitchPrimitive.Thumb className="block h-6 w-6 translate-x-1 rounded-full bg-white shadow transition-transform data-[state=checked]:translate-x-7" />
+      <SwitchPrimitive.Thumb className="block h-8 w-8 translate-x-1 rounded-full bg-white shadow transition-transform data-[state=checked]:translate-x-[34px]" />
     </SwitchPrimitive.Root>
   )
 }

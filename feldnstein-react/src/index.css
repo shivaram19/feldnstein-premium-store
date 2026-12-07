@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --forest: #184e32; --forest-dark: #0d3822; --ochre: #c59b27; --ochre-deep: #b8860b;
+  --forest: #184e32; --forest-dark: #0d3822; --ochre: #c59b27; --ochre-deep: #b8860b; --ochre-ink: #8a6a08;
   --ivory: #fcfbf7; --warm-card: #f7f5ee; --hairline: #e9e5d9;
   --herb: #246942; --rust: #bc4747; --charcoal: #222522;
   --shadow-ambient: 0 8px 24px -4px rgba(24, 78, 50, 0.06);
@@ -52,10 +52,10 @@ select.input { appearance: none; -webkit-appearance: none;
 /* ===== Section header (numbered, editorial) ===== */
 .section-head { max-width: 42rem; margin: 0 auto 3rem; text-align: center; }
 .section-label { display: inline-flex; align-items: center; gap: .5rem; font-size: .6875rem;
-  font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ochre); margin-bottom: .75rem; }
+  font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ochre-ink); margin-bottom: .75rem; }
 .section-title { font-family: 'Newsreader', Georgia, serif; font-size: clamp(1.75rem, 4vw, 2.5rem);
   line-height: 1.15; color: var(--forest); font-weight: 500; }
-.section-title em { font-style: italic; color: var(--ochre); font-weight: 400; }
+.section-title em { font-style: italic; color: var(--ochre-ink); font-weight: 400; }
 .section-sub { margin-top: .75rem; font-size: .9375rem; line-height: 1.6; color: var(--charcoal); opacity: .85; }
 .hairline-rule { height: 1px; background: var(--hairline); width: 4rem; margin: 0 auto 1.25rem; }
 

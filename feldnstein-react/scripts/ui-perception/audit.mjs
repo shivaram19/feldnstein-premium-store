@@ -45,6 +45,12 @@ const CONTRACT = {
   'sectionOrderOk.desktop': { min: 1, why: 'hero→ticker→collection→process→matrix→subscription order' },
   'axeCriticalSerious.mobile': { max: 0, why: 'axe-core (Deque): critical/serious WCAG violations — the industry floor' },
   'axeCriticalSerious.desktop': { max: 0, why: 'axe-core (Deque): critical/serious WCAG violations' },
+  'pdp.smallTapTargets.mobile': { max: 0, why: 'PDP: every tap target ≥40px (variant cards, steppers, CTAs)' },
+  'pdp.contrastViolations.mobile': { max: 0, why: 'PDP: WCAG 1.4.3 AA' },
+  'pdp.contrastViolations.desktop': { max: 0, why: 'PDP: WCAG 1.4.3 AA' },
+  'pdp.horizontalOverflowPx.mobile': { max: 1, why: 'PDP: no sideways scroll' },
+  'pdp.axeCriticalSerious.mobile': { max: 0, why: 'PDP: axe critical/serious = 0' },
+  'pdp.axeCriticalSerious.desktop': { max: 0, why: 'PDP: axe critical/serious = 0' },
 }
 
 /* ---------- WCAG contrast helpers (computed in-page) ---------- */
@@ -99,7 +105,7 @@ const IN_PAGE = `(() => {
   }
 })()`
 
-async function measure(browser, vp) {
+async function measure(browser, vp, path = '', prefix = '') {
   const page = await browser.newPage()
   await page.setViewport({ width: vp.width, height: vp.height })
   const clsPromise = new Promise(res => {
@@ -114,11 +120,11 @@ async function measure(browser, vp) {
     }).observe({ type: 'layout-shift', buffered: true })
     setTimeout(() => window.__clsDone && window.__clsDone(+cls.toFixed(4)), 8000)
   `)
-  await page.goto(URL_ARG, { waitUntil: 'domcontentloaded', timeout: 60000 })
-  await page.waitForSelector('#hero', { timeout: 30000 })
+  await page.goto(URL_ARG + path, { waitUntil: 'domcontentloaded', timeout: 60000 })
+  await page.waitForSelector(path ? '#root' : '#hero', { timeout: 30000 })
   await new Promise(r => setTimeout(r, 4000))
 
-  await page.screenshot({ path: join(ARTIFACTS, `fold-${vp.name}.png`) })
+  await page.screenshot({ path: join(ARTIFACTS, `fold-${prefix || ''}${vp.name}.png`) })
   const m = await page.evaluate(() => {
     const out = {}
     // fold peek: how much of #ticker is visible above the fold (or mobile tab bar)
@@ -172,7 +178,7 @@ async function measure(browser, vp) {
   m.axeCriticalSerious = axe.sev.critical + axe.sev.serious
   m.axeModerate = axe.sev.moderate
   if (axe.detail.length) m.axeDetail = axe.detail
-  await page.screenshot({ path: join(ARTIFACTS, `full-${vp.name}.png`), fullPage: true })
+  await page.screenshot({ path: join(ARTIFACTS, `full-${prefix || ''}${vp.name}.png`), fullPage: true })
   await page.close()
   return m
 }
@@ -184,10 +190,14 @@ const browser = await puppeteer.launch({
 
 const results = {}
 for (const vp of VIEWPORTS) {
-  const m = await measure(browser, vp)
-  for (const [k, v] of Object.entries(m)) {
-    if (k === 'contrastDetail' || k === 'axeDetail') { if (v.length) results[`${k}.${vp.name}`] = v; continue }
-    results[`${k}.${vp.name}`] = v
+  for (const [path, prefix] of [['', ''], ['#product/groundnut', 'pdp.']]) {
+    const m = await measure(browser, vp, path, prefix)
+    for (const [k, v] of Object.entries(m)) {
+      if (k === 'contrastDetail' || k === 'axeDetail') { if (v.length) results[`${prefix}${k}.${vp.name}`] = v; continue }
+      // home-only metrics (fold cue, rail, section order) are skipped on PDP
+      if (prefix && ['foldPeekPx', 'deadRailImages', 'sectionOrderOk'].includes(k)) continue
+      results[`${prefix}${k}.${vp.name}`] = v
+    }
   }
 }
 await browser.close()

@@ -64,14 +64,14 @@ export default function VariantSelector({ options, value, onChange }: {
             </span>
             <span className="mt-1 flex items-baseline gap-1.5 flex-wrap">
               <span className="font-serif text-lg font-bold text-brand-forest">{inr(s.price)}</span>
-              {s.sizeMl ? <span className="text-[10px] text-brand-charcoal/55">₹{Math.round(s.price / (s.sizeMl / 1000))}/L</span> : null}
+              {s.sizeMl ? <span className="text-[10px] text-brand-charcoal/80">₹{Math.round(s.price / (s.sizeMl / 1000))}/L</span> : null}
             </span>
             {soldOut
-              ? <span className="block text-[10px] font-bold uppercase tracking-wide text-brand-charcoal/50">Sold out</span>
+              ? <span className="block text-[10px] font-bold uppercase tracking-wide text-brand-charcoal/75">Sold out</span>
               : lowStock
                 ? <span className="block text-[10px] font-bold uppercase tracking-wide text-brand-rust">Only {s.available} left</span>
                 : s.mrp && s.mrp > s.price
-                  ? <span className="block text-[11px] text-brand-charcoal/50 line-through">MRP {inr(s.mrp)}</span>
+                  ? <span className="block text-[11px] text-brand-charcoal/75 line-through">MRP {inr(s.mrp)}</span>
                   : null}
           </RadioGroup.Item>
           )
