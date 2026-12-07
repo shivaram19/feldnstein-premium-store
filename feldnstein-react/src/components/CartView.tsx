@@ -80,7 +80,7 @@ export default function CartView() {
         <div className="max-w-xl mx-auto flex flex-col items-center text-center gap-4 py-16">
           <span className="material-symbols-outlined text-5xl text-brand-charcoal/25">liquor</span>
           <h1 className="font-serif text-2xl font-bold text-brand-forest">Your cart is empty</h1>
-          <p className="text-sm text-brand-charcoal/60">Small-batch pressing means limited bottles per batch — reserve yours.</p>
+          <p className="text-sm text-brand-charcoal/80">Small-batch pressing means limited bottles per batch — reserve yours.</p>
           <button className="btn btn-primary" onClick={continueShopping}>Browse the Collection</button>
         </div>
       </section>
@@ -90,7 +90,7 @@ export default function CartView() {
   return (
     <section className="min-h-[70svh] px-4 py-12" data-testid="cart-page">
       <div className="max-w-5xl mx-auto">
-        <h1 className="font-serif text-3xl font-bold text-brand-forest">Your Cart {cart.itemCount > 0 && <span className="text-base font-sans font-normal text-brand-charcoal/50">({cart.itemCount} {cart.itemCount === 1 ? 'item' : 'items'})</span>}</h1>
+        <h1 className="font-serif text-3xl font-bold text-brand-forest">Your Cart {cart.itemCount > 0 && <span className="text-base font-sans font-normal text-brand-charcoal/75">({cart.itemCount} {cart.itemCount === 1 ? 'item' : 'items'})</span>}</h1>
 
         <div className="mt-8 grid lg:grid-cols-[1fr_20rem] gap-8 items-start">
           <div className="flex flex-col gap-4" data-testid="cart-page-lines">
@@ -103,12 +103,12 @@ export default function CartView() {
                 />
                 <div className="flex-1 min-w-0">
                   <p className="font-serif font-semibold text-brand-forest">{line.product}</p>
-                  <p className="text-xs text-brand-charcoal/60 mt-0.5">{line.sizeMl} ml bottle · {line.sku}</p>
-                  <p className="text-sm font-bold text-brand-forest mt-2">{inr(line.unitPrice)} <span className="font-normal text-brand-charcoal/60">+ {line.gstPct}% GST</span></p>
+                  <p className="text-xs text-brand-charcoal/80 mt-0.5">{line.sizeMl} ml bottle · {line.sku}</p>
+                  <p className="text-sm font-bold text-brand-forest mt-2">{inr(line.unitPrice)} <span className="font-normal text-brand-charcoal/80">+ {line.gstPct}% GST</span></p>
                   {line.available < line.qty && (
                     <p className="text-[11px] text-red-700 mt-1">Only {line.available} left in stock</p>
                   )}
-                  <button className="text-xs text-brand-charcoal/40 hover:text-red-700 mt-2 min-h-[40px] inline-flex items-center gap-1" aria-label="Remove item" onClick={() => removeItem(line.variantId)}>
+                  <button className="text-xs text-brand-charcoal/75 hover:text-red-700 mt-2 min-h-[40px] inline-flex items-center gap-1" aria-label="Remove item" onClick={() => removeItem(line.variantId)}>
                     <span className="material-symbols-outlined text-sm">delete</span> Remove
                   </button>
                 </div>
@@ -132,12 +132,12 @@ export default function CartView() {
             ))}
             {complement && !cart.lines.some(l => l.product === complement.product.name) && (
               <div className="rounded-2xl border border-dashed border-brand-ochre/50 bg-brand-warmCard/50 p-4" data-testid="cart-cross-sell">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal/60">Pairs in your kitchen</p>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal/80">Pairs in your kitchen</p>
                 <div className="mt-2 flex items-center gap-4">
                   <img src={complement.product.img} alt={complement.product.name} className="w-16 h-16 rounded-xl object-cover border border-brand-border/60" loading="lazy" />
                   <div className="flex-1 min-w-0">
                     <p className="font-serif font-semibold text-sm text-brand-forest">{complement.product.name}</p>
-                    <p className="text-xs text-brand-charcoal/60">{complement.variant.label} · {inr(complement.variant.price)}</p>
+                    <p className="text-xs text-brand-charcoal/80">{complement.variant.label} · {inr(complement.variant.price)}</p>
                   </div>
                   <button className="btn btn-gold !py-2 !px-4 text-xs shrink-0" data-testid="cross-sell-add" onClick={addComplement}>
                     Add
@@ -176,7 +176,7 @@ export default function CartView() {
             <button className="btn btn-primary w-full mt-5" data-testid="cart-page-checkout" onClick={() => setView('checkout')}>
               Proceed to Checkout
             </button>
-            <button className="text-xs text-brand-charcoal/50 hover:text-brand-forest text-center w-full mt-3" onClick={continueShopping}>
+            <button className="text-xs text-brand-charcoal/75 hover:text-brand-forest text-center w-full mt-3" onClick={continueShopping}>
               ← Continue shopping
             </button>
           </aside>

@@ -68,7 +68,7 @@ export default function CartDrawer() {
       >
         <header className="flex items-center justify-between px-6 py-5 border-b border-brand-border">
           <h2 className="font-serif text-xl font-bold text-brand-forest">
-            Your Cart {cart.itemCount > 0 && <span className="text-sm font-sans font-normal text-brand-charcoal/50">({cart.itemCount})</span>}
+            Your Cart {cart.itemCount > 0 && <span className="text-sm font-sans font-normal text-brand-charcoal/75">({cart.itemCount})</span>}
           </h2>
           <button className="btn btn-ghost !p-2" aria-label="Close cart" onClick={() => setDrawerOpen(false)}>
             <span className="material-symbols-outlined">close</span>
@@ -96,7 +96,7 @@ export default function CartDrawer() {
               <span className="material-symbols-outlined text-5xl text-brand-charcoal/25">liquor</span>
               <div>
                 <p className="font-serif text-lg font-semibold text-brand-forest">Your cart is empty</p>
-                <p className="text-sm text-brand-charcoal/60 mt-1">Small-batch pressing means limited bottles per batch — reserve yours.</p>
+                <p className="text-sm text-brand-charcoal/80 mt-1">Small-batch pressing means limited bottles per batch — reserve yours.</p>
               </div>
               <button className="btn btn-primary" onClick={browseCollection}>Browse the Collection</button>
             </div>
@@ -111,12 +111,12 @@ export default function CartDrawer() {
               />
               <div className="flex-1 min-w-0">
                 <p className="font-serif font-semibold text-brand-forest text-sm truncate">{line.product}</p>
-                <p className="text-[11px] text-brand-charcoal/60">{line.sizeMl} ml bottle</p>
-                <p className="text-xs font-bold text-brand-forest mt-1">{inr(line.unitPrice)} <span className="font-normal text-brand-charcoal/60">+ {line.gstPct}% GST</span></p>
+                <p className="text-[11px] text-brand-charcoal/80">{line.sizeMl} ml bottle</p>
+                <p className="text-xs font-bold text-brand-forest mt-1">{inr(line.unitPrice)} <span className="font-normal text-brand-charcoal/80">+ {line.gstPct}% GST</span></p>
                 {line.available < line.qty && (
                   <p className="text-[11px] text-red-700 mt-1">Only {line.available} left in stock</p>
                 )}
-                <button className="text-[11px] text-brand-charcoal/40 hover:text-red-700 mt-1 inline-flex items-center gap-0.5" aria-label="Remove item" onClick={() => removeItem(line.variantId)}>
+                <button className="text-[11px] text-brand-charcoal/75 hover:text-red-700 mt-1 inline-flex items-center gap-0.5" aria-label="Remove item" onClick={() => removeItem(line.variantId)}>
                   <span className="material-symbols-outlined text-sm">delete</span> Remove
                 </button>
               </div>
@@ -162,7 +162,7 @@ export default function CartDrawer() {
             <button className="text-xs font-semibold text-brand-forest hover:text-brand-ochreDeep text-center mt-1" onClick={viewFullCart}>
               View full cart
             </button>
-            <button className="text-xs text-brand-charcoal/50 hover:text-brand-forest text-center" onClick={browseCollection}>
+            <button className="text-xs text-brand-charcoal/75 hover:text-brand-forest text-center" onClick={browseCollection}>
               or continue browsing
             </button>
           </footer>

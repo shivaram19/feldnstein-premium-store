@@ -45,12 +45,15 @@ const CONTRACT = {
   'sectionOrderOk.desktop': { min: 1, why: 'hero→ticker→collection→process→matrix→subscription order' },
   'axeCriticalSerious.mobile': { max: 0, why: 'axe-core (Deque): critical/serious WCAG violations — the industry floor' },
   'axeCriticalSerious.desktop': { max: 0, why: 'axe-core (Deque): critical/serious WCAG violations' },
-  'pdp.smallTapTargets.mobile': { max: 0, why: 'PDP: every tap target ≥40px (variant cards, steppers, CTAs)' },
-  'pdp.contrastViolations.mobile': { max: 0, why: 'PDP: WCAG 1.4.3 AA' },
-  'pdp.contrastViolations.desktop': { max: 0, why: 'PDP: WCAG 1.4.3 AA' },
-  'pdp.horizontalOverflowPx.mobile': { max: 1, why: 'PDP: no sideways scroll' },
-  'pdp.axeCriticalSerious.mobile': { max: 0, why: 'PDP: axe critical/serious = 0' },
-  'pdp.axeCriticalSerious.desktop': { max: 0, why: 'PDP: axe critical/serious = 0' },
+}
+// Every audited surface carries the same generic contract.
+for (const pfx of ['pdp', 'cart', 'checkout', 'track', 'account']) {
+  CONTRACT[`${pfx}.smallTapTargets.mobile`] = { max: 0, why: `${pfx}: every tap target ≥40px` }
+  CONTRACT[`${pfx}.contrastViolations.mobile`] = { max: 0, why: `${pfx}: WCAG 1.4.3 AA` }
+  CONTRACT[`${pfx}.contrastViolations.desktop`] = { max: 0, why: `${pfx}: WCAG 1.4.3 AA` }
+  CONTRACT[`${pfx}.horizontalOverflowPx.mobile`] = { max: 1, why: `${pfx}: no sideways scroll` }
+  CONTRACT[`${pfx}.axeCriticalSerious.mobile`] = { max: 0, why: `${pfx}: axe critical/serious = 0` }
+  CONTRACT[`${pfx}.axeCriticalSerious.desktop`] = { max: 0, why: `${pfx}: axe critical/serious = 0` }
 }
 
 /* ---------- WCAG contrast helpers (computed in-page) ---------- */
@@ -190,7 +193,10 @@ const browser = await puppeteer.launch({
 
 const results = {}
 for (const vp of VIEWPORTS) {
-  for (const [path, prefix] of [['', ''], ['#product/groundnut', 'pdp.']]) {
+  for (const [path, prefix] of [
+      ['', ''], ['#product/groundnut', 'pdp.'], ['#cart', 'cart.'],
+      ['#checkout', 'checkout.'], ['#track', 'track.'], ['#account', 'account.'],
+    ]) {
     const m = await measure(browser, vp, path, prefix)
     for (const [k, v] of Object.entries(m)) {
       if (k === 'contrastDetail' || k === 'axeDetail') { if (v.length) results[`${prefix}${k}.${vp.name}`] = v; continue }

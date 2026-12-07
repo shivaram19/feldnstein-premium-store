@@ -216,7 +216,7 @@ export default function CheckoutView() {
               {!claimSent ? (
                 <>
                   <p className="text-sm font-bold text-brand-forest">Get a sign-in link for instant tracking & reorder</p>
-                  <p className="text-xs text-brand-charcoal/60 mt-1">
+                  <p className="text-xs text-brand-charcoal/80 mt-1">
                     One email — no password. Your order history and loyalty points attach automatically.
                   </p>
                   <button
@@ -239,7 +239,7 @@ export default function CheckoutView() {
               )}
             </div>
           )}
-          <p className="mt-4 text-xs text-brand-charcoal/60" data-testid="review-hint">
+          <p className="mt-4 text-xs text-brand-charcoal/80" data-testid="review-hint">
             Once your oils arrive, sign in and open your order to leave a review — your order code earns a
             verified-buyer badge on the product page.
           </p>
@@ -257,13 +257,13 @@ export default function CheckoutView() {
       <div className="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
         <div>
           <h1 className="font-serif text-3xl font-bold text-brand-forest">Checkout</h1>
-          <p className="text-sm text-brand-charcoal/60 mt-1">Guest checkout — no account needed.</p>
+          <p className="text-sm text-brand-charcoal/80 mt-1">Guest checkout — no account needed.</p>
 
           {step === 'details' && (
             <form className="mt-6 flex flex-col gap-4" onSubmit={submitDetails}>
               {FIELDS.map(f => (
                 <label key={f.key} className="flex flex-col gap-1">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal/60">{f.label}</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal/80">{f.label}</span>
                   <input
                     className="input"
                     data-testid={`field-${f.key}`}
@@ -280,7 +280,7 @@ export default function CheckoutView() {
               ))}
               {emailValid && (
                 <div className="bg-brand-cream rounded-xl p-4 flex flex-col gap-1" data-testid="rewards-block">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal/60">Feldnstein Rewards</span>
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal/80">Feldnstein Rewards</span>
                   <input
                     className="input"
                     data-testid="field-points"
@@ -316,8 +316,8 @@ export default function CheckoutView() {
               {error && <p className="text-sm text-red-700 mt-3" role="alert">{error}</p>}
               {lastOrder.checkout?.provider !== 'RAZORPAY' && (
                 <div className="mt-4 rounded-xl border border-brand-border p-4" data-testid="upi-intent">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal/60">Pay by UPI</p>
-                  <p className="mt-1 text-xs text-brand-charcoal/60 leading-relaxed">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-brand-charcoal/80">Pay by UPI</p>
+                  <p className="mt-1 text-xs text-brand-charcoal/80 leading-relaxed">
                     Opens GPay, PhonePe or Paytm with the amount ({inr(lastOrder.grandTotal)}) and order code pre-filled.
                     After paying, tap the button below to confirm — the demo gateway confirms instantly.
                   </p>
@@ -346,7 +346,7 @@ export default function CheckoutView() {
               </div>
             ))}
             {cart.lines.length === 0 && (
-              <p className="text-sm text-brand-charcoal/50">Your cart is empty.</p>
+              <p className="text-sm text-brand-charcoal/75">Your cart is empty.</p>
             )}
           </div>
           <div className="border-t border-brand-border mt-4 pt-3 flex flex-col gap-1 text-sm text-brand-charcoal/70">

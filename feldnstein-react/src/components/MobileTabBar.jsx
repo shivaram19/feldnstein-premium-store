@@ -53,7 +53,7 @@ export default function MobileTabBar() {
                 className="relative flex flex-col items-center gap-0.5 py-2"
               >
                 <span className="relative">
-                  <span className={`material-symbols-outlined text-[22px] transition-colors ${active ? 'text-brand-forest' : 'text-brand-charcoal/50'}`}>
+                  <span className={`material-symbols-outlined text-[22px] transition-colors ${active ? 'text-brand-forest' : 'text-brand-charcoal/75'}`}>
                     {tab.icon}
                   </span>
                   {tab.key === 'cart' && cart.itemCount > 0 && (
@@ -62,7 +62,7 @@ export default function MobileTabBar() {
                     </span>
                   )}
                 </span>
-                <span className={`text-[10px] font-bold tracking-wide ${active ? 'text-brand-forest' : 'text-brand-charcoal/50'}`}>
+                <span className={`text-[10px] font-bold tracking-wide ${active ? 'text-brand-forest' : 'text-brand-charcoal/75'}`}>
                   {tab.label}
                 </span>
                 <span className={`absolute bottom-0 h-0.5 w-10 rounded-full ${active ? 'bg-brand-forest' : 'bg-transparent'}`}></span>

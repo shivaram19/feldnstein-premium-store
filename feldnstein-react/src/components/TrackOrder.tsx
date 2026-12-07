@@ -49,7 +49,7 @@ export default function TrackOrder() {
     <section className="min-h-[70svh] px-4 py-16" data-testid="track-order">
       <div className="max-w-xl mx-auto">
         <h1 className="font-serif text-3xl font-bold text-brand-forest">Track your order</h1>
-        <p className="text-sm text-brand-charcoal/60 mt-1">Enter the order code from your confirmation and your email.</p>
+        <p className="text-sm text-brand-charcoal/80 mt-1">Enter the order code from your confirmation and your email.</p>
         <form className="mt-6 flex flex-col gap-3" onSubmit={lookup}>
           <input className="input" data-testid="track-code" placeholder="Order code — e.g. ORD-1793…" value={orderCode} onChange={e => setOrderCode(e.target.value)} />
           <input className="input" data-testid="track-email" placeholder="Email used at checkout" value={email} onChange={e => setEmail(e.target.value)} />
@@ -67,7 +67,7 @@ export default function TrackOrder() {
                 {LABELS[order.status] ?? order.status}
               </span>
             </div>
-            <p className="text-xs text-brand-charcoal/60 mt-1">
+            <p className="text-xs text-brand-charcoal/80 mt-1">
               {order.lines.reduce((a, l) => a + l.qty, 0)} items · {order.customerName}
             </p>
             {cancelled && order.cancelReason && (
@@ -89,8 +89,8 @@ export default function TrackOrder() {
                       {i < (cancelled ? 0 : STEPS.length - 1) && <span className={`w-0.5 flex-1 min-h-[18px] ${i < done.length - 1 || cancelled ? 'bg-brand-forest' : 'bg-brand-border'}`} />}
                     </div>
                     <div className="pb-5">
-                      <p className={`text-sm font-bold ${reached ? 'text-brand-forest' : 'text-brand-charcoal/40'}`}>{LABELS[s]}</p>
-                      {when && <p className="text-[11px] text-brand-charcoal/50">{new Date(when).toLocaleString('en-IN')}</p>}
+                      <p className={`text-sm font-bold ${reached ? 'text-brand-forest' : 'text-brand-charcoal/75'}`}>{LABELS[s]}</p>
+                      {when && <p className="text-[11px] text-brand-charcoal/75">{new Date(when).toLocaleString('en-IN')}</p>}
                     </div>
                   </li>
                 )

@@ -27,7 +27,7 @@ export default function PolicyView({ policyKey }) {
           {policy.title}
         </h1>
         {policy.updated && (
-          <p className="text-xs text-brand-charcoal/50 mb-6">{policy.updated}</p>
+          <p className="text-xs text-brand-charcoal/75 mb-6">{policy.updated}</p>
         )}
         {policy.intro && (
           <p className="text-sm sm:text-base leading-relaxed text-brand-charcoal/80 border-l-2 border-brand-ochre pl-4 mb-10">

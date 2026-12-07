@@ -36,7 +36,7 @@ export default function AccountView() {
         <div className="max-w-xl mx-auto text-center flex flex-col items-center gap-4 py-16">
           <span className="material-symbols-outlined text-5xl text-brand-charcoal/25">lock</span>
           <h1 className="font-serif text-2xl font-bold text-brand-forest">Sign in to see your orders</h1>
-          <p className="text-sm text-brand-charcoal/60">Use the person icon in the header — we email you a one-tap link, no password.</p>
+          <p className="text-sm text-brand-charcoal/80">Use the person icon in the header — we email you a one-tap link, no password.</p>
         </div>
       </section>
     )
@@ -56,14 +56,14 @@ export default function AccountView() {
       <div className="max-w-3xl mx-auto">
         <h1 className="font-serif text-3xl font-bold text-brand-forest">My Orders</h1>
         {profile && (
-          <p className="text-sm text-brand-charcoal/60 mt-1">
+          <p className="text-sm text-brand-charcoal/80 mt-1">
             {profile.email} · {profile.orderCount} {profile.orderCount === 1 ? 'order' : 'orders'}
             {profile.loyalty ? ` · ${profile.loyalty.balance} loyalty points` : ''}
           </p>
         )}
 
         {error && <p className="text-sm text-red-700 mt-6" role="alert">{error}</p>}
-        {!orders && !error && <p className="text-sm text-brand-charcoal/50 mt-6">Loading…</p>}
+        {!orders && !error && <p className="text-sm text-brand-charcoal/75 mt-6">Loading…</p>}
         {orders && orders.length === 0 && (
           <div className="text-center py-16 flex flex-col items-center gap-4">
             <span className="material-symbols-outlined text-5xl text-brand-charcoal/25">liquor</span>
@@ -83,7 +83,7 @@ export default function AccountView() {
                   {STATUS_LABEL[order.status] ?? order.status}
                 </span>
               </div>
-              <p className="text-xs text-brand-charcoal/60 mt-1">
+              <p className="text-xs text-brand-charcoal/80 mt-1">
                 {new Date(order.createdAt).toLocaleDateString('en-IN')} · {order.lines.reduce((a, l) => a + l.qty, 0)} items · {inr(order.grandTotal)}
               </p>
               <ul className="mt-3 flex flex-col gap-1">
