@@ -296,3 +296,30 @@ Across all thirteen components the same epistemic shape repeats:
 That loop — observe, tie to the strongest available warrant, generalize,
 record — is the project's working definition of "every decision is an
 intelligence-conscious decision."
+
+---
+
+## Till-date verification pass (2026-12-07)
+
+Every load-bearing claim re-checked against the newest available evidence.
+Verdicts: **confirmed** (newer data agrees), **strengthened** (newer data is
+more decisive than what we cited), **corrected** (we had it wrong or stale).
+
+| § | Claim | Verdict | Till-date evidence |
+|---|---|---|---|
+| 1 | Fold attention needs a continuation cue | **confirmed** | NN/g eyetracking update (via abovethefold.fyi, 2025): 57% of viewing time above the fold, down from 80% in 2010; 74% within the first two screenfuls; 66–70% scroll past the fold *when a continuation cue exists* (UXLens, Jan 2025). Our ticker-peek is precisely that cue — the finding validates the mechanism, not just the layout. |
+| 4 | Unexpected costs drive abandonment | **corrected (understated)** | Baymard meta-analysis, 2026 update (50 studies, 4,000+ sites): average abandonment **70.22%** (mobile ~80%); **47–48% of abandoners** cite unexpected extra costs as the reason — roughly 2.6× the share our §4 quoted. The $260B recoverable-via-checkout-UX estimate stands. The derived-values rule is *more* load-bearing than we wrote. |
+| 10 | Generated code needs deterministic gates | **strengthened** | "Beyond Functional Correctness: Exploring Hallucinations in LLM-Generated Code" (2025/26): five-mode failure taxonomy — nonexistent-API usage, runtime integration failures, constraint violations — maps one-to-one onto the cross-file drift classes we hit. iMerit's 2026 structured-output benchmark: hallucinated keys drop to 0.5% *only when a post-hoc validator gates the output* — the controlled result behind our "LLM output is input, never verdict" rule. |
+| 6 | Monolith-first is right at our scale | **strengthened** | The 2025–26 industry correction is now quantified: ~42% of organizations that adopted microservices are consolidating back toward (modular) monoliths (ByteIota 2026 survey, widely reported); Amazon Prime Video's consolidation case (~90% infra cost reduction) remains the canonical controlled example; Shopify runs 30TB/min on a modular monolith. Gall's law, field-replicated at industry scale. |
+| 3 | API-first/headless content pattern | **confirmed** | MACH Alliance 2025 (n=561) figures already cited; 2026 follow-on reporting (92% deploying or adopting composable) keeps the direction. No change to the build-vs-buy trigger. |
+| 10 | Long-context degradation predicts truncation | **confirmed** | 2025–26 structured-generation literature continues to document output-length-bound failures on the largest artifacts; our three 32k-cap truncations are the expected tail, and the regeneration-with-budget fix (compactness contract) matches the recommended mitigation. |
+
+**Corrections applied to the record:** §4's "~18% of abandoning shoppers"
+is superseded by Baymard's 2026 figure (47–48% of abandoners cite
+unexpected costs; 70.22% average abandonment). The original text is left
+in place per the never-rewrite-history rule; this section is the
+correction of record.
+
+**Net assessment (2026-12-07):** no component's warrant weakened; two
+strengthened (gates for generated code, monolith-first), one number
+corrected upward in our favor (the cost of displayed-math drift).
