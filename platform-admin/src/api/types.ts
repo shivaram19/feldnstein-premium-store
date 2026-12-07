@@ -22,6 +22,13 @@ export interface QualityCheck {
   oilTempCelsius?: number; overallPass: boolean; notes?: string; checkedBy?: string; checkedAt: string
   batch?: NamedRef
 }
+/** ADR-0041 — seed → oil snapshot under admin approval; public only when APPROVED. */
+export interface YieldClaim {
+  id: number; batchId: number; batchCode: string; productName?: string
+  seedsKg: number; oilMl: number; mlPerKg: number; status: string
+  submittedBy?: string; submittedAt?: string; reviewedBy?: string; reviewedAt?: string
+  rejectReason?: string; createdAt: string
+}
 export interface StockLevel {
   id: number; onHand: number; reserved: number; onHold?: number; unitCost?: number; expiryDate?: string
   variant?: ProductVariant & { product?: NamedRef }; batch?: NamedRef; warehouse?: NamedRef

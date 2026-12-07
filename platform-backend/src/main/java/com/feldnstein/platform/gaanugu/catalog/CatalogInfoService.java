@@ -1,8 +1,11 @@
 package com.feldnstein.platform.gaanugu.catalog;
 
+import com.feldnstein.platform.gaanugu.production.BatchYieldClaim;
+import com.feldnstein.platform.gaanugu.production.BatchYieldClaimRepository;
 import com.feldnstein.platform.gaanugu.production.ProductionBatch;
 import io.quarkus.panache.common.Sort;
 import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
 import java.util.Map;
 import java.util.Optional;
 
@@ -13,6 +16,8 @@ import java.util.Optional;
  */
 @ApplicationScoped
 public class CatalogInfoService {
+
+    @Inject BatchYieldClaimRepository yieldClaims;
 
     public Optional<Map<String, Object>> currentReleasedBatch(Long productId) {
         return ProductionBatch
@@ -31,6 +36,15 @@ public class CatalogInfoService {
                         view.put("farmerName", b.farmer.name);
                         if (b.farmer.address != null) view.put("farmerPlace", b.farmer.address);
                     }
+                    // ADR-0041: seed → oil figures reach the public payload ONLY
+                    // through an APPROVED yield claim. No approval → fields
+                    // absent → the PDP hides the line. The gate lives here, in
+                    // the one query the storefront already consumes.
+                    yieldClaims.approvedFor(b.id).ifPresent(c -> {
+                        view.put("seedsKg", c.seedsKg);
+                        view.put("oilMl", c.oilMl);
+                        view.put("mlPerKg", c.mlPerKg);
+                    });
                     return view;
                 });
     }

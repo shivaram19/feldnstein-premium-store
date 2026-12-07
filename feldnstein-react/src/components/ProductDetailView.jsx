@@ -254,6 +254,16 @@ export default function ProductDetailView({ productId }) {
                         value={`${batch.farmerName}${batch.farmerPlace ? `, ${batch.farmerPlace}` : ''} — this batch's seed source`}
                       />
                     )}
+                    {/* ADR-0041: seed → oil figures render ONLY when an admin has
+                        approved the batch's yield claim; the backend omits the
+                        fields otherwise, so this row simply never shows. */}
+                    {batch.mlPerKg != null && (
+                      <FactRow
+                        icon="scale"
+                        label="Pressed From"
+                        value={`${Number(batch.seedsKg).toLocaleString('en-IN')} kg of seed → ${Number(batch.oilMl).toLocaleString('en-IN')} ml of oil (${Number(batch.mlPerKg).toLocaleString('en-IN')} ml per kg)`}
+                      />
+                    )}
                   </div>
                 )}
                 <div className="border-t border-brand-border pt-3">

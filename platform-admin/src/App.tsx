@@ -4,6 +4,7 @@ import { getAuth, saveAuth, clearAuth, currentUsername, verifyCredentials, setUn
 import { DashboardScreen } from './screens/dashboard'
 import { ProductsScreen } from './screens/products'
 import { BatchesScreen } from './screens/batches'
+import { YieldClaimsScreen } from './screens/yield-claims'
 import { QualityScreen } from './screens/quality'
 import { StockScreen } from './screens/stock'
 import { MovementsScreen } from './screens/movements'
@@ -54,6 +55,9 @@ const NAV: NavGroup[] = [
       N('g-batches', '🏭', 'Batches', BatchesScreen,
         <><em>Production</em> batches</>,
         'Every pressing session, from seed to release gate.'),
+      N('g-yield-claims', '⚖️', 'Yield Claims', YieldClaimsScreen,
+        <>Yield <em>claims</em></>,
+        'Seed → oil figures gate: nothing reaches the storefront without admin approval.'),
       N('g-bullpress', '🐂', 'Bull & Press', BullPressScreen,
         <>Bull &amp; <em>press</em> management</>,
         'Bulls, operators, work logs (4-hour welfare limit), press condition.'),

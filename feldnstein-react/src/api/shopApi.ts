@@ -219,6 +219,11 @@ export interface BatchInfo {
   /** ADR-0030 move 7 — present when the batch recorded its seed farmer. */
   farmerName?: string
   farmerPlace?: string
+  /** ADR-0041 — present ONLY when an admin approved the batch's yield
+      claim; the PDP hides the "Pressed From" row when these are absent. */
+  seedsKg?: number
+  oilMl?: number
+  mlPerKg?: number
 }
 
 export interface Review {
