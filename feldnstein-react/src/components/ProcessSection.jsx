@@ -84,13 +84,13 @@ function StepCard({ card, anchorId }) {
     <Reveal
       as="article"
       id={anchorId}
-      className="scroll-mt-24 rounded-2xl bg-white border border-brand-border p-6 flex flex-col justify-between card-lift card-img-zoom overflow-hidden relative h-full"
+      className="scroll-mt-24 rounded-2xl bg-white border border-brand-border lg:p-5 p-6 flex flex-col justify-between card-lift card-img-zoom overflow-hidden relative h-full"
     >
       {card.ribbon && (
         <span className="absolute top-0 right-0 bg-brand-forest text-white text-[0.625rem] font-bold uppercase tracking-wider px-3.5 py-1 rounded-bl-xl z-10 shadow-sm">{card.ribbon}</span>
       )}
       <div>
-        <div className="relative w-full h-56 rounded-xl bg-brand-warmCard overflow-hidden mb-5 border border-brand-border/60 flex items-center justify-center">
+        <div className="relative w-full h-56 lg:h-44 rounded-xl bg-brand-warmCard overflow-hidden mb-5 border border-brand-border/60 flex items-center justify-center">
           {card.media.type === 'video' ? (
             <AmbientVideo
               className="ambient-video w-full h-full object-cover"
@@ -168,7 +168,7 @@ export default function ProcessSection() {
   })
 
   return (
-    <section id="process" className="py-20 lg:py-24 bg-white border-y border-brand-border">
+    <section id="process" className="viewport-section py-20 lg:py-24 bg-white border-y border-brand-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal className="section-head">
           <div className="hairline-rule"></div>
@@ -180,7 +180,7 @@ export default function ProcessSection() {
         {/* Step segregation rail (ADR-0031 grammar extended): each preparation
             phase as an icon mark + label + active underline; on mobile it is
             the carousel's navigator, on desktop a quick-jump to the grid. */}
-        <div className="flex justify-start lg:justify-center gap-5 sm:gap-9 mb-10 overflow-x-auto pb-2 px-1" data-testid="step-rail" role="tablist" aria-label="Preparation steps">
+        <div className="flex justify-start lg:justify-center gap-5 sm:gap-9 mb-8 lg:mb-6 overflow-x-auto pb-2 px-1" data-testid="step-rail" role="tablist" aria-label="Preparation steps">
           {cards.map((card, i) => {
             const active = activeStep === i
             return (
@@ -225,12 +225,12 @@ export default function ProcessSection() {
             </div>
           ))}
         </div>
-        <div className="hidden lg:grid lg:grid-cols-4 gap-6">
+        <div className="hidden lg:grid lg:grid-cols-4 gap-5">
           {cards.map(card => (
             <StepCard key={card.id} card={card} anchorId={`process-step-${card.id}`} />
           ))}
         </div>
-        <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a href="#matrix" className="btn btn-primary">Explore Our 4-Step Process <span className="material-symbols-outlined text-base">arrow_forward</span></a>
           <a href="https://wa.me/919160098989?text=Hi%2C%20I%20would%20like%20to%20learn%20more%20about%20the%20Mothadaka%20mill%20process." target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><span className="material-symbols-outlined text-base text-brand-ochre">verified</span> Learn More About Our Process</a>
         </div>

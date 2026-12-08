@@ -4,7 +4,7 @@ export default function CreedSection() {
   return (
     <section
       aria-label="Our creed"
-      className="relative overflow-hidden bg-brand-forestDark py-20 text-white sm:py-28 lg:py-36"
+      className="viewport-section relative overflow-hidden bg-brand-forestDark py-20 text-white sm:py-28 lg:py-36"
     >
       {/* Subtle top and bottom borders */}
       <div className="absolute inset-x-0 top-0 h-px bg-white/10"></div>

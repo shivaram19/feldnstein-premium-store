@@ -36,7 +36,7 @@ export default function PriceBlock({ price, mrp, offer, qty, loyaltyPercent = 5 
           </div>
         </div>
         {discount && (
-          <span className="rounded-lg bg-brand-ochre/15 text-brand-ochreDeep px-3 py-1.5 text-xs font-bold whitespace-nowrap">
+          <span className="rounded-lg bg-brand-ochre/20 text-brand-forestDark px-3 py-1.5 text-xs font-bold whitespace-nowrap">
             {discount}% OFF
           </span>
         )}

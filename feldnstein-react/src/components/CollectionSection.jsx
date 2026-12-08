@@ -112,7 +112,7 @@ export default function CollectionSection() {
   }
 
   return (
-    <section id="collection" className="py-20 lg:py-24 bg-white border-y border-brand-border">
+    <section id="collection" className="viewport-section py-20 lg:py-24 bg-white border-y border-brand-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal className="section-head">
           <div className="hairline-rule"></div>

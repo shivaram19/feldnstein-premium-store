@@ -11,7 +11,7 @@ export default function TestimonialsSection() {
   const items = Array.isArray(testimonials) ? testimonials : []
 
   return (
-    <section id="testimonials" className="py-20 lg:py-24 bg-white border-y border-brand-border">
+    <section id="testimonials" className="viewport-section py-20 lg:py-24 bg-white border-y border-brand-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal className="section-head">
           <div className="hairline-rule"></div>

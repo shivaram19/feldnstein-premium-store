@@ -59,6 +59,18 @@ select.input { appearance: none; -webkit-appearance: none;
 .section-sub { margin-top: .75rem; font-size: .9375rem; line-height: 1.6; color: var(--charcoal); opacity: .85; }
 .hairline-rule { height: 1px; background: var(--hairline); width: 4rem; margin: 0 auto 1.25rem; }
 
+/* ===== Desktop fold-fit section rhythm (ADR-0045) =====
+   One section = one complete picture on desktop: min-height, never height,
+   so a section whose content outgrows the viewport simply scrolls —
+   justify-content: center cannot clip because the flex box grows with its
+   content. 5rem = desktop header (same grammar as Hero's calc). Mobile
+   keeps natural scrolling. */
+@media (min-width: 1024px) {
+  .viewport-section { min-height: calc(100svh - 5rem); display: flex; flex-direction: column; justify-content: center; }
+  /* Centered blocks don't need the 3rem head gap the top-aligned rhythm used. */
+  .viewport-section .section-head { margin-bottom: 2rem; }
+}
+
 /* ===== Signature arch frame ===== */
 .arch-frame { border-radius: 999px 999px 24px 24px; overflow: hidden; }
 @media (max-width: 767px) { .arch-frame { border-radius: 120px 120px 20px 20px; } }
