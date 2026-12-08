@@ -3,6 +3,7 @@ import Header from './components/Header'
 import Hero from './components/Hero'
 import Ticker from './components/Ticker'
 import ProcessSection from './components/ProcessSection'
+import YieldTableSection from './components/YieldTableSection'
 import CreedSection from './components/CreedSection'
 import MatrixSection from './components/MatrixSection'
 import CollectionSection from './components/CollectionSection'
@@ -54,6 +55,7 @@ export default function App() {
           <Ticker />
           <CollectionSection />
           <ProcessSection />
+          <YieldTableSection />
           <CreedSection />
           <MatrixSection />
           <SubscriptionSection />
