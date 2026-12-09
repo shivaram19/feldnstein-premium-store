@@ -1,37 +1,22 @@
 import { useEffect, useState } from 'react'
 import Reveal from './Reveal'
+import YieldCardsCarousel from './YieldCardsCarousel'
+import { OILS, fmt, mid, deltaVsRefined } from '../data/oilYields'
 import { useSectionHead } from '../context/ContentContext'
 
-// ADR-0044/0045: industry-reference ranges (kg of raw seed per 1 litre of
-// oil), supplied by the owner. Stored as [min, max] so every displayed string
-// and every bar length derives from one numeric source — the midpoint delta
-// chip is computed arithmetic, not copywriting.
-const OILS = [
-  { name: 'Groundnut', refined: [2.1, 2.3], coldPressed: [2.5, 2.9], gaanuga: [3.0, 3.5] },
-  { name: 'Mustard', refined: [2.4, 2.7], coldPressed: [2.8, 3.3], gaanuga: [3.3, 3.8] },
-  { name: 'Sunflower', refined: [2.1, 2.4], coldPressed: [2.5, 3.0], gaanuga: [3.0, 3.5] },
-  { name: 'White Sesame', refined: [2.0, 2.3], coldPressed: [2.4, 2.8], gaanuga: [2.8, 3.3] },
-  { name: 'Black Sesame', refined: [2.0, 2.3], coldPressed: [2.4, 2.8], gaanuga: [2.8, 3.3] },
-  { name: 'Coconut (Copra)', refined: [1.4, 1.6], coldPressed: [1.7, 2.0], gaanuga: [2.0, 2.3] },
-  { name: 'Black Cumin (Nigella)', refined: [2.5, 3.0], coldPressed: [3.0, 3.5], gaanuga: [3.5, 4.0] },
-]
-
+// ADR-0044: industry-reference ranges (kg of raw seed per 1 litre of oil),
+// supplied by the owner. Batch-specific verified figures are a separate,
+// admin-approved claim (ADR-0041) and appear on PDPs — not here.
 const COLUMNS = [
   { key: 'refined', label: 'Refined Oil', bar: 'bg-brand-border', barStrong: false },
   { key: 'coldPressed', label: 'Cold-Pressed', bar: 'bg-brand-ochre/50', barStrong: false },
   { key: 'gaanuga', label: 'Bull-Pressed Gaanuga', bar: 'bg-brand-forest', barStrong: true },
 ]
 
-const fmt = ([a, b]) => `${a.toFixed(1)}–${b.toFixed(1)}`
-const mid = ([a, b]) => (a + b) / 2
 // Single scale for all bars so lengths are comparable across the whole table
 // (Cleveland & McGill 1984: length is judged accurately only on a common baseline/scale).
 const MAX_MID = Math.max(...OILS.flatMap(o => COLUMNS.map(c => mid(o[c.key]))))
 const barPct = range => Math.round((mid(range) / MAX_MID) * 100)
-const deltaVsRefined = oil => {
-  const pct = Math.round(((mid(oil.gaanuga) / mid(oil.refined)) - 1) * 100)
-  return `≈ +${pct}% seed vs refined`
-}
 
 const MOBILE_QUERY = '(max-width: 767px)'
 
@@ -59,33 +44,6 @@ function CellValue({ oil, col, hoveredCol }) {
   )
 }
 
-function MobileYieldCards() {
-  return (
-    <div className="grid gap-4" data-testid="yield-cards">
-      {OILS.map(oil => (
-        <div key={oil.name} className="rounded-2xl bg-white border border-brand-border p-5">
-          <h3 className="font-serif text-lg font-bold text-brand-forest mb-3">{oil.name}</h3>
-          <dl className="space-y-2.5 text-sm">
-            {COLUMNS.slice(0, 2).map(col => (
-              <div key={col.key} className="flex items-center justify-between gap-3">
-                <dt className="text-brand-subtle">{col.label}</dt>
-                <dd className="font-semibold text-brand-ink tabular-nums">{fmt(oil[col.key])} kg</dd>
-              </div>
-            ))}
-            <div className="rounded-xl bg-brand-forest/5 border border-brand-forest/20 px-3 py-2">
-              <dt className="font-semibold text-brand-forest">Bull-Pressed Gaanuga</dt>
-              <dd className="font-bold text-brand-forest tabular-nums">
-                {fmt(oil.gaanuga)} kg
-                <span className="block text-[0.6875rem] font-semibold text-brand-forest/80 mt-0.5">{deltaVsRefined(oil)}</span>
-              </dd>
-            </div>
-          </dl>
-        </div>
-      ))}
-    </div>
-  )
-}
-
 export default function YieldTableSection() {
   const head = useSectionHead('yield')
   const [isMobile, setIsMobile] = useState(() => window.matchMedia(MOBILE_QUERY).matches)
@@ -109,7 +67,7 @@ export default function YieldTableSection() {
         </Reveal>
 
         {isMobile ? (
-          <MobileYieldCards />
+          <YieldCardsCarousel />
         ) : (
           <Reveal className="rounded-2xl border border-brand-border bg-white overflow-hidden">
             <table
