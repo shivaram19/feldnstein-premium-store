@@ -1,6 +1,6 @@
 # FELD·N·STEIN — Engineering First Principles & Decision Doctrine
 
-**Version:** 1.0 · **Date:** 2026-10-25 · **Status:** Adopted (ADR-0001)
+**Version:** 1.1 · **Date:** 2026-12-09 · **Status:** Adopted (ADR-0001; §3.9 added per ADR-0047)
 
 This document is binding for everyone working in this repository — human or AI agent. If a decision matters, it is made *consciously*: reasoned from fundamentals, weighed against evidence, and recorded. If it is not recorded, it was not decided.
 
@@ -56,6 +56,16 @@ These principles are the lenses every decision is checked against. They are orde
 
 *Donald Knuth (1974): "premature optimization is the root of all evil"; Google SRE Book (2016), ch. "Monitoring Distributed Systems."* Performance claims, capacity claims, and "users will want this" claims are hypotheses. Profile, benchmark, or instrument before acting on them — and act on the result, not the impression. Microsoft found only about a third of shipped features improved their target metrics (Kohavi et al., cited in Fowler's "Yagni", §7.3) — so "users will want this" is a claim to test, not a fact to build on. (See the METR 2024 and Microsoft/CMU 2025 studies in §7: experienced developers were *certain* AI tooling made them faster; the measurements said otherwise. Confidence is not evidence.)
 
+### 3.9 Choose the hard choice
+
+*Standing owner directive (2026-12-09, ADR-0047): "easy choices, hard path; hard choices, easy path — every time choose the one that's hard by intelligently facing the brutal facts"; intellectual anchor: Jim Collins, Good to Great (2001) — confront the brutal facts (the Stockdale paradox: unflinching facts + unwavering faith, never one without the other).* When options meet the stated requirements equally, prefer the one that subjects itself to the hardest **verifiable fact** — a measurement, an audit, an accessibility floor, an approval gate, a recorded reversal path — over the one that is merely easier to build, demo, or ship. "Hard" means more rigor demanded *now*, not more machinery (KISS §3.1 and YAGNI §3.2 still bind — the hard choice is usually discipline, rarely code). Every record invoking this principle must name the brutal fact it confronted, from this project's own ledger:
+
+- **Attention is earned, not captured.** ~80% of viewing time sits above the fold (Nielsen 2010), yet cramming and scroll-hijack fail — so the fold rhythm is a *measured minimum with centered content*, never a height clamp or snap (ADR-0045).
+- **The happy path hides defects.** The live config passed the axe contract while the static fallback catalog carried a 3.0:1-contrast badge and a broken `<dl>` — testing only the served-default path would have shipped WCAG violations to exactly the users with the least leverage (ADR-0045). Test the fallback.
+- **Numbers beat adjectives, and checkable numbers beat asserted ones.** Every economic claim on this site is a figure a skeptic can verify — batch yields publish only after four-eyes admin approval (ADR-0041), reference ranges are labeled as reference ranges (ADR-0044).
+- **Motion is a loan, not a gift.** Auto-advancing carousels spend reader attention the reader never offered (NN/g) — so "infinite" means the loop never dead-ends, never that it moves alone (ADR-0046).
+- **Confidence is not evidence.** Experienced practitioners — humans and AI tools alike — are most certain precisely where measurements most disagree with them (METR 2024; Microsoft/CMU CHI 2025). The hard choice prices in disconfirmation.
+
 ## 4. The decision procedure
 
 Every decision above the trivial runs this loop. The record it produces lives in `docs/decisions/` (see §5).
@@ -103,3 +113,4 @@ Grounded in the NIST AI Risk Management Framework 1.0 (GOVERN function, 2023): r
 13. NIST AI RMF 1.0 (2023), https://www.nist.gov/itl/ai-risk-management-framework
 14. METR RCT (2024), https://arxiv.org/abs/2405.15793
 15. Lee, Tan et al., Microsoft/CMU (CHI 2025), https://arxiv.org/abs/2502.13047
+16. Choose the hard choice: owner directive (2026-12-09, ADR-0047); J. Collins, Good to Great (2001), "confront the brutal facts" / Stockdale paradox; fold evidence: Nielsen (2010), https://www.nngroup.com/articles/scrolling-and-attention/; carousel evidence: NN/g, https://www.nngroup.com/articles/designing-effective-carousels/
