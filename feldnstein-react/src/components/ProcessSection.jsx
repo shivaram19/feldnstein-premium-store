@@ -1,4 +1,3 @@
-import { useRef, useState } from 'react'
 import Reveal from './Reveal'
 import AmbientVideo from './AmbientVideo'
 import { assetUrl } from '../api/shopApi'
@@ -77,8 +76,6 @@ const STEP_CARDS = [
   },
 ]
 
-const STEP_SHORT_KEYS = ['step.sourcing', 'step.press', 'step.settling', 'step.bottling']
-
 function StepCard({ card, anchorId }) {
   return (
     <Reveal
@@ -137,38 +134,13 @@ export default function ProcessSection() {
   // English only — the Telugu step names stay dictionary-owned (ADR-0029).
   const { processCopy } = useContent()
   const stepOv = (id) => (lang === 'en' ? processCopy?.steps?.[String(id)] : null) ?? null
-  const [activeStep, setActiveStep] = useState(0)
-  const trackRef = useRef(null)
-
-  // Mobile carousel index tracking — the rail is the segregated navigator,
-  // so it must reflect where the swipe has landed.
-  const onTrackScroll = () => {
-    const track = trackRef.current
-    if (!track) return
-    const card = track.querySelector('[data-step-card]')
-    if (!card) return
-    const step = Math.round(track.scrollLeft / (card.offsetWidth + 16))
-    setActiveStep(Math.max(0, Math.min(STEP_CARDS.length - 1, step)))
-  }
-
-  const goStep = i => {
-    setActiveStep(i)
-    const track = trackRef.current
-    if (track && window.matchMedia('(max-width: 1023px)').matches) {
-      const card = track.querySelectorAll('[data-step-card]')[i]
-      card?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
-    } else {
-      document.getElementById(`process-step-${STEP_CARDS[i].id}`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
-    }
-  }
-
   const cards = STEP_CARDS.map(c => {
     const ov = stepOv(c.id)
     return ov ? { ...c, title: ov.title ?? c.title, body: ov.body ?? c.body } : c
   })
 
   return (
-    <section id="process" className="viewport-section py-20 lg:py-24 bg-white border-y border-brand-border">
+    <section id="process" className="viewport-section py-2.5 lg:py-24 bg-white border-y border-brand-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal className="section-head">
           <div className="hairline-rule"></div>
@@ -177,40 +149,11 @@ export default function ProcessSection() {
           <p className="section-sub">{head?.sub ?? t('process.sub')}</p>
         </Reveal>
 
-        {/* Step segregation rail (ADR-0031 grammar extended): each preparation
-            phase as an icon mark + label + active underline; on mobile it is
-            the carousel's navigator, on desktop a quick-jump to the grid. */}
-        <div className="flex justify-start lg:justify-center gap-5 sm:gap-9 mb-8 lg:mb-6 overflow-x-auto pb-2 px-1" data-testid="step-rail" role="tablist" aria-label="Preparation steps">
-          {cards.map((card, i) => {
-            const active = activeStep === i
-            return (
-              <button
-                key={card.id}
-                role="tab"
-                aria-selected={active}
-                data-testid={`rail-step-${card.id}`}
-                className="flex flex-col items-center gap-2 shrink-0"
-                onClick={() => goStep(i)}
-              >
-                <span className={`w-14 h-14 rounded-full border flex items-center justify-center transition-colors ${active ? 'border-brand-forest bg-brand-forest/5' : 'border-brand-border bg-white'}`}>
-                  <span className={`material-symbols-outlined text-xl ${active ? 'text-brand-forest' : 'text-brand-ochre'}`}>{card.icon}</span>
-                </span>
-                <span className={`text-[0.6875rem] font-bold uppercase tracking-wide whitespace-nowrap ${active ? 'text-brand-forest' : 'text-brand-subtle'}`}>
-                  <span className="mr-1 text-brand-ochreInk">{card.num}</span>{stepOv(card.id)?.short ?? t(STEP_SHORT_KEYS[i])}
-                </span>
-                <span className={`h-0.5 w-8 rounded-full ${active ? 'bg-brand-forest' : 'bg-transparent'}`}></span>
-              </button>
-            )
-          })}
-        </div>
-
         {/* Mobile: swipeable snap carousel of the preparation steps.
             Desktop: the full grid — four cards fit, and a carousel would only
             add friction (NN/g: manual controls exist because content exceeds
             the viewport; here it doesn't). */}
         <div
-          ref={trackRef}
-          onScroll={onTrackScroll}
           className="lg:hidden flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 -mx-6 px-6"
           tabIndex={0} role="group" aria-label="Preparation steps — scroll horizontally"
           data-testid="step-carousel"
