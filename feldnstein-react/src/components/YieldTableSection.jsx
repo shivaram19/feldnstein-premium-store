@@ -57,7 +57,7 @@ export default function YieldTableSection() {
   }, [])
 
   return (
-    <section id="yield" className="viewport-section py-20 lg:py-24 bg-brand-warmCard border-y border-brand-border">
+    <section id="yield" className="viewport-section py-2.5 lg:py-24 bg-brand-warmCard border-y border-brand-border">
       <div className="max-w-7xl mx-auto px-6 lg:px-12 w-full">
         <Reveal className="section-head">
           <div className="hairline-rule"></div>

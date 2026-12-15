@@ -58,7 +58,7 @@ export default function MatrixSection() {
   }, [])
 
   return (
-    <section id="matrix" className="viewport-section py-20 lg:py-24 bg-brand-warmCard">
+    <section id="matrix" className="viewport-section py-2.5 lg:py-24 bg-brand-warmCard">
       <div className="max-w-7xl mx-auto px-6 lg:px-12">
         <Reveal className="max-w-5xl mx-auto">
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-10 mb-8">
